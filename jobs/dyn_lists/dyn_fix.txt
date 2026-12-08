@@ -1,0 +1,12 @@
+# Dynamic task: optimisation check (n=1410 frozen beat FT with a lower training loss). Longer patience (60) and
+# 500 epochs for all; FT also with the encoder lr x 0.1. seed 0, n=400 and 1410.
+# submit: sbatch --array=0-7%1 --export=ALL,D0_LIST=jobs/dyn_lists/dyn_fix.txt,D0_OUT=results_dyn jobs/dyn_downstream.sh
+# config  encoder  n_train  split  lrs  seeds  extra
+fixC_M30_elr0.1_es60  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  1410  split0  0.001  0  --encoder_lr_mult 0.1 --epochs 500 --early_stop 60
+fixC_M30_es60  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  1410  split0  0.001  0  --epochs 500 --early_stop 60
+scratch_es60  none  1410  split0  0.001  0  --epochs 500 --early_stop 60
+frozen_fixC_M30_es60  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  1410  split0  0.001  0  --freeze_encoder true --epochs 500 --early_stop 60
+fixC_M30_elr0.1_es60  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  400  split0  0.001  0  --encoder_lr_mult 0.1 --epochs 500 --early_stop 60
+fixC_M30_es60  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  400  split0  0.001  0  --epochs 500 --early_stop 60
+scratch_es60  none  400  split0  0.001  0  --epochs 500 --early_stop 60
+frozen_fixC_M30_es60  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  400  split0  0.001  0  --freeze_encoder true --epochs 500 --early_stop 60

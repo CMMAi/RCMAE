@@ -1,0 +1,20 @@
+# Continued pretraining (fixC_M30 resumed to epoch 600) on the period task, small n: plain FT, LP-FT (K=500, lpft_lr 0.01/0.03), frozen linear probe;
+# compare with results_d0_lpft (fixC_M30 at 300 epochs, same budgets).
+# submit: sbatch --array=0-15%3 --export=ALL,D0_LIST=jobs/d0_lists/cont600_period.txt,D0_OUT=results_d0_cont600 jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  10  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03
+natural_period  corrected  probe_lin_fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  10  0.01,0.03,0.1  0,1,2,3,4  --epochs 3000 --freeze_encoder true --hidden_dims 0
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  25  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03
+natural_period  corrected  probe_lin_fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  25  0.01,0.03,0.1  0,1,2,3,4  --epochs 3000 --freeze_encoder true --hidden_dims 0
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  50  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03
+natural_period  corrected  probe_lin_fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  50  0.01,0.03,0.1  0,1,2,3,4  --epochs 3000 --freeze_encoder true --hidden_dims 0
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  100  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  100  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01
+natural_period  corrected  fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  100  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03
+natural_period  corrected  probe_lin_fixC_M30c600  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont600/full/*  TxTyTtheta  0  100  0.01,0.03,0.1  0,1,2,3,4  --epochs 3000 --freeze_encoder true --hidden_dims 0

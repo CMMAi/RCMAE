@@ -1,0 +1,37 @@
+# Linear probe: encoder frozen; linear head or one hidden layer of 16.
+# 'scratch' = randomly initialised encoder, frozen: the control that shows whether pretraining helps.
+# task           variant    config                 encoder                                              labels      split n_train lrs                  seeds      extra flags
+natural_period   original   probe_lin_scratch      none                                                 TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_paper_M10    $R/paper_encoders/mask10                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_paper_M30    $R/paper_encoders/mask30                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_paper_M50    $R/paper_encoders/mask50                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_paper_M60    $R/paper_encoders/mask60                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_paper_M70    $R/paper_encoders/mask70                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_paper_M80    $R/paper_encoders/mask80                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_paper_M90    $R/paper_encoders/mask90                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_fix_M10      $R/RCMAE_bugfix/results/pretrain_fix/M10/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_fix_M30      $R/RCMAE_bugfix/results/pretrain_fix/M30/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_fix_M50      $R/RCMAE_bugfix/results/pretrain_fix/M50/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_fix_M60      $R/RCMAE_bugfix/results/pretrain_fix/M60/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_fix_M70      $R/RCMAE_bugfix/results/pretrain_fix/M70/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_fix_M80      $R/RCMAE_bugfix/results/pretrain_fix/M80/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_lin_fix_M90      $R/RCMAE_bugfix/results/pretrain_fix/M90/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   original   probe_mlp16_scratch    none                                                 TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_paper_M10  $R/paper_encoders/mask10                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_paper_M30  $R/paper_encoders/mask30                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_paper_M50  $R/paper_encoders/mask50                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_paper_M60  $R/paper_encoders/mask60                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_paper_M70  $R/paper_encoders/mask70                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_paper_M80  $R/paper_encoders/mask80                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_paper_M90  $R/paper_encoders/mask90                             TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_fix_M10    $R/RCMAE_bugfix/results/pretrain_fix/M10/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_fix_M30    $R/RCMAE_bugfix/results/pretrain_fix/M30/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_fix_M50    $R/RCMAE_bugfix/results/pretrain_fix/M50/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_fix_M60    $R/RCMAE_bugfix/results/pretrain_fix/M60/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_fix_M70    $R/RCMAE_bugfix/results/pretrain_fix/M70/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_fix_M80    $R/RCMAE_bugfix/results/pretrain_fix/M80/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   original   probe_mlp16_fix_M90    $R/RCMAE_bugfix/results/pretrain_fix/M90/full/*      TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   p1b        probe_lin_scratch_p1b  none                                                 TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   p1b        probe_lin_leg_P1b      $R/RCMAE_fix_p1b/results/pretrain_leg/leg_P1b/full/* TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 0
+natural_period   p1b        probe_mlp16_scratch_p1b none                                                 TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16
+natural_period   p1b        probe_mlp16_leg_P1b    $R/RCMAE_fix_p1b/results/pretrain_leg/leg_P1b/full/* TxTyTtheta  0     100     0.001,0.003,0.01     0,1,2,3,4  --freeze_encoder true --hidden_dims 16

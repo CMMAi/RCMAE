@@ -1,0 +1,12 @@
+# 15-story OOD test (evaluation only) of the period lr-search runs (period_lr_search.txt), from their
+# saved checkpoints: every lr and seed is evaluated, the table uses the lr selected on validation.
+# 6 array tasks: sbatch --array=0-5%3 --export=ALL,D0_LIST=jobs/d0_lists/period_ood15f_eval.txt jobs/d0_eval_ood15f.sh
+# record glob (relative to results_d0)                                    [extra tools/d0_eval_ood15f.py flags]
+natural_period/TxTyTtheta/original/fix_M70/split*_seed*_n*_lr*.json
+natural_period/TxTyTtheta/original/scratch/split*_seed*_n*_lr*.json
+natural_period/TxTyTtheta/corrected/fixC_M70/split*_seed*_n*_lr*.json
+natural_period/TxTyTtheta/corrected/scratch/split*_seed*_n*_lr*.json
+natural_period/TxTyTtheta/p1b/leg_P1b/split*_seed*_n*_lr*.json
+natural_period/TxTyTtheta/p1b/scratch/split*_seed*_n*_lr*.json
+# optional, the probe runs (period_probe.txt):
+# natural_period/TxTyTtheta/*/probe_*/split*_seed*_n*_lr*.json

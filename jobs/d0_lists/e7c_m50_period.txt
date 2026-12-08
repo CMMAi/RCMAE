@@ -1,0 +1,13 @@
+# E7c (pretraining-method comparison): fixC_M50 through the D3 protocol (one lr as fixC_M30, n = 10 to full, 5 seeds); period also frozen linear probe lr 0.1.
+# submit: sbatch --array=0-9%1 --export=ALL,D0_LIST=jobs/d0_lists/e7c_m50_period.txt,D0_OUT=results_d0_e7c jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+natural_period  corrected  fixC_M50  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  TxTyTtheta  0  10  0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M50  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  TxTyTtheta  0  25  0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M50  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  TxTyTtheta  0  50  0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M50  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  TxTyTtheta  0  100  0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M50  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  TxTyTtheta  0  700  0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  probe3_lin_fixC_M50  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  TxTyTtheta  0  10  0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 2000
+natural_period  corrected  probe3_lin_fixC_M50  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  TxTyTtheta  0  25  0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 2000
+natural_period  corrected  probe3_lin_fixC_M50  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  TxTyTtheta  0  50  0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 2000
+natural_period  corrected  probe3_lin_fixC_M50  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  TxTyTtheta  0  100  0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 1000
+natural_period  corrected  probe3_lin_fixC_M50  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  TxTyTtheta  0  700  0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 300

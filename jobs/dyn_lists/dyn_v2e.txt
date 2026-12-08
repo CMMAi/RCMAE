@@ -1,0 +1,13 @@
+# Dynamic task v2e: extra data-efficiency points n=25, 50, 200 for scratch, DGI and the main encoder
+# fixC_M99 (3 seeds), and n=1410 for DGI and M99 (one seed per line). Same protocol as dyn_v2.txt.
+# submit: sbatch --array=0-14%3 --export=ALL,D0_LIST=jobs/dyn_lists/dyn_v2e.txt,D0_OUT=results_dyn jobs/dyn_downstream.sh
+# config  encoder  n_train  split  lrs  seeds  extra
+scratch_v2  none  25  split0  0.001  0,1,2  --epochs 1000 --early_stop 100000
+fixC_DGI_v2  $R/RCMAE_bugfix_dgi/results/pretrain_fix_corr/DGI/full/*  25  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M99_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  25  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+scratch_v2  none  50  split0  0.001  0,1,2  --epochs 1000 --early_stop 100000
+fixC_DGI_v2  $R/RCMAE_bugfix_dgi/results/pretrain_fix_corr/DGI/full/*  50  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M99_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  50  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+scratch_v2  none  200  split0  0.001  0,1,2  --epochs 1000 --early_stop 100000
+fixC_DGI_v2  $R/RCMAE_bugfix_dgi/results/pretrain_fix_corr/DGI/full/*  200  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M99_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  200  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000

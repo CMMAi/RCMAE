@@ -1,0 +1,6 @@
+# 15-story OOD test of the period lr-search runs in an older results_d0 folder (read-only): scratch / fixC_M70
+# (corrected) and scratch (p1b, the pair of fix_P1b). Every lr is evaluated; the summary picks the lr on validation.
+# CPU: sbatch -p cpu-3g --gres=none --array=0-2 --export=ALL,D0_OUT=/path/to/project/RCMAE_d0b/results_d0,D0_OOD15F_OUT=results_d0_ood15f/d0b_lrsearch,D0_LIST=jobs/d0_lists/period_ood15f_eval_lrsearch.txt jobs/d0_eval_ood15f.sh
+natural_period/TxTyTtheta/corrected/scratch/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M70/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/p1b/scratch/split*_seed*_n*_lr*.json --device cpu

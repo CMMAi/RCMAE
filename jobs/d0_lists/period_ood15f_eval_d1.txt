@@ -1,0 +1,14 @@
+# 15-story OOD test (evaluation only) of the d1 period runs (d1_period_*.txt, corrected / p1b) in results_d0.
+# CPU, read-only on the records: sbatch -p cpu-3g --gres=none --array=0-11%6 --export=ALL,D0_OUT=/path/to/project/RCMAE_d0b_tri/results_d0,D0_OOD15F_OUT=results_d0_ood15f/d0b_tri,D0_LIST=jobs/d0_lists/period_ood15f_eval_d1.txt jobs/d0_eval_ood15f.sh
+natural_period/TxTyTtheta/corrected/fixC_M10/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M30/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M50/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M60/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M70/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M80/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M90/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_P3/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_P2_L16/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_P2_L32/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_P2_L64/split*_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/p1b/fix_P1b/split*_seed*_n*_lr*.json --device cpu

@@ -1,0 +1,39 @@
+# LP-FT / discriminative-lr check, natural period, corrected variant, n = 10/25/50/100, 5 seeds, 2000 epochs, no
+# 10/06: all lines at 3000 epochs (best epochs in d3b reached 1900-1997 of 2000); plain fixC_M30 full FT added at the same budget for every n.
+# early stop. Question: does LP-FT (Kumar et al., ICLR 2022) or a 10x smaller encoder lr remove the small-n
+# negative transfer of full fine-tuning (D3: n=10 scratch 0.816, fixC_M30 full FT 0.648, frozen probe 0.821)?
+# per n (6 lines): fixC_M30 LP-FT K in {200,500} x lpft_lr in {1e-2,3e-2}, stage-2 lr 3e-4 / 1e-3 (4 lines);
+# fixC_M30 --encoder_lr_mult 0.1 at lr 1e-3 / 3e-3; scratch control at lr 1e-3 / 3e-3 (same epoch budget).
+# run_d0 appends the option tag to the config folder: fixC_M30_lpft200_lplr0.01, fixC_M30_elr0.1, ... (scratch
+# stays 'scratch', so tools/d0_summarize.py pairs every tagged config with it). LP-FT selection = argmin
+# whole-validation MSE over both stages; the record's finetune.best_stage says which stage e* came from.
+# submit: sbatch --array=0-27%3 --export=ALL,D0_LIST=jobs/d0_lists/lpft_period_smalln.txt,D0_OUT=results_d0_lpft jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 200 --lpft_lr 0.01
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 200 --lpft_lr 0.03
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.001,0.003  0,1,2,3,4  --epochs 3000 --encoder_lr_mult 0.1
+natural_period  corrected  scratch  none  TxTyTtheta  0  10  0.001,0.003  0,1,2,3,4  --epochs 3000
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 200 --lpft_lr 0.01
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 200 --lpft_lr 0.03
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.001,0.003  0,1,2,3,4  --epochs 3000 --encoder_lr_mult 0.1
+natural_period  corrected  scratch  none  TxTyTtheta  0  25  0.001,0.003  0,1,2,3,4  --epochs 3000
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 200 --lpft_lr 0.01
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 200 --lpft_lr 0.03
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.001,0.003  0,1,2,3,4  --epochs 3000 --encoder_lr_mult 0.1
+natural_period  corrected  scratch  none  TxTyTtheta  0  50  0.001,0.003  0,1,2,3,4  --epochs 3000
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 200 --lpft_lr 0.01
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 200 --lpft_lr 0.03
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 3000 --encoder_lr_mult 0.1
+natural_period  corrected  scratch  none  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 3000
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000

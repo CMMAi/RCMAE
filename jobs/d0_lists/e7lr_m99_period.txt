@@ -1,0 +1,18 @@
+# E7lr: fixC_M99 full fine-tuning lines of e7c_m99_period.txt at lr 0.0003, 0.001, 0.01 (lr 3e-3 is in results_d0_e7c); pick the lr per task and n on validation macro R2.
+# submit: sbatch --array=0-14%1 --export=ALL,D0_LIST=jobs/d0_lists/e7lr_m99_period.txt,D0_OUT=results_d0_e7lr jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  10  0.0003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  10  0.001  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  10  0.01  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  25  0.0003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  25  0.001  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  25  0.01  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  50  0.0003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  50  0.001  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  50  0.01  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  100  0.0003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  100  0.001  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  100  0.01  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  700  0.0003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  700  0.001  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  0  700  0.01  0,1,2,3,4  --epochs 500 --early_stop 60

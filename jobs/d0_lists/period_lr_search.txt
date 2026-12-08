@@ -1,0 +1,9 @@
+# D0 period learning-rate search, split 0, n_train 100, 5 seeds.
+# The lr is chosen per configuration by mean validation macro R2 (tools/d0_summarize.py, Phase 2).
+# task           variant    config     encoder                                                          labels      split n_train lrs                seeds
+natural_period   original   fix_M70    $R/RCMAE_bugfix/results/pretrain_fix/M70/full/*                  TxTyTtheta  0     100     0.001,0.003,0.01   0,1,2,3,4
+natural_period   original   scratch    none                                                             TxTyTtheta  0     100     0.001,0.003,0.01   0,1,2,3,4
+natural_period   corrected  fixC_M70   $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M70/full/*             TxTyTtheta  0     100     0.001,0.003,0.01   0,1,2,3,4
+natural_period   corrected  scratch    none                                                             TxTyTtheta  0     100     0.001,0.003,0.01   0,1,2,3,4
+natural_period   p1b        leg_P1b    $R/RCMAE_fix_p1b/results/pretrain_leg/leg_P1b/full/*             TxTyTtheta  0     100     0.001,0.003,0.01   0,1,2,3,4
+natural_period   p1b        scratch    none                                                             TxTyTtheta  0     100     0.001,0.003,0.01   0,1,2,3,4

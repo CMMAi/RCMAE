@@ -1,0 +1,15 @@
+# E6: position-only baseline. The head sees the 6 position columns (+ the lateral load for static) and
+# nothing from the encoder (--head_latent false; encoder frozen and unused). Same n, epochs and lr grids as the
+# frozen-encoder probes (probe3x), linear head and MLP16; run_d0 appends _nolat to the config folder.
+# submit: sbatch --array=0-9%2 --export=ALL,D0_LIST=jobs/d0_lists/e6_posonly_period.txt,D0_OUT=results_d0_e6 jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+natural_period  corrected  posonly_lin  none  TxTyTtheta  0  10  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --head_latent false --hidden_dims 0 --epochs 2000
+natural_period  corrected  posonly_mlp16  none  TxTyTtheta  0  10  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --head_latent false --hidden_dims 16 --epochs 2000
+natural_period  corrected  posonly_lin  none  TxTyTtheta  0  25  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --head_latent false --hidden_dims 0 --epochs 2000
+natural_period  corrected  posonly_mlp16  none  TxTyTtheta  0  25  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --head_latent false --hidden_dims 16 --epochs 2000
+natural_period  corrected  posonly_lin  none  TxTyTtheta  0  50  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --head_latent false --hidden_dims 0 --epochs 2000
+natural_period  corrected  posonly_mlp16  none  TxTyTtheta  0  50  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --head_latent false --hidden_dims 16 --epochs 2000
+natural_period  corrected  posonly_lin  none  TxTyTtheta  0  100  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --head_latent false --hidden_dims 0 --epochs 1000
+natural_period  corrected  posonly_mlp16  none  TxTyTtheta  0  100  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --head_latent false --hidden_dims 16 --epochs 1000
+natural_period  corrected  posonly_lin  none  TxTyTtheta  0  700  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --head_latent false --hidden_dims 0 --epochs 300
+natural_period  corrected  posonly_mlp16  none  TxTyTtheta  0  700  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --head_latent false --hidden_dims 16 --epochs 300

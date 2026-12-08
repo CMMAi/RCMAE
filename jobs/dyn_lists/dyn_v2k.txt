@@ -1,0 +1,10 @@
+# Dynamic task v2k: frozen random encoder (encoder none + --freeze_encoder true,
+# DEFAULT_ARCH latent 128 / hidden 96, initialised by the run seed) at n=100, 400, one seed per line; same recipe as frozen_fixC_*_v2.
+# submit: sbatch -p rtx2080ti --nodes=1 --ntasks=2 --exclude=node-141 --array=0-5%3 --export=ALL,D0_LIST=jobs/dyn_lists/dyn_v2k.txt,D0_OUT=results_dyn jobs/dyn_downstream.sh
+# config  encoder  n_train  split  lrs  seeds  extra
+frozen_random_v2  none  400  split0  0.001  0  --freeze_encoder true --epochs 1000 --early_stop 100000
+frozen_random_v2  none  400  split0  0.001  1  --freeze_encoder true --epochs 1000 --early_stop 100000
+frozen_random_v2  none  400  split0  0.001  2  --freeze_encoder true --epochs 1000 --early_stop 100000
+frozen_random_v2  none  100  split0  0.001  0  --freeze_encoder true --epochs 1000 --early_stop 100000
+frozen_random_v2  none  100  split0  0.001  1  --freeze_encoder true --epochs 1000 --early_stop 100000
+frozen_random_v2  none  100  split0  0.001  2  --freeze_encoder true --epochs 1000 --early_stop 100000

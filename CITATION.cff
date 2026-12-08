@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this code, the pretrained encoder or the data, please cite the article below."
+title: "RCMAE: Self-Supervised Graph Pretraining for Label-Efficient Structural Analysis in Automated Reinforced Concrete Frame Design"
+type: software
+repository-code: "https://github.com/CMMAi/RCMAE"
+license: MIT
+authors:
+  - given-names: I-Hsiang
+    family-names: Chang
+    affiliation: "Department of Civil Engineering, National Taiwan University"
+  - given-names: Kuang-Yao
+    family-names: Li
+    affiliation: "Department of Civil Engineering, National Taiwan University"
+  - given-names: Wei-Tze
+    family-names: Chang
+    affiliation: "National Center for Research on Earthquake Engineering"
+  - given-names: Yin-Nan
+    family-names: Huang
+    affiliation: "Department of Civil Engineering, National Taiwan University"
+  - given-names: Chuin-Shan
+    family-names: Chen
+    affiliation: "Department of Civil Engineering, National Taiwan University"
+preferred-citation:
+  type: article
+  title: "Self-Supervised Graph Pretraining for Label-Efficient Structural Analysis in Automated Reinforced Concrete Frame Design"
+  authors:
+    - given-names: I-Hsiang
+      family-names: Chang
+    - given-names: Kuang-Yao
+      family-names: Li
+    - given-names: Wei-Tze
+      family-names: Chang
+    - given-names: Yin-Nan
+      family-names: Huang
+    - given-names: Chuin-Shan
+      family-names: Chen
+  journal: "Computer Modeling in Engineering & Sciences"
+  year: 2026
+  doi: "10.32604/cmes.2026.092405"
+  url: "https://doi.org/10.32604/cmes.2026.092405"
+  issn: "1526-1506"

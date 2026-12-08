@@ -1,0 +1,11 @@
+# 15-story static OOD test (evaluation only) of the tri static lr-search runs ({linear,nonlinear}_lr_search_*_tri.txt),
+# from their saved checkpoints: every lr and seed is evaluated, the table uses the lr selected on validation.
+# Run after those jobs have finished (records under results_d0/<task>/static_tri/<variant>/<config>/).
+# 6 array tasks: sbatch --array=0-5%3 --export=ALL,D0_LIST=jobs/d0_lists/static_tri_ood15f_eval.txt jobs/d0_eval_ood15f_static.sh
+# glob (relative to $D0_OUT)
+static_linear/static_tri/original/*/split0_*.json
+static_linear/static_tri/corrected/*/split0_*.json
+static_linear/static_tri/p1b/*/split0_*.json
+static_nonlinear/static_tri/original/*/split0_*.json
+static_nonlinear/static_tri/corrected/*/split0_*.json
+static_nonlinear/static_tri/p1b/*/split0_*.json

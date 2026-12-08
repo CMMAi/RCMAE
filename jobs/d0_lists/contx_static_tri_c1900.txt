@@ -1,0 +1,9 @@
+# Downstream check of the encoder fixC_M30 resumed toward epoch 2000 (run stopped at epoch 1980 by a cluster event; best checkpoint ~epoch 1900) (static_tri); same lines as cont600_static_tri.txt.
+# submit: sbatch --array=0-5%2 --export=ALL,D0_LIST=jobs/d0_lists/contx_static_tri_c1900.txt,D0_DATA=<d0_downstream_static_tri>,D0_OUT=results_d0_contx jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+static_linear  corrected  fixC_M30c1900  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont2000/full/*  TxTyTtheta  0  10  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_nonlinear  corrected  fixC_M30c1900  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont2000/full/*  TxTyTtheta  0  10  0.003  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_linear  corrected  fixC_M30c1900  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont2000/full/*  TxTyTtheta  0  25  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_nonlinear  corrected  fixC_M30c1900  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont2000/full/*  TxTyTtheta  0  25  0.003  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_linear  corrected  fixC_M30c1900  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont2000/full/*  TxTyTtheta  0  50  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_nonlinear  corrected  fixC_M30c1900  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/M30_cont2000/full/*  TxTyTtheta  0  50  0.003  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200

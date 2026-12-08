@@ -1,0 +1,23 @@
+# E9split: scratch on splits 1, 2, lr fixed from split 0 (see tools/make_e9split_lists.py).
+# submit: sbatch --array=0-19%1 --export=ALL,D0_LIST=jobs/d0_lists/e9split_scratch_static_tri.txt,D0_OUT=results_d0_e9split,D0_DATA=<d0_downstream_static_tri> jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+static_linear  corrected  scratch  none  TxTyTtheta  1  10  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  scratch  none  TxTyTtheta  1  25  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  scratch  none  TxTyTtheta  1  50  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  scratch  none  TxTyTtheta  1  100  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  scratch  none  TxTyTtheta  1  700  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_nonlinear  corrected  scratch  none  TxTyTtheta  1  10  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  scratch  none  TxTyTtheta  1  25  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  scratch  none  TxTyTtheta  1  50  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  scratch  none  TxTyTtheta  1  100  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  scratch  none  TxTyTtheta  1  296  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_linear  corrected  scratch  none  TxTyTtheta  2  10  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  scratch  none  TxTyTtheta  2  25  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  scratch  none  TxTyTtheta  2  50  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  scratch  none  TxTyTtheta  2  100  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  scratch  none  TxTyTtheta  2  700  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_nonlinear  corrected  scratch  none  TxTyTtheta  2  10  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  scratch  none  TxTyTtheta  2  25  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  scratch  none  TxTyTtheta  2  50  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  scratch  none  TxTyTtheta  2  100  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  scratch  none  TxTyTtheta  2  296  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200

@@ -1,0 +1,3 @@
+# HPC smoke test of the dynamic task (n=100, 30 epochs via extra flags override)
+# config  encoder  n_train  split  lrs  seeds  extra
+smoke_scratch  none  100  split0  0.001  0  --epochs 30 --limit_eval 50

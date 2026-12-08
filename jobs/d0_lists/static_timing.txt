@@ -1,0 +1,14 @@
+# D0 static acceptance and timing: one seed, split 0, paper lr, full 1000 epochs.
+# Wall times: record field wall_min.
+# task             variant    config    encoder                                              labels      split n_train lrs    seeds
+static_linear      original   fix_M70   $R/RCMAE_bugfix/results/pretrain_fix/M70/full/*      TxTyTtheta  0     50      0.001  0
+static_linear      original   fix_M70   $R/RCMAE_bugfix/results/pretrain_fix/M70/full/*      TxTyTtheta  0     400     0.001  0
+static_linear      original   scratch   none                                                 TxTyTtheta  0     50      0.001  0
+static_nonlinear   original   fix_M70   $R/RCMAE_bugfix/results/pretrain_fix/M70/full/*      TxTyTtheta  0     50      0.001  0
+static_nonlinear   original   fix_M70   $R/RCMAE_bugfix/results/pretrain_fix/M70/full/*      TxTyTtheta  0     350     0.001  0
+static_nonlinear   original   scratch   none                                                 TxTyTtheta  0     50      0.001  0
+# one line per other variant to check the inputs end to end on the HPC
+# enable once fixC_M70 has finished; encoders live in $R/RCMAE_bugfix_corr
+#static_linear      corrected  fixC_M70  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M70/full/* TxTyTtheta  0     50      0.001  0
+static_linear      p1b        leg_P1b   $R/RCMAE_fix_p1b/results/pretrain_leg/leg_P1b/full/* TxTyTtheta  0     50      0.001  0
+static_linear      p1b        scratch   none                                                 TxTyTtheta  0     50      0.001  0

@@ -1,0 +1,10 @@
+# e9fix_m99_lin3e-3: M99 linear static at lr 3e-3 on splits 1, 2 for n=10, 100, 700 (the cells
+# not yet run at 3e-3); lines copied from e9split_m99_static_tri.txt with lr -> 0.003.
+# submit: sbatch -p rtx2080ti --nodes=1 --ntasks=2 --exclude=node-141 --array=0-5%3 --export=ALL,D0_LIST=jobs/d0_lists/e9fix_m99_lin3e-3.txt,D0_OUT=results_d0_e9fix,D0_DATA=<d0_downstream_static_tri> jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+static_linear  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  1  10  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  1  100  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  1  700  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  2  10  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  2  100  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_M99  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  TxTyTtheta  2  700  0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200

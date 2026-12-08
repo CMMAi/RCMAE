@@ -1,0 +1,25 @@
+# Dynamic task v2 (stable protocol): fixed 1000 epochs, no early stopping (the best validation epoch is kept),
+# fine-tuning with the encoder lr x 0.1. scratch / fixC_M30 FT / frozen at n=100, 400, 1410 (3 seeds); P3, M30d, F30d FT at n=100, 400.
+# submit: sbatch --array=0-20%3 --export=ALL,D0_LIST=jobs/dyn_lists/dyn_v2.txt,D0_OUT=results_dyn jobs/dyn_downstream.sh
+# config  encoder  n_train  split  lrs  seeds  extra
+scratch_v2  none  1410  split0  0.001  0  --epochs 1000 --early_stop 100000
+fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  1410  split0  0.001  0  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+frozen_fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  1410  split0  0.001  0  --freeze_encoder true --epochs 1000 --early_stop 100000
+scratch_v2  none  1410  split0  0.001  1  --epochs 1000 --early_stop 100000
+fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  1410  split0  0.001  1  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+frozen_fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  1410  split0  0.001  1  --freeze_encoder true --epochs 1000 --early_stop 100000
+scratch_v2  none  1410  split0  0.001  2  --epochs 1000 --early_stop 100000
+fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  1410  split0  0.001  2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+frozen_fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  1410  split0  0.001  2  --freeze_encoder true --epochs 1000 --early_stop 100000
+scratch_v2  none  400  split0  0.001  0,1,2  --epochs 1000 --early_stop 100000
+fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  400  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+frozen_fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  400  split0  0.001  0,1,2  --freeze_encoder true --epochs 1000 --early_stop 100000
+fixC_P3_v2  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  400  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M30d_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M30d/full/*  400  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_F30d_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/F30d/full/*  400  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+scratch_v2  none  100  split0  0.001  0,1,2  --epochs 1000 --early_stop 100000
+fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  100  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+frozen_fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  100  split0  0.001  0,1,2  --freeze_encoder true --epochs 1000 --early_stop 100000
+fixC_P3_v2  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  100  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M30d_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M30d/full/*  100  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_F30d_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/F30d/full/*  100  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000

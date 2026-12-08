@@ -1,0 +1,10 @@
+# Dynamic task v2d: same protocol as dyn_v2.txt (fixed 1000 epochs, best validation epoch kept, FT encoder lr x 0.1),
+# completing the masking-ratio set on the dynamic task with M10, M50, M70 at n=100, 400 (3 seeds).
+# submit: sbatch --array=0-5%2 --export=ALL,D0_LIST=jobs/dyn_lists/dyn_v2d.txt,D0_OUT=results_dyn jobs/dyn_downstream.sh
+# config  encoder  n_train  split  lrs  seeds  extra
+fixC_M50_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  100  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M70_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M70/full/*  100  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M10_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M10/full/*  100  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M50_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  400  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M70_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M70/full/*  400  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M10_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M10/full/*  400  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000

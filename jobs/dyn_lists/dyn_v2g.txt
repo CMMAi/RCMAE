@@ -1,0 +1,9 @@
+# Dynamic task v2g: frozen-encoder probe for M99 and DGI at n=100, 400 (3 seeds), the
+# same recipe as frozen_fixC_M30_v2 in dyn_v2.txt (encoder frozen, GRU and head trained, 1000 epochs, best validation
+# epoch kept).
+# submit: sbatch --array=0-3%3 --export=ALL,D0_LIST=jobs/dyn_lists/dyn_v2g.txt,D0_OUT=results_dyn jobs/dyn_downstream.sh
+# config  encoder  n_train  split  lrs  seeds  extra
+frozen_fixC_M99_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  100  split0  0.001  0,1,2  --freeze_encoder true --epochs 1000 --early_stop 100000
+frozen_fixC_DGI_v2  $R/RCMAE_bugfix_dgi/results/pretrain_fix_corr/DGI/full/*  100  split0  0.001  0,1,2  --freeze_encoder true --epochs 1000 --early_stop 100000
+frozen_fixC_M99_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  400  split0  0.001  0,1,2  --freeze_encoder true --epochs 1000 --early_stop 100000
+frozen_fixC_DGI_v2  $R/RCMAE_bugfix_dgi/results/pretrain_fix_corr/DGI/full/*  400  split0  0.001  0,1,2  --freeze_encoder true --epochs 1000 --early_stop 100000

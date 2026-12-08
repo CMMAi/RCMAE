@@ -1,0 +1,33 @@
+# E7lr: fixC_P3 full fine-tuning lines of e7c_p3_static_tri.txt at lr 0.0003, 0.001, 0.01 (lr 3e-3 is in results_d0_e7c; for M30 in results_d0_d3); pick the lr per task and n on validation macro R2.
+# submit: sbatch --array=0-29%1 --export=ALL,D0_LIST=jobs/d0_lists/e7lr_p3_static_tri.txt,D0_OUT=results_d0_e7lr,D0_DATA=<d0_downstream_static_tri> jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  10  0.0003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  10  0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  10  0.01  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  25  0.0003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  25  0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  25  0.01  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  50  0.0003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  50  0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  50  0.01  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  100  0.0003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  100  0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  100  0.01  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  700  0.0003  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  700  0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_linear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  700  0.01  0,1,2,3,4  --static_labels tri --epochs 2000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  10  0.0003  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  10  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  10  0.01  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  25  0.0003  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  25  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  25  0.01  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  50  0.0003  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  50  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  50  0.01  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  100  0.0003  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  100  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  100  0.01  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  296  0.0003  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  296  0.001  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200
+static_nonlinear  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  296  0.01  0,1,2,3,4  --static_labels tri --epochs 1000 --early_stop 200

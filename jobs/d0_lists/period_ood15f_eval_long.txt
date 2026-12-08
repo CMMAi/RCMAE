@@ -1,0 +1,20 @@
+# 15-story OOD test of the long-budget period runs (results_d0_long, long_period.txt; read-only).
+# Main configs only (no --holdout runs). Every lr evaluated; the summary picks the lr on validation. CPU:
+# sbatch -p cpu-3g --gres=none --array=0-16%6 --export=ALL,D0_OUT=/path/to/project/RCMAE_d0b_tri/results_d0_long,D0_OOD15F_OUT=results_d0_ood15f_long,D0_LIST=jobs/d0_lists/period_ood15f_eval_long.txt jobs/d0_eval_ood15f.sh
+natural_period/TxTyTtheta/corrected/scratch/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M10/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M30/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M50/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M60/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M70/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M80/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_M90/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_P3/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_P2_L16/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_P2_L32/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/corrected/fixC_P2_L64/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/original/scratch/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/original/fix_M70/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/p1b/scratch/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/p1b/fix_P1b/split0_seed*_n*_lr*.json --device cpu
+natural_period/TxTyTtheta/p1b/leg_P1b/split0_seed*_n*_lr*.json --device cpu

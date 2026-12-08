@@ -1,0 +1,10 @@
+# Dynamic task v2b: same protocol as dyn_v2.txt (fixed 1000 epochs, best validation epoch kept, FT encoder lr x 0.1),
+# adding the high-masking encoders M90, M95 and the Deep Graph Infomax baseline at n=100, 400 (3 seeds).
+# submit: sbatch --array=0-5%3 --export=ALL,D0_LIST=jobs/dyn_lists/dyn_v2b.txt,D0_OUT=results_dyn jobs/dyn_downstream.sh
+# config  encoder  n_train  split  lrs  seeds  extra
+fixC_M95_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M95/full/*  100  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M90_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M90/full/*  100  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_DGI_v2  $R/RCMAE_bugfix_dgi/results/pretrain_fix_corr/DGI/full/*  100  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M95_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M95/full/*  400  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M90_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M90/full/*  400  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_DGI_v2  $R/RCMAE_bugfix_dgi/results/pretrain_fix_corr/DGI/full/*  400  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000

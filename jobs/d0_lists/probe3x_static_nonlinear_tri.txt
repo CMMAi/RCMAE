@@ -1,0 +1,26 @@
+# Probe round 3x: complete the frozen-encoder table (results_d0_probe3, same config names as probe3).
+# static: same lr extension as static_linear; n=100, 296 (all) new.
+# Epochs at large n are scaled down so the number of optimiser steps stays close to the n=50 runs.
+# Finished runs (same config/n/lr/seed) are skipped, so existing probe3 lrs at n=10/25/50 are not rerun.
+# submit (2080: --nodes=1 --ntasks=2): sbatch --array=0-19 --export=ALL,D0_LIST=jobs/d0_lists/probe3x_static_nonlinear_tri.txt,D0_DATA=<d0_downstream_static_tri>,D0_OUT=results_d0_probe3 jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+static_nonlinear  corrected  probe3_lin_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_lin_random  none  TxTyTtheta  0  10  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_mlp16_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_mlp16_random  none  TxTyTtheta  0  10  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_lin_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_lin_random  none  TxTyTtheta  0  25  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_mlp16_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_mlp16_random  none  TxTyTtheta  0  25  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_lin_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_lin_random  none  TxTyTtheta  0  50  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_mlp16_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_mlp16_random  none  TxTyTtheta  0  50  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --static_labels tri --epochs 1000
+static_nonlinear  corrected  probe3_lin_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --static_labels tri --epochs 500
+static_nonlinear  corrected  probe3_lin_random  none  TxTyTtheta  0  100  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --static_labels tri --epochs 500
+static_nonlinear  corrected  probe3_mlp16_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --static_labels tri --epochs 500
+static_nonlinear  corrected  probe3_mlp16_random  none  TxTyTtheta  0  100  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --static_labels tri --epochs 500
+static_nonlinear  corrected  probe3_lin_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  296  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --static_labels tri --epochs 200
+static_nonlinear  corrected  probe3_lin_random  none  TxTyTtheta  0  296  0.001,0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --static_labels tri --epochs 200
+static_nonlinear  corrected  probe3_mlp16_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  296  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --static_labels tri --epochs 200
+static_nonlinear  corrected  probe3_mlp16_random  none  TxTyTtheta  0  296  0.0003,0.001,0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --static_labels tri --epochs 200

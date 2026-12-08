@@ -1,0 +1,36 @@
+# Head without position (--head_position false): the period head sees the pooled encoder latent only, as in
+# MAE's downstream heads. The encoder input is unchanged (every node still carries the 6 position columns, incl.
+# the x/y grid counts and the story count). Question: with the head shortcut to the story count removed, does
+# the pretrained encoder help period prediction? Ablation only; the main protocol keeps the position columns.
+# Same recipes as the position-on runs: scratch / full FT / LP-FT (lpft_period_smalln.txt, 3000 ep) and the
+# frozen linear probe (probe3x_period.txt). run_d0 appends _nohp to every config folder.
+# submit: sbatch --array=0-27%1 --export=ALL,D0_LIST=jobs/d0_lists/headpos_period.txt,D0_OUT=results_d0_headpos jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+natural_period  corrected  scratch  none  TxTyTtheta  0  10  0.001,0.003  0,1,2,3,4  --epochs 3000 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03 --head_position false
+natural_period  corrected  probe3_lin_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 2000 --head_position false
+natural_period  corrected  probe3_lin_random  none  TxTyTtheta  0  10  0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 2000 --head_position false
+natural_period  corrected  probe3_mlp16_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --epochs 2000 --head_position false
+natural_period  corrected  scratch  none  TxTyTtheta  0  25  0.001,0.003  0,1,2,3,4  --epochs 3000 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03 --head_position false
+natural_period  corrected  probe3_lin_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 2000 --head_position false
+natural_period  corrected  probe3_lin_random  none  TxTyTtheta  0  25  0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 2000 --head_position false
+natural_period  corrected  probe3_mlp16_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --epochs 2000 --head_position false
+natural_period  corrected  scratch  none  TxTyTtheta  0  50  0.001,0.003  0,1,2,3,4  --epochs 3000 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03 --head_position false
+natural_period  corrected  probe3_lin_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 2000 --head_position false
+natural_period  corrected  probe3_lin_random  none  TxTyTtheta  0  50  0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 2000 --head_position false
+natural_period  corrected  probe3_mlp16_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --epochs 2000 --head_position false
+natural_period  corrected  scratch  none  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 3000 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.0003,0.001,0.003  0,1,2,3,4  --epochs 3000 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.01 --head_position false
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.0003,0.001  0,1,2,3,4  --epochs 3000 --lpft_epochs 500 --lpft_lr 0.03 --head_position false
+natural_period  corrected  probe3_lin_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 1000 --head_position false
+natural_period  corrected  probe3_lin_random  none  TxTyTtheta  0  100  0.003,0.01,0.03,0.1,0.3  0,1,2,3,4  --freeze_encoder true --hidden_dims 0 --epochs 1000 --head_position false
+natural_period  corrected  probe3_mlp16_fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.003,0.01,0.03,0.1  0,1,2,3,4  --freeze_encoder true --hidden_dims 16 --epochs 1000 --head_position false

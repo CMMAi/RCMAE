@@ -1,0 +1,148 @@
+{
+ "rule": "d0-period-labels-v1 (distinct assignment over first 6 modes, max sum of effective mass ratios)",
+ "generator": "tools/d0_make_period_labels.py",
+ "all": {
+  "n": 1000,
+  "degenerate": 276,
+  "torsion_not_third": 32,
+  "x_fundamental": 493,
+  "mixed": 0,
+  "uses_mode_beyond_3": 0,
+  "Tx_equals_Ty": 3,
+  "min_conf": 1.0,
+  "min_r": 0.6860849701973756,
+  "Ttheta_over_maxTxTy": {
+   "min": 0.6741061524020822,
+   "p05": 0.7128096667775584,
+   "median": 0.8133201958155778,
+   "p95": 0.8624465967498556,
+   "max": 0.8829647061111571
+  }
+ },
+ "subfolder:full_modal_no_PH": {
+  "n": 900,
+  "degenerate": 238,
+  "torsion_not_third": 29,
+  "x_fundamental": 438,
+  "mixed": 0,
+  "uses_mode_beyond_3": 0,
+  "Tx_equals_Ty": 3,
+  "min_conf": 1.0,
+  "min_r": 0.6860849701973756,
+  "Ttheta_over_maxTxTy": {
+   "min": 0.6741061524020822,
+   "p05": 0.7116113140666501,
+   "median": 0.8129949973670877,
+   "p95": 0.8618996286945244,
+   "max": 0.8829647061111571
+  }
+ },
+ "subfolder:full_natural_period_test_no_PH": {
+  "n": 100,
+  "degenerate": 38,
+  "torsion_not_third": 3,
+  "x_fundamental": 55,
+  "mixed": 0,
+  "uses_mode_beyond_3": 0,
+  "Tx_equals_Ty": 0,
+  "min_conf": 1.0,
+  "min_r": 0.699362505274442,
+  "Ttheta_over_maxTxTy": {
+   "min": 0.6957534737596728,
+   "p05": 0.7244389775346185,
+   "median": 0.8183466545491695,
+   "p95": 0.8652138517927643,
+   "max": 0.8763257778421215
+  }
+ },
+ "split_0:test": {
+  "n": 200,
+  "degenerate": 57,
+  "torsion_not_third": 8,
+  "x_fundamental": 97,
+  "mixed": 0,
+  "uses_mode_beyond_3": 0,
+  "Tx_equals_Ty": 0,
+  "min_conf": 1.0,
+  "min_r": 0.6860849701973756,
+  "Ttheta_over_maxTxTy": {
+   "min": 0.6754790918627165,
+   "p05": 0.6930140584912411,
+   "median": 0.8112083287094041,
+   "p95": 0.8652909823148908,
+   "max": 0.8829647061111571
+  }
+ },
+ "split_1:test": {
+  "n": 200,
+  "degenerate": 55,
+  "torsion_not_third": 11,
+  "x_fundamental": 104,
+  "mixed": 0,
+  "uses_mode_beyond_3": 0,
+  "Tx_equals_Ty": 1,
+  "min_conf": 1.0,
+  "min_r": 0.6899771915479623,
+  "Ttheta_over_maxTxTy": {
+   "min": 0.68998882404073,
+   "p05": 0.7167049240375039,
+   "median": 0.8151275658376139,
+   "p95": 0.8632706336677602,
+   "max": 0.8780642875516276
+  }
+ },
+ "split_2:test": {
+  "n": 200,
+  "degenerate": 64,
+  "torsion_not_third": 2,
+  "x_fundamental": 85,
+  "mixed": 0,
+  "uses_mode_beyond_3": 0,
+  "Tx_equals_Ty": 0,
+  "min_conf": 1.0,
+  "min_r": 0.6900962758685797,
+  "Ttheta_over_maxTxTy": {
+   "min": 0.6755949563604006,
+   "p05": 0.7341686799910552,
+   "median": 0.8178288095105406,
+   "p95": 0.8611786054103817,
+   "max": 0.8726957544614528
+  }
+ },
+ "mixed_frames": [],
+ "frames_using_mode_beyond_3": [],
+ "torsion_not_third_frames": [
+  "model142",
+  "model196",
+  "model206",
+  "model224",
+  "model257",
+  "model289",
+  "model351",
+  "model364",
+  "model377",
+  "model381",
+  "model419",
+  "model422",
+  "model457",
+  "model499",
+  "model545",
+  "model547",
+  "model555",
+  "model639",
+  "model653",
+  "model682",
+  "model688",
+  "model691",
+  "model709",
+  "model728",
+  "model755",
+  "model763",
+  "model767",
+  "model828",
+  "model838",
+  "model866",
+  "model889",
+  "model977"
+ ]
+}

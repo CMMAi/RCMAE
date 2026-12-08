@@ -1,0 +1,27 @@
+# OPTIONAL. Same LP-FT / discriminative-lr design for static_nonlinear tri, corrected variant, n = 10/25/50, 5 seeds,
+# 2000 epochs, no early stop (D3 static used early stop 200; here the budget matches the period check).
+# per n (6 lines): fixC_M30 LP-FT K in {200,500} x lpft_lr in {1e-2,3e-2}, stage-2 lr 3e-4 / 1e-3 (4 lines);
+# fixC_M30 --encoder_lr_mult 0.1 at lr 1e-3 / 3e-3; scratch control at lr 1e-3 / 3e-3 (same epoch budget).
+# run_d0 appends the option tag to the config folder: fixC_M30_lpft200_lplr0.01, fixC_M30_elr0.1, ... (scratch
+# stays 'scratch', so tools/d0_summarize.py pairs every tagged config with it). LP-FT selection = argmin
+# whole-validation MSE over both stages; the record's finetune.best_stage says which stage e* came from.
+# submit: sbatch --array=0-17%3 --export=ALL,D0_LIST=jobs/d0_lists/lpft_static_nonlinear_tri.txt,D0_DATA=/path/to/datasets/d0_downstream_static_tri,D0_OUT=results_d0_lpft jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 200 --lpft_lr 0.01
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 200 --lpft_lr 0.03
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 500 --lpft_lr 0.01
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 500 --lpft_lr 0.03
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  10  0.001,0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --encoder_lr_mult 0.1
+static_nonlinear  corrected  scratch  none  TxTyTtheta  0  10  0.001,0.003  0,1,2,3,4  --static_labels tri --epochs 2000
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 200 --lpft_lr 0.01
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 200 --lpft_lr 0.03
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 500 --lpft_lr 0.01
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 500 --lpft_lr 0.03
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  25  0.001,0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --encoder_lr_mult 0.1
+static_nonlinear  corrected  scratch  none  TxTyTtheta  0  25  0.001,0.003  0,1,2,3,4  --static_labels tri --epochs 2000
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 200 --lpft_lr 0.01
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 200 --lpft_lr 0.03
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 500 --lpft_lr 0.01
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.0003,0.001  0,1,2,3,4  --static_labels tri --epochs 2000 --lpft_epochs 500 --lpft_lr 0.03
+static_nonlinear  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  50  0.001,0.003  0,1,2,3,4  --static_labels tri --epochs 2000 --encoder_lr_mult 0.1
+static_nonlinear  corrected  scratch  none  TxTyTtheta  0  50  0.001,0.003  0,1,2,3,4  --static_labels tri --epochs 2000

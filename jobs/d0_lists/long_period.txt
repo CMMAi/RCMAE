@@ -1,0 +1,29 @@
+# Longer training (convergence check 10/05): natural period, 500 epochs + early stop 60, lr 1e-3/3e-3 for all configs
+# submit: sbatch --array=0-25%4 --export=ALL,D0_LIST=jobs/d0_lists/long_period.txt,D0_OUT=results_d0_long jobs/d0_downstream.sh
+# task  variant  config  encoder  labels  split  n_train  lrs  seeds  extra
+natural_period  corrected  scratch  none  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  original  scratch  none  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  p1b  scratch  none  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M10  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M10/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M50  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M60  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M60/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M70  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M70/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M80  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M80/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_M90  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M90/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_P3  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_P2_L16  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L16_M0.3/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_P2_L32  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L32_M0.3/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_P2_L64  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L64_M0.3/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  original  fix_M70  $R/RCMAE_bugfix/results/pretrain_fix/M70/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  p1b  fix_P1b  $R/RCMAE_bugfix_v2/results/pretrain_fix_p1b/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  p1b  leg_P1b  $R/RCMAE_fix_p1b/results/pretrain_leg/leg_P1b/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60
+natural_period  corrected  fixC_P4a  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P4a/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60 --holdout story13
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60 --holdout story13
+natural_period  corrected  scratch  none  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60 --holdout story13
+natural_period  corrected  fixC_P4b  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P4b/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60 --holdout xbay5
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60 --holdout xbay5
+natural_period  corrected  scratch  none  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60 --holdout xbay5
+natural_period  corrected  fixC_P4c  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P4c/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60 --holdout xspan1000
+natural_period  corrected  fixC_M30  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60 --holdout xspan1000
+natural_period  corrected  scratch  none  TxTyTtheta  0  100  0.001,0.003  0,1,2,3,4  --epochs 500 --early_stop 60 --holdout xspan1000

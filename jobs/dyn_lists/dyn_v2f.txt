@@ -1,0 +1,28 @@
+# Dynamic task v2f: small-data masking-ratio points n=10, 25, 50 for P3, M10, M30, M50, M70,
+# M90, M95 (3 seeds), plus n=10 for M99, scratch and DGI (their n=25, 50 are in dyn_v2e). Same protocol as dyn_v2.txt.
+# submit: sbatch --array=0-23%3 --export=ALL,D0_LIST=jobs/dyn_lists/dyn_v2f.txt,D0_OUT=results_dyn jobs/dyn_downstream.sh
+# config  encoder  n_train  split  lrs  seeds  extra
+fixC_M99_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  10  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+scratch_v2  none  10  split0  0.001  0,1,2  --epochs 1000 --early_stop 100000
+fixC_DGI_v2  $R/RCMAE_bugfix_dgi/results/pretrain_fix_corr/DGI/full/*  10  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P3_v2  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  10  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M10_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M10/full/*  10  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  10  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M50_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  10  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M70_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M70/full/*  10  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M90_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M90/full/*  10  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M95_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M95/full/*  10  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P3_v2  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  25  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M10_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M10/full/*  25  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  25  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M50_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  25  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M70_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M70/full/*  25  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M90_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M90/full/*  25  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M95_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M95/full/*  25  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P3_v2  $R/RCMAE_bugfix_v2/results/pretrain_fix_corr/P3/full/*  50  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M10_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M10/full/*  50  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M30_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M30/full/*  50  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M50_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M50/full/*  50  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M70_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M70/full/*  50  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M90_v2  $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M90/full/*  50  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M95_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M95/full/*  50  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000

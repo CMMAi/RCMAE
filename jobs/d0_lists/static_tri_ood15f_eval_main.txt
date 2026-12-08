@@ -1,0 +1,38 @@
+# 15-story static OOD test (tri) of the main configs in results_d0 (read-only): scratch per variant,
+# D1 fixC_M10-M90, fixC_P3, P2 latent sweep, fix_P1b / leg_P1b, lr-search fixC_M70 / fix_M70. Every lr is evaluated;
+# the summary uses the lr selected on validation. 34 array tasks, CPU:
+# sbatch -p cpu-3g --gres=none --array=0-33%6 --export=ALL,D0_OUT=/path/to/project/RCMAE_d0b_tri/results_d0,D0_OOD15F_OUT=results_d0_ood15f_static,D0_LIST=jobs/d0_lists/static_tri_ood15f_eval_main.txt jobs/d0_eval_ood15f_static.sh
+static_linear/static_tri/corrected/scratch/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_M10/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_M30/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_M50/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_M60/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_M70/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_M80/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_M90/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_P3/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_P2_L16/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_P2_L32/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_P2_L64/split0_*.json --device cpu
+static_linear/static_tri/original/scratch/split0_*.json --device cpu
+static_linear/static_tri/original/fix_M70/split0_*.json --device cpu
+static_linear/static_tri/p1b/scratch/split0_*.json --device cpu
+static_linear/static_tri/p1b/fix_P1b/split0_*.json --device cpu
+static_linear/static_tri/p1b/leg_P1b/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/scratch/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/fixC_M10/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/fixC_M30/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/fixC_M50/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/fixC_M60/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/fixC_M70/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/fixC_M80/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/fixC_M90/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/fixC_P3/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/fixC_P2_L16/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/fixC_P2_L32/split0_*.json --device cpu
+static_nonlinear/static_tri/corrected/fixC_P2_L64/split0_*.json --device cpu
+static_nonlinear/static_tri/original/scratch/split0_*.json --device cpu
+static_nonlinear/static_tri/original/fix_M70/split0_*.json --device cpu
+static_nonlinear/static_tri/p1b/scratch/split0_*.json --device cpu
+static_nonlinear/static_tri/p1b/fix_P1b/split0_*.json --device cpu
+static_nonlinear/static_tri/p1b/leg_P1b/split0_*.json --device cpu

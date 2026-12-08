@@ -1,0 +1,10 @@
+# D0 period acceptance: one seed per input variant, pretrained and scratch, split 0, n_train 100, lr 0.01.
+# task           variant    config     encoder                                                          labels      split n_train lrs  seeds
+natural_period   original   fix_M70    $R/RCMAE_bugfix/results/pretrain_fix/M70/full/*                  TxTyTtheta  0     100     0.01 0
+natural_period   original   scratch    none                                                             TxTyTtheta  0     100     0.01 0
+natural_period   original   fix_M70    $R/RCMAE_bugfix/results/pretrain_fix/M70/full/*                  T123        0     100     0.01 0
+# corrected-graph encoder (enable the next line once fixC_M70 has finished)
+#natural_period   corrected  fixC_M70   $R/RCMAE_bugfix_corr/results/pretrain_fix_corr/M70/full/*             TxTyTtheta  0     100     0.01 0
+natural_period   corrected  scratch    none                                                             TxTyTtheta  0     100     0.01 0
+natural_period   p1b        leg_P1b    $R/RCMAE_fix_p1b/results/pretrain_leg/leg_P1b/full/*             TxTyTtheta  0     100     0.01 0
+natural_period   p1b        scratch    none                                                             TxTyTtheta  0     100     0.01 0

@@ -1,0 +1,22 @@
+# Dynamic task v2h: latent 16 / 32 / 64 encoders pretrained at mask 0.99 (P2_L*_M0.99)
+# at n=400 (lines 0-8) and n=100 (lines 9-17), one seed per line, same protocol as dyn_v2.txt; latent 128 = fixC_M99_v2.
+# submit: sbatch --array=0-8%3 ... (v100-32g) and --array=9-17%3 -p rtx2080ti, D0_LIST=jobs/dyn_lists/dyn_v2h.txt,D0_OUT=results_dyn
+# config  encoder  n_train  split  lrs  seeds  extra
+fixC_P2_L16_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L16_M0.99/full/*  400  split0  0.001  0  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L16_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L16_M0.99/full/*  400  split0  0.001  1  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L16_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L16_M0.99/full/*  400  split0  0.001  2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L32_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L32_M0.99/full/*  400  split0  0.001  0  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L32_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L32_M0.99/full/*  400  split0  0.001  1  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L32_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L32_M0.99/full/*  400  split0  0.001  2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L64_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L64_M0.99/full/*  400  split0  0.001  0  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L64_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L64_M0.99/full/*  400  split0  0.001  1  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L64_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L64_M0.99/full/*  400  split0  0.001  2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L16_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L16_M0.99/full/*  100  split0  0.001  0  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L16_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L16_M0.99/full/*  100  split0  0.001  1  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L16_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L16_M0.99/full/*  100  split0  0.001  2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L32_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L32_M0.99/full/*  100  split0  0.001  0  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L32_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L32_M0.99/full/*  100  split0  0.001  1  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L32_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L32_M0.99/full/*  100  split0  0.001  2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L64_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L64_M0.99/full/*  100  split0  0.001  0  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L64_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L64_M0.99/full/*  100  split0  0.001  1  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_P2_L64_M99_v2  $R/RCMAE_bugfix_v3/results/pretrain_fix_corr/P2_L64_M0.99/full/*  100  split0  0.001  2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000

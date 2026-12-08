@@ -1,0 +1,6 @@
+# Dynamic task v2c: same protocol as dyn_v2.txt / dyn_v2b.txt (fixed 1000 epochs, best validation epoch kept, FT
+# encoder lr x 0.1), adding the main encoder fixC_M99 (chosen on validation 10/23) at n=100, 400 (3 seeds).
+# submit: sbatch --array=0-1%2 --export=ALL,D0_LIST=jobs/dyn_lists/dyn_v2c.txt,D0_OUT=results_dyn jobs/dyn_downstream.sh
+# config  encoder  n_train  split  lrs  seeds  extra
+fixC_M99_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  100  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000
+fixC_M99_v2  $R/RCMAE_bugfix_struct/results/pretrain_fix_corr/M99/full/*  400  split0  0.001  0,1,2  --encoder_lr_mult 0.1 --epochs 1000 --early_stop 100000

@@ -1,0 +1,12 @@
+# 15-story static OOD test (tri) of the long-budget linear runs (results_d0_long, long_static_linear_tri.txt;
+# read-only). Main configs only (no --holdout runs). CPU:
+# sbatch -p cpu-3g --gres=none --array=0-8 --export=ALL,D0_OUT=/path/to/project/RCMAE_d0b_tri/results_d0_long,D0_OOD15F_OUT=results_d0_ood15f_static_long,D0_LIST=jobs/d0_lists/static_linear_tri_ood15f_eval_long.txt jobs/d0_eval_ood15f_static.sh
+static_linear/static_tri/corrected/scratch/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_M30/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_P3/split0_*.json --device cpu
+static_linear/static_tri/corrected/fixC_P2_L16/split0_*.json --device cpu
+static_linear/static_tri/original/scratch/split0_*.json --device cpu
+static_linear/static_tri/original/fix_M70/split0_*.json --device cpu
+static_linear/static_tri/p1b/scratch/split0_*.json --device cpu
+static_linear/static_tri/p1b/fix_P1b/split0_*.json --device cpu
+static_linear/static_tri/p1b/leg_P1b/split0_*.json --device cpu

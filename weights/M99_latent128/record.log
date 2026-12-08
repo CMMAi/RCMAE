@@ -1,0 +1,1297 @@
+2026-10-22 02:16:30,144 - GraphAutoEncoder - INFO - ckpt_dir: results/pretrain_fix_corr/M99/full/2026_10_22__02_16_30__pid827384
+2026-10-22 02:16:30,144 - GraphAutoEncoder - INFO - Namespace(comment=' GraphAutoEncoder test ', ckpt_dir=PosixPath('results/pretrain_fix_corr/M99/full/2026_10_22__02_16_30__pid827384'), data_root='/path/to/datasets/graph_representation_corrected', dataset_name='full', other_datasets=['full_2'], whatAsNode='NodeAsNode', data_num=50000, random_sample=False, train_split_ratio=[0.7, 0.2, 0.1], holdout='none', pretrain=None, model='GraphAutoEncoder', mask_rate=0.99, masking='fixed', mask_unit='node', mask_dedup=False, noise_rate=0.1, gnn_num_layers=2, head_num=4, gnn_hidden_dim=96, latent_dim=128, decoder_hidden_dim=96, decoder_layers=2, _decoder_head_num=4, decoder_type='GAT', norm=True, act=True, position_feature=True, position_dim=6, drop_capacity_features=False, add_rebar_features=False, rebar_root=None, loss_function='MSE', alpha=3, lr=0.001, sch_factor=0.5, patience=10, epoch_num=300, batch_size=16, plot_num=1, post_analysis=True, training_time=0)
+2026-10-22 02:16:30,167 - GraphAutoEncoder - INFO - My GPU is Tesla V100-SXM2-32GB
+
+2026-10-22 02:18:40,210 - GraphAutoEncoder - INFO - Num of structure graph: 50000
+2026-10-22 02:18:40,210 - GraphAutoEncoder - INFO - Dataset loading time: 2.17 min
+2026-10-22 02:18:40,211 - GraphAutoEncoder - INFO - structure_1 graph data: Data(x=[360, 73], edge_index=[2, 1736], edge_attr=[1736, 11], y=[360, 12], grid_num=[3], path='/path/to/raw_frames/full_2/model29097')
+
+2026-10-22 02:21:07,072 - GraphAutoEncoder - INFO - Normalization time: 2.45 min
+2026-10-22 02:21:07,074 - GraphAutoEncoder - INFO - Normlization structure_1 graph: Data(x=[360, 73], edge_index=[2, 1736], edge_attr=[1736, 11], y=[360, 12], grid_num=[3], path='/path/to/raw_frames/full_2/model29097', sampled_index=[360])
+2026-10-22 02:21:07,074 - GraphAutoEncoder - INFO - Normalized feastures: 
+{'grid_num': [0, 14.0], 'coord': [0, 15.0], 'mass': [0, 203.70391845703125], 'fc': [0, 420.0], 'b': [0, 150.0], 'd': [0, 150.0], 'elem_length': [0, 4870.0], 'Mn': [0, 360821248.0], 'momB': [0, 1.0], 'momD': [0, 1.0], 'momE': [0, 0.20000000298023224], 'rotC': [0, 0.02500000037252903], 'rotD': [0, 0.0627586841583252], 'modal_shape': [0, 0.0284000001847744], 'period': [0, 3.3301899433135986]}
+
+2026-10-22 02:21:07,105 - GraphAutoEncoder - INFO - train data: 35000
+2026-10-22 02:21:07,105 - GraphAutoEncoder - INFO - valid data: 10000
+2026-10-22 02:21:07,105 - GraphAutoEncoder - INFO - test data: 5000
+2026-10-22 02:21:07,106 - GraphAutoEncoder - INFO - 
+2026-10-22 02:21:07,114 - GraphAutoEncoder - INFO - Batch size = 16
+2026-10-22 02:21:07,115 - GraphAutoEncoder - INFO - One mini DataBatch for training:
+DataBatch(x=[4509, 73], edge_index=[2, 21376], edge_attr=[21376, 11], y=[4509, 12], grid_num=[48], path=[16], sampled_index=[16], batch=[4509], ptr=[17])
+2026-10-22 02:21:08,141 - GraphAutoEncoder - INFO - GraphAutoEncoder(
+  (graphLatentEncoder): GraphLatentEncoder(
+    (conv_layers): ModuleList(
+      (0): GATv2Conv(73, 96, heads=4)
+      (1): GATv2Conv(96, 128, heads=4)
+    )
+    (norm): LayerNorm((96,), eps=1e-05, elementwise_affine=True)
+    (last_norm): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+    (activation): ReLU()
+  )
+  (graphLatentDecoder): GraphLatentDecoder(
+    (activation): ReLU()
+    (conv_layers): ModuleList(
+      (0): GATv2Conv(134, 96, heads=4)
+      (1): GATv2Conv(96, 67, heads=4)
+    )
+  )
+)
+2026-10-22 02:23:15,393 - GraphAutoEncoder - CRITICAL - Epo: 000, T_Loss: 0.042468, V_Loss: 0.024955, t_Loss: 0.024941, skipped batches (no node to reconstruct): 0, epoch time: 127.3 s, peak GPU memory: 0.79 GiB,
+Epo: 000, Tarining MSE of b: 0.064479, Validation MSE of b: 0.038495, Test MSE of b: 0.038485, 
+Epo: 000, Tarining MSE of d: 0.076400, Validation MSE of d: 0.044196, Test MSE of d: 0.044163, 
+Epo: 000, Tarining MSE of fc: 0.091196, Validation MSE of fc: 0.046554, Test MSE of fc: 0.046496
+2026-10-22 02:23:15,447 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.024955
+2026-10-22 02:25:18,313 - GraphAutoEncoder - CRITICAL - Epo: 001, T_Loss: 0.011618, V_Loss: 0.005002, t_Loss: 0.004999, skipped batches (no node to reconstruct): 0, epoch time: 122.9 s, peak GPU memory: 0.81 GiB,
+Epo: 001, Tarining MSE of b: 0.017499, Validation MSE of b: 0.007850, Test MSE of b: 0.007886, 
+Epo: 001, Tarining MSE of d: 0.018931, Validation MSE of d: 0.007984, Test MSE of d: 0.007977, 
+Epo: 001, Tarining MSE of fc: 0.017881, Validation MSE of fc: 0.007173, Test MSE of fc: 0.007169
+2026-10-22 02:25:18,369 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.005002
+2026-10-22 02:27:23,295 - GraphAutoEncoder - CRITICAL - Epo: 002, T_Loss: 0.003037, V_Loss: 0.001790, t_Loss: 0.001791, skipped batches (no node to reconstruct): 0, epoch time: 124.9 s, peak GPU memory: 0.83 GiB,
+Epo: 002, Tarining MSE of b: 0.005462, Validation MSE of b: 0.003798, Test MSE of b: 0.003825, 
+Epo: 002, Tarining MSE of d: 0.005293, Validation MSE of d: 0.003467, Test MSE of d: 0.003472, 
+Epo: 002, Tarining MSE of fc: 0.004838, Validation MSE of fc: 0.003366, Test MSE of fc: 0.003383
+2026-10-22 02:27:23,389 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.001790
+2026-10-22 02:29:27,412 - GraphAutoEncoder - CRITICAL - Epo: 003, T_Loss: 0.001363, V_Loss: 0.001114, t_Loss: 0.001120, skipped batches (no node to reconstruct): 0, epoch time: 124.0 s, peak GPU memory: 0.83 GiB,
+Epo: 003, Tarining MSE of b: 0.003160, Validation MSE of b: 0.002639, Test MSE of b: 0.002682, 
+Epo: 003, Tarining MSE of d: 0.002943, Validation MSE of d: 0.002792, Test MSE of d: 0.002798, 
+Epo: 003, Tarining MSE of fc: 0.002796, Validation MSE of fc: 0.002556, Test MSE of fc: 0.002599
+2026-10-22 02:29:27,491 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.001114
+2026-10-22 02:31:31,521 - GraphAutoEncoder - CRITICAL - Epo: 004, T_Loss: 0.001041, V_Loss: 0.001039, t_Loss: 0.001044, skipped batches (no node to reconstruct): 0, epoch time: 124.0 s, peak GPU memory: 0.83 GiB,
+Epo: 004, Tarining MSE of b: 0.002558, Validation MSE of b: 0.002527, Test MSE of b: 0.002556, 
+Epo: 004, Tarining MSE of d: 0.002514, Validation MSE of d: 0.002394, Test MSE of d: 0.002413, 
+Epo: 004, Tarining MSE of fc: 0.002260, Validation MSE of fc: 0.002313, Test MSE of fc: 0.002337
+2026-10-22 02:31:31,576 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.001039
+2026-10-22 02:33:38,406 - GraphAutoEncoder - CRITICAL - Epo: 005, T_Loss: 0.000954, V_Loss: 0.000937, t_Loss: 0.000941, skipped batches (no node to reconstruct): 0, epoch time: 126.8 s, peak GPU memory: 0.83 GiB,
+Epo: 005, Tarining MSE of b: 0.002335, Validation MSE of b: 0.002195, Test MSE of b: 0.002240, 
+Epo: 005, Tarining MSE of d: 0.002402, Validation MSE of d: 0.002348, Test MSE of d: 0.002361, 
+Epo: 005, Tarining MSE of fc: 0.002109, Validation MSE of fc: 0.002106, Test MSE of fc: 0.002111
+2026-10-22 02:33:38,460 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000937
+2026-10-22 02:35:42,480 - GraphAutoEncoder - CRITICAL - Epo: 006, T_Loss: 0.000920, V_Loss: 0.000942, t_Loss: 0.000949, skipped batches (no node to reconstruct): 0, epoch time: 124.0 s, peak GPU memory: 0.84 GiB,
+Epo: 006, Tarining MSE of b: 0.002235, Validation MSE of b: 0.002330, Test MSE of b: 0.002381, 
+Epo: 006, Tarining MSE of d: 0.002355, Validation MSE of d: 0.002339, Test MSE of d: 0.002354, 
+Epo: 006, Tarining MSE of fc: 0.002050, Validation MSE of fc: 0.002142, Test MSE of fc: 0.002158
+2026-10-22 02:37:43,411 - GraphAutoEncoder - CRITICAL - Epo: 007, T_Loss: 0.000889, V_Loss: 0.000877, t_Loss: 0.000880, skipped batches (no node to reconstruct): 0, epoch time: 120.9 s, peak GPU memory: 0.84 GiB,
+Epo: 007, Tarining MSE of b: 0.002159, Validation MSE of b: 0.002063, Test MSE of b: 0.002099, 
+Epo: 007, Tarining MSE of d: 0.002322, Validation MSE of d: 0.002452, Test MSE of d: 0.002474, 
+Epo: 007, Tarining MSE of fc: 0.001968, Validation MSE of fc: 0.001930, Test MSE of fc: 0.001936
+2026-10-22 02:37:43,467 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000877
+2026-10-22 02:39:42,146 - GraphAutoEncoder - CRITICAL - Epo: 008, T_Loss: 0.000874, V_Loss: 0.000869, t_Loss: 0.000873, skipped batches (no node to reconstruct): 0, epoch time: 118.7 s, peak GPU memory: 0.84 GiB,
+Epo: 008, Tarining MSE of b: 0.002124, Validation MSE of b: 0.002028, Test MSE of b: 0.002063, 
+Epo: 008, Tarining MSE of d: 0.002302, Validation MSE of d: 0.002231, Test MSE of d: 0.002239, 
+Epo: 008, Tarining MSE of fc: 0.001931, Validation MSE of fc: 0.002041, Test MSE of fc: 0.002076
+2026-10-22 02:39:42,200 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000869
+2026-10-22 02:41:44,121 - GraphAutoEncoder - CRITICAL - Epo: 009, T_Loss: 0.000859, V_Loss: 0.000871, t_Loss: 0.000880, skipped batches (no node to reconstruct): 0, epoch time: 121.9 s, peak GPU memory: 0.84 GiB,
+Epo: 009, Tarining MSE of b: 0.002084, Validation MSE of b: 0.002201, Test MSE of b: 0.002254, 
+Epo: 009, Tarining MSE of d: 0.002276, Validation MSE of d: 0.002240, Test MSE of d: 0.002252, 
+Epo: 009, Tarining MSE of fc: 0.001888, Validation MSE of fc: 0.002078, Test MSE of fc: 0.002122
+2026-10-22 02:43:48,126 - GraphAutoEncoder - CRITICAL - Epo: 010, T_Loss: 0.000846, V_Loss: 0.000847, t_Loss: 0.000852, skipped batches (no node to reconstruct): 0, epoch time: 124.0 s, peak GPU memory: 0.84 GiB,
+Epo: 010, Tarining MSE of b: 0.002057, Validation MSE of b: 0.001989, Test MSE of b: 0.002028, 
+Epo: 010, Tarining MSE of d: 0.002266, Validation MSE of d: 0.002255, Test MSE of d: 0.002263, 
+Epo: 010, Tarining MSE of fc: 0.001842, Validation MSE of fc: 0.001821, Test MSE of fc: 0.001831
+2026-10-22 02:43:48,182 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000847
+2026-10-22 02:45:56,387 - GraphAutoEncoder - CRITICAL - Epo: 011, T_Loss: 0.000839, V_Loss: 0.000831, t_Loss: 0.000837, skipped batches (no node to reconstruct): 0, epoch time: 128.2 s, peak GPU memory: 0.84 GiB,
+Epo: 011, Tarining MSE of b: 0.002037, Validation MSE of b: 0.001948, Test MSE of b: 0.001992, 
+Epo: 011, Tarining MSE of d: 0.002256, Validation MSE of d: 0.002399, Test MSE of d: 0.002406, 
+Epo: 011, Tarining MSE of fc: 0.001821, Validation MSE of fc: 0.001835, Test MSE of fc: 0.001859
+2026-10-22 02:45:56,443 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000831
+2026-10-22 02:48:01,539 - GraphAutoEncoder - CRITICAL - Epo: 012, T_Loss: 0.000834, V_Loss: 0.000831, t_Loss: 0.000835, skipped batches (no node to reconstruct): 0, epoch time: 125.1 s, peak GPU memory: 0.84 GiB,
+Epo: 012, Tarining MSE of b: 0.002020, Validation MSE of b: 0.001915, Test MSE of b: 0.001956, 
+Epo: 012, Tarining MSE of d: 0.002253, Validation MSE of d: 0.002242, Test MSE of d: 0.002262, 
+Epo: 012, Tarining MSE of fc: 0.001803, Validation MSE of fc: 0.001841, Test MSE of fc: 0.001847
+2026-10-22 02:50:00,613 - GraphAutoEncoder - CRITICAL - Epo: 013, T_Loss: 0.000824, V_Loss: 0.000820, t_Loss: 0.000825, skipped batches (no node to reconstruct): 0, epoch time: 119.1 s, peak GPU memory: 0.84 GiB,
+Epo: 013, Tarining MSE of b: 0.001993, Validation MSE of b: 0.001972, Test MSE of b: 0.002007, 
+Epo: 013, Tarining MSE of d: 0.002248, Validation MSE of d: 0.002195, Test MSE of d: 0.002207, 
+Epo: 013, Tarining MSE of fc: 0.001770, Validation MSE of fc: 0.001791, Test MSE of fc: 0.001816
+2026-10-22 02:50:00,668 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000820
+2026-10-22 02:52:07,181 - GraphAutoEncoder - CRITICAL - Epo: 014, T_Loss: 0.000819, V_Loss: 0.000835, t_Loss: 0.000840, skipped batches (no node to reconstruct): 0, epoch time: 126.5 s, peak GPU memory: 0.84 GiB,
+Epo: 014, Tarining MSE of b: 0.001980, Validation MSE of b: 0.002052, Test MSE of b: 0.002092, 
+Epo: 014, Tarining MSE of d: 0.002241, Validation MSE of d: 0.002210, Test MSE of d: 0.002224, 
+Epo: 014, Tarining MSE of fc: 0.001750, Validation MSE of fc: 0.001757, Test MSE of fc: 0.001773
+2026-10-22 02:54:10,153 - GraphAutoEncoder - CRITICAL - Epo: 015, T_Loss: 0.000816, V_Loss: 0.000804, t_Loss: 0.000809, skipped batches (no node to reconstruct): 0, epoch time: 123.0 s, peak GPU memory: 0.84 GiB,
+Epo: 015, Tarining MSE of b: 0.001978, Validation MSE of b: 0.001907, Test MSE of b: 0.001946, 
+Epo: 015, Tarining MSE of d: 0.002230, Validation MSE of d: 0.002212, Test MSE of d: 0.002222, 
+Epo: 015, Tarining MSE of fc: 0.001735, Validation MSE of fc: 0.001733, Test MSE of fc: 0.001751
+2026-10-22 02:54:10,205 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000804
+2026-10-22 02:56:16,060 - GraphAutoEncoder - CRITICAL - Epo: 016, T_Loss: 0.000814, V_Loss: 0.000845, t_Loss: 0.000848, skipped batches (no node to reconstruct): 0, epoch time: 125.9 s, peak GPU memory: 0.84 GiB,
+Epo: 016, Tarining MSE of b: 0.001975, Validation MSE of b: 0.002001, Test MSE of b: 0.002034, 
+Epo: 016, Tarining MSE of d: 0.002242, Validation MSE of d: 0.002216, Test MSE of d: 0.002227, 
+Epo: 016, Tarining MSE of fc: 0.001724, Validation MSE of fc: 0.001775, Test MSE of fc: 0.001792
+2026-10-22 02:58:27,583 - GraphAutoEncoder - CRITICAL - Epo: 017, T_Loss: 0.000805, V_Loss: 0.000803, t_Loss: 0.000808, skipped batches (no node to reconstruct): 0, epoch time: 131.5 s, peak GPU memory: 0.84 GiB,
+Epo: 017, Tarining MSE of b: 0.001958, Validation MSE of b: 0.001885, Test MSE of b: 0.001928, 
+Epo: 017, Tarining MSE of d: 0.002228, Validation MSE of d: 0.002181, Test MSE of d: 0.002195, 
+Epo: 017, Tarining MSE of fc: 0.001692, Validation MSE of fc: 0.001688, Test MSE of fc: 0.001698
+2026-10-22 02:58:27,640 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000803
+2026-10-22 03:00:38,770 - GraphAutoEncoder - CRITICAL - Epo: 018, T_Loss: 0.000797, V_Loss: 0.000799, t_Loss: 0.000804, skipped batches (no node to reconstruct): 0, epoch time: 131.1 s, peak GPU memory: 0.84 GiB,
+Epo: 018, Tarining MSE of b: 0.001938, Validation MSE of b: 0.001953, Test MSE of b: 0.002002, 
+Epo: 018, Tarining MSE of d: 0.002211, Validation MSE of d: 0.002257, Test MSE of d: 0.002277, 
+Epo: 018, Tarining MSE of fc: 0.001665, Validation MSE of fc: 0.001710, Test MSE of fc: 0.001718
+2026-10-22 03:00:38,827 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000799
+2026-10-22 03:02:51,020 - GraphAutoEncoder - CRITICAL - Epo: 019, T_Loss: 0.000798, V_Loss: 0.000787, t_Loss: 0.000791, skipped batches (no node to reconstruct): 0, epoch time: 132.2 s, peak GPU memory: 0.84 GiB,
+Epo: 019, Tarining MSE of b: 0.001944, Validation MSE of b: 0.001909, Test MSE of b: 0.001950, 
+Epo: 019, Tarining MSE of d: 0.002222, Validation MSE of d: 0.002161, Test MSE of d: 0.002174, 
+Epo: 019, Tarining MSE of fc: 0.001662, Validation MSE of fc: 0.001632, Test MSE of fc: 0.001648
+2026-10-22 03:02:51,075 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000787
+2026-10-22 03:05:05,977 - GraphAutoEncoder - CRITICAL - Epo: 020, T_Loss: 0.000792, V_Loss: 0.000786, t_Loss: 0.000791, skipped batches (no node to reconstruct): 0, epoch time: 134.9 s, peak GPU memory: 0.84 GiB,
+Epo: 020, Tarining MSE of b: 0.001925, Validation MSE of b: 0.001857, Test MSE of b: 0.001896, 
+Epo: 020, Tarining MSE of d: 0.002214, Validation MSE of d: 0.002237, Test MSE of d: 0.002247, 
+Epo: 020, Tarining MSE of fc: 0.001646, Validation MSE of fc: 0.001671, Test MSE of fc: 0.001685
+2026-10-22 03:05:06,032 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000786
+2026-10-22 03:07:17,195 - GraphAutoEncoder - CRITICAL - Epo: 021, T_Loss: 0.000787, V_Loss: 0.000792, t_Loss: 0.000797, skipped batches (no node to reconstruct): 0, epoch time: 131.2 s, peak GPU memory: 0.84 GiB,
+Epo: 021, Tarining MSE of b: 0.001911, Validation MSE of b: 0.001880, Test MSE of b: 0.001920, 
+Epo: 021, Tarining MSE of d: 0.002211, Validation MSE of d: 0.002264, Test MSE of d: 0.002275, 
+Epo: 021, Tarining MSE of fc: 0.001628, Validation MSE of fc: 0.001669, Test MSE of fc: 0.001693
+2026-10-22 03:09:28,460 - GraphAutoEncoder - CRITICAL - Epo: 022, T_Loss: 0.000782, V_Loss: 0.000793, t_Loss: 0.000798, skipped batches (no node to reconstruct): 0, epoch time: 131.3 s, peak GPU memory: 0.85 GiB,
+Epo: 022, Tarining MSE of b: 0.001894, Validation MSE of b: 0.001823, Test MSE of b: 0.001865, 
+Epo: 022, Tarining MSE of d: 0.002202, Validation MSE of d: 0.002193, Test MSE of d: 0.002206, 
+Epo: 022, Tarining MSE of fc: 0.001605, Validation MSE of fc: 0.001625, Test MSE of fc: 0.001643
+2026-10-22 03:11:39,197 - GraphAutoEncoder - CRITICAL - Epo: 023, T_Loss: 0.000779, V_Loss: 0.000777, t_Loss: 0.000782, skipped batches (no node to reconstruct): 0, epoch time: 130.7 s, peak GPU memory: 0.85 GiB,
+Epo: 023, Tarining MSE of b: 0.001883, Validation MSE of b: 0.001891, Test MSE of b: 0.001931, 
+Epo: 023, Tarining MSE of d: 0.002199, Validation MSE of d: 0.002162, Test MSE of d: 0.002171, 
+Epo: 023, Tarining MSE of fc: 0.001596, Validation MSE of fc: 0.001604, Test MSE of fc: 0.001610
+2026-10-22 03:11:39,253 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000777
+2026-10-22 03:13:46,339 - GraphAutoEncoder - CRITICAL - Epo: 024, T_Loss: 0.000775, V_Loss: 0.000770, t_Loss: 0.000776, skipped batches (no node to reconstruct): 0, epoch time: 127.1 s, peak GPU memory: 0.85 GiB,
+Epo: 024, Tarining MSE of b: 0.001877, Validation MSE of b: 0.001837, Test MSE of b: 0.001883, 
+Epo: 024, Tarining MSE of d: 0.002202, Validation MSE of d: 0.002169, Test MSE of d: 0.002183, 
+Epo: 024, Tarining MSE of fc: 0.001578, Validation MSE of fc: 0.001585, Test MSE of fc: 0.001601
+2026-10-22 03:13:46,394 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000770
+2026-10-22 03:15:55,257 - GraphAutoEncoder - CRITICAL - Epo: 025, T_Loss: 0.000772, V_Loss: 0.000767, t_Loss: 0.000771, skipped batches (no node to reconstruct): 0, epoch time: 128.9 s, peak GPU memory: 0.85 GiB,
+Epo: 025, Tarining MSE of b: 0.001869, Validation MSE of b: 0.001808, Test MSE of b: 0.001837, 
+Epo: 025, Tarining MSE of d: 0.002195, Validation MSE of d: 0.002150, Test MSE of d: 0.002167, 
+Epo: 025, Tarining MSE of fc: 0.001567, Validation MSE of fc: 0.001633, Test MSE of fc: 0.001660
+2026-10-22 03:15:55,312 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000767
+2026-10-22 03:18:05,934 - GraphAutoEncoder - CRITICAL - Epo: 026, T_Loss: 0.000769, V_Loss: 0.000772, t_Loss: 0.000777, skipped batches (no node to reconstruct): 0, epoch time: 130.6 s, peak GPU memory: 0.85 GiB,
+Epo: 026, Tarining MSE of b: 0.001869, Validation MSE of b: 0.001804, Test MSE of b: 0.001854, 
+Epo: 026, Tarining MSE of d: 0.002180, Validation MSE of d: 0.002153, Test MSE of d: 0.002169, 
+Epo: 026, Tarining MSE of fc: 0.001562, Validation MSE of fc: 0.001610, Test MSE of fc: 0.001616
+2026-10-22 03:20:13,487 - GraphAutoEncoder - CRITICAL - Epo: 027, T_Loss: 0.000767, V_Loss: 0.000767, t_Loss: 0.000773, skipped batches (no node to reconstruct): 0, epoch time: 127.6 s, peak GPU memory: 0.85 GiB,
+Epo: 027, Tarining MSE of b: 0.001866, Validation MSE of b: 0.001803, Test MSE of b: 0.001841, 
+Epo: 027, Tarining MSE of d: 0.002179, Validation MSE of d: 0.002136, Test MSE of d: 0.002149, 
+Epo: 027, Tarining MSE of fc: 0.001556, Validation MSE of fc: 0.001549, Test MSE of fc: 0.001561
+2026-10-22 03:22:22,414 - GraphAutoEncoder - CRITICAL - Epo: 028, T_Loss: 0.000763, V_Loss: 0.000772, t_Loss: 0.000774, skipped batches (no node to reconstruct): 0, epoch time: 128.9 s, peak GPU memory: 0.85 GiB,
+Epo: 028, Tarining MSE of b: 0.001859, Validation MSE of b: 0.001837, Test MSE of b: 0.001872, 
+Epo: 028, Tarining MSE of d: 0.002163, Validation MSE of d: 0.002180, Test MSE of d: 0.002199, 
+Epo: 028, Tarining MSE of fc: 0.001544, Validation MSE of fc: 0.001631, Test MSE of fc: 0.001633
+2026-10-22 03:24:21,244 - GraphAutoEncoder - CRITICAL - Epo: 029, T_Loss: 0.000764, V_Loss: 0.000757, t_Loss: 0.000761, skipped batches (no node to reconstruct): 0, epoch time: 118.8 s, peak GPU memory: 0.85 GiB,
+Epo: 029, Tarining MSE of b: 0.001861, Validation MSE of b: 0.001813, Test MSE of b: 0.001855, 
+Epo: 029, Tarining MSE of d: 0.002140, Validation MSE of d: 0.002103, Test MSE of d: 0.002117, 
+Epo: 029, Tarining MSE of fc: 0.001549, Validation MSE of fc: 0.001540, Test MSE of fc: 0.001545
+2026-10-22 03:24:21,298 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000757
+2026-10-22 03:26:20,307 - GraphAutoEncoder - CRITICAL - Epo: 030, T_Loss: 0.000758, V_Loss: 0.000752, t_Loss: 0.000755, skipped batches (no node to reconstruct): 0, epoch time: 119.0 s, peak GPU memory: 0.85 GiB,
+Epo: 030, Tarining MSE of b: 0.001849, Validation MSE of b: 0.001795, Test MSE of b: 0.001826, 
+Epo: 030, Tarining MSE of d: 0.002118, Validation MSE of d: 0.002180, Test MSE of d: 0.002188, 
+Epo: 030, Tarining MSE of fc: 0.001533, Validation MSE of fc: 0.001541, Test MSE of fc: 0.001546
+2026-10-22 03:26:20,360 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000752
+2026-10-22 03:28:22,398 - GraphAutoEncoder - CRITICAL - Epo: 031, T_Loss: 0.000755, V_Loss: 0.000758, t_Loss: 0.000762, skipped batches (no node to reconstruct): 0, epoch time: 122.0 s, peak GPU memory: 0.85 GiB,
+Epo: 031, Tarining MSE of b: 0.001843, Validation MSE of b: 0.001789, Test MSE of b: 0.001829, 
+Epo: 031, Tarining MSE of d: 0.002112, Validation MSE of d: 0.002159, Test MSE of d: 0.002177, 
+Epo: 031, Tarining MSE of fc: 0.001522, Validation MSE of fc: 0.001547, Test MSE of fc: 0.001560
+2026-10-22 03:30:21,690 - GraphAutoEncoder - CRITICAL - Epo: 032, T_Loss: 0.000754, V_Loss: 0.000754, t_Loss: 0.000757, skipped batches (no node to reconstruct): 0, epoch time: 119.3 s, peak GPU memory: 0.85 GiB,
+Epo: 032, Tarining MSE of b: 0.001842, Validation MSE of b: 0.001811, Test MSE of b: 0.001841, 
+Epo: 032, Tarining MSE of d: 0.002103, Validation MSE of d: 0.002158, Test MSE of d: 0.002166, 
+Epo: 032, Tarining MSE of fc: 0.001526, Validation MSE of fc: 0.001541, Test MSE of fc: 0.001554
+2026-10-22 03:32:23,682 - GraphAutoEncoder - CRITICAL - Epo: 033, T_Loss: 0.000754, V_Loss: 0.000757, t_Loss: 0.000764, skipped batches (no node to reconstruct): 0, epoch time: 122.0 s, peak GPU memory: 0.85 GiB,
+Epo: 033, Tarining MSE of b: 0.001844, Validation MSE of b: 0.001816, Test MSE of b: 0.001872, 
+Epo: 033, Tarining MSE of d: 0.002105, Validation MSE of d: 0.002127, Test MSE of d: 0.002137, 
+Epo: 033, Tarining MSE of fc: 0.001524, Validation MSE of fc: 0.001541, Test MSE of fc: 0.001556
+2026-10-22 03:34:25,671 - GraphAutoEncoder - CRITICAL - Epo: 034, T_Loss: 0.000751, V_Loss: 0.000742, t_Loss: 0.000749, skipped batches (no node to reconstruct): 0, epoch time: 122.0 s, peak GPU memory: 0.85 GiB,
+Epo: 034, Tarining MSE of b: 0.001836, Validation MSE of b: 0.001778, Test MSE of b: 0.001821, 
+Epo: 034, Tarining MSE of d: 0.002092, Validation MSE of d: 0.002068, Test MSE of d: 0.002084, 
+Epo: 034, Tarining MSE of fc: 0.001516, Validation MSE of fc: 0.001534, Test MSE of fc: 0.001558
+2026-10-22 03:34:25,725 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000742
+2026-10-22 03:36:27,204 - GraphAutoEncoder - CRITICAL - Epo: 035, T_Loss: 0.000752, V_Loss: 0.000756, t_Loss: 0.000761, skipped batches (no node to reconstruct): 0, epoch time: 121.5 s, peak GPU memory: 0.85 GiB,
+Epo: 035, Tarining MSE of b: 0.001840, Validation MSE of b: 0.001804, Test MSE of b: 0.001849, 
+Epo: 035, Tarining MSE of d: 0.002093, Validation MSE of d: 0.002120, Test MSE of d: 0.002129, 
+Epo: 035, Tarining MSE of fc: 0.001519, Validation MSE of fc: 0.001538, Test MSE of fc: 0.001553
+2026-10-22 03:38:27,506 - GraphAutoEncoder - CRITICAL - Epo: 036, T_Loss: 0.000750, V_Loss: 0.000750, t_Loss: 0.000756, skipped batches (no node to reconstruct): 0, epoch time: 120.3 s, peak GPU memory: 0.85 GiB,
+Epo: 036, Tarining MSE of b: 0.001833, Validation MSE of b: 0.001779, Test MSE of b: 0.001833, 
+Epo: 036, Tarining MSE of d: 0.002082, Validation MSE of d: 0.002152, Test MSE of d: 0.002165, 
+Epo: 036, Tarining MSE of fc: 0.001517, Validation MSE of fc: 0.001520, Test MSE of fc: 0.001543
+2026-10-22 03:40:24,285 - GraphAutoEncoder - CRITICAL - Epo: 037, T_Loss: 0.000746, V_Loss: 0.000747, t_Loss: 0.000752, skipped batches (no node to reconstruct): 0, epoch time: 116.8 s, peak GPU memory: 0.85 GiB,
+Epo: 037, Tarining MSE of b: 0.001829, Validation MSE of b: 0.001782, Test MSE of b: 0.001823, 
+Epo: 037, Tarining MSE of d: 0.002072, Validation MSE of d: 0.002084, Test MSE of d: 0.002095, 
+Epo: 037, Tarining MSE of fc: 0.001508, Validation MSE of fc: 0.001504, Test MSE of fc: 0.001520
+2026-10-22 03:42:29,235 - GraphAutoEncoder - CRITICAL - Epo: 038, T_Loss: 0.000744, V_Loss: 0.000740, t_Loss: 0.000744, skipped batches (no node to reconstruct): 0, epoch time: 124.9 s, peak GPU memory: 0.85 GiB,
+Epo: 038, Tarining MSE of b: 0.001825, Validation MSE of b: 0.001768, Test MSE of b: 0.001803, 
+Epo: 038, Tarining MSE of d: 0.002057, Validation MSE of d: 0.002073, Test MSE of d: 0.002088, 
+Epo: 038, Tarining MSE of fc: 0.001505, Validation MSE of fc: 0.001497, Test MSE of fc: 0.001512
+2026-10-22 03:42:29,289 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000740
+2026-10-22 03:44:32,299 - GraphAutoEncoder - CRITICAL - Epo: 039, T_Loss: 0.000745, V_Loss: 0.000734, t_Loss: 0.000740, skipped batches (no node to reconstruct): 0, epoch time: 123.0 s, peak GPU memory: 0.85 GiB,
+Epo: 039, Tarining MSE of b: 0.001825, Validation MSE of b: 0.001762, Test MSE of b: 0.001801, 
+Epo: 039, Tarining MSE of d: 0.002054, Validation MSE of d: 0.002016, Test MSE of d: 0.002031, 
+Epo: 039, Tarining MSE of fc: 0.001504, Validation MSE of fc: 0.001500, Test MSE of fc: 0.001530
+2026-10-22 03:44:32,353 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000734
+2026-10-22 03:46:36,285 - GraphAutoEncoder - CRITICAL - Epo: 040, T_Loss: 0.000743, V_Loss: 0.000739, t_Loss: 0.000742, skipped batches (no node to reconstruct): 0, epoch time: 123.9 s, peak GPU memory: 0.85 GiB,
+Epo: 040, Tarining MSE of b: 0.001823, Validation MSE of b: 0.001779, Test MSE of b: 0.001816, 
+Epo: 040, Tarining MSE of d: 0.002040, Validation MSE of d: 0.002048, Test MSE of d: 0.002056, 
+Epo: 040, Tarining MSE of fc: 0.001497, Validation MSE of fc: 0.001489, Test MSE of fc: 0.001501
+2026-10-22 03:48:35,656 - GraphAutoEncoder - CRITICAL - Epo: 041, T_Loss: 0.000741, V_Loss: 0.000743, t_Loss: 0.000747, skipped batches (no node to reconstruct): 0, epoch time: 119.4 s, peak GPU memory: 0.85 GiB,
+Epo: 041, Tarining MSE of b: 0.001820, Validation MSE of b: 0.001802, Test MSE of b: 0.001838, 
+Epo: 041, Tarining MSE of d: 0.002033, Validation MSE of d: 0.002033, Test MSE of d: 0.002048, 
+Epo: 041, Tarining MSE of fc: 0.001495, Validation MSE of fc: 0.001502, Test MSE of fc: 0.001515
+2026-10-22 03:50:37,659 - GraphAutoEncoder - CRITICAL - Epo: 042, T_Loss: 0.000742, V_Loss: 0.000739, t_Loss: 0.000746, skipped batches (no node to reconstruct): 0, epoch time: 122.0 s, peak GPU memory: 0.85 GiB,
+Epo: 042, Tarining MSE of b: 0.001824, Validation MSE of b: 0.001774, Test MSE of b: 0.001824, 
+Epo: 042, Tarining MSE of d: 0.002035, Validation MSE of d: 0.002014, Test MSE of d: 0.002027, 
+Epo: 042, Tarining MSE of fc: 0.001501, Validation MSE of fc: 0.001493, Test MSE of fc: 0.001513
+2026-10-22 03:52:41,058 - GraphAutoEncoder - CRITICAL - Epo: 043, T_Loss: 0.000741, V_Loss: 0.000747, t_Loss: 0.000752, skipped batches (no node to reconstruct): 0, epoch time: 123.4 s, peak GPU memory: 0.85 GiB,
+Epo: 043, Tarining MSE of b: 0.001819, Validation MSE of b: 0.001774, Test MSE of b: 0.001820, 
+Epo: 043, Tarining MSE of d: 0.002034, Validation MSE of d: 0.002057, Test MSE of d: 0.002070, 
+Epo: 043, Tarining MSE of fc: 0.001496, Validation MSE of fc: 0.001525, Test MSE of fc: 0.001533
+2026-10-22 03:54:43,086 - GraphAutoEncoder - CRITICAL - Epo: 044, T_Loss: 0.000738, V_Loss: 0.000737, t_Loss: 0.000743, skipped batches (no node to reconstruct): 0, epoch time: 122.0 s, peak GPU memory: 0.85 GiB,
+Epo: 044, Tarining MSE of b: 0.001815, Validation MSE of b: 0.001756, Test MSE of b: 0.001793, 
+Epo: 044, Tarining MSE of d: 0.002020, Validation MSE of d: 0.002080, Test MSE of d: 0.002099, 
+Epo: 044, Tarining MSE of fc: 0.001489, Validation MSE of fc: 0.001501, Test MSE of fc: 0.001525
+2026-10-22 03:56:49,353 - GraphAutoEncoder - CRITICAL - Epo: 045, T_Loss: 0.000739, V_Loss: 0.000734, t_Loss: 0.000738, skipped batches (no node to reconstruct): 0, epoch time: 126.3 s, peak GPU memory: 0.85 GiB,
+Epo: 045, Tarining MSE of b: 0.001813, Validation MSE of b: 0.001773, Test MSE of b: 0.001809, 
+Epo: 045, Tarining MSE of d: 0.002023, Validation MSE of d: 0.002003, Test MSE of d: 0.002020, 
+Epo: 045, Tarining MSE of fc: 0.001489, Validation MSE of fc: 0.001505, Test MSE of fc: 0.001513
+2026-10-22 03:58:55,944 - GraphAutoEncoder - CRITICAL - Epo: 046, T_Loss: 0.000737, V_Loss: 0.000727, t_Loss: 0.000732, skipped batches (no node to reconstruct): 0, epoch time: 126.6 s, peak GPU memory: 0.85 GiB,
+Epo: 046, Tarining MSE of b: 0.001810, Validation MSE of b: 0.001750, Test MSE of b: 0.001791, 
+Epo: 046, Tarining MSE of d: 0.002017, Validation MSE of d: 0.001986, Test MSE of d: 0.001998, 
+Epo: 046, Tarining MSE of fc: 0.001486, Validation MSE of fc: 0.001471, Test MSE of fc: 0.001486
+2026-10-22 03:58:55,999 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000727
+2026-10-22 04:01:00,062 - GraphAutoEncoder - CRITICAL - Epo: 047, T_Loss: 0.000735, V_Loss: 0.000755, t_Loss: 0.000759, skipped batches (no node to reconstruct): 0, epoch time: 124.1 s, peak GPU memory: 0.85 GiB,
+Epo: 047, Tarining MSE of b: 0.001808, Validation MSE of b: 0.001767, Test MSE of b: 0.001802, 
+Epo: 047, Tarining MSE of d: 0.002014, Validation MSE of d: 0.002081, Test MSE of d: 0.002090, 
+Epo: 047, Tarining MSE of fc: 0.001484, Validation MSE of fc: 0.001537, Test MSE of fc: 0.001557
+2026-10-22 04:03:04,917 - GraphAutoEncoder - CRITICAL - Epo: 048, T_Loss: 0.000733, V_Loss: 0.000739, t_Loss: 0.000745, skipped batches (no node to reconstruct): 0, epoch time: 124.9 s, peak GPU memory: 0.85 GiB,
+Epo: 048, Tarining MSE of b: 0.001804, Validation MSE of b: 0.001757, Test MSE of b: 0.001798, 
+Epo: 048, Tarining MSE of d: 0.002005, Validation MSE of d: 0.002044, Test MSE of d: 0.002060, 
+Epo: 048, Tarining MSE of fc: 0.001476, Validation MSE of fc: 0.001537, Test MSE of fc: 0.001566
+2026-10-22 04:05:13,934 - GraphAutoEncoder - CRITICAL - Epo: 049, T_Loss: 0.000735, V_Loss: 0.000735, t_Loss: 0.000738, skipped batches (no node to reconstruct): 0, epoch time: 129.0 s, peak GPU memory: 0.85 GiB,
+Epo: 049, Tarining MSE of b: 0.001807, Validation MSE of b: 0.001750, Test MSE of b: 0.001794, 
+Epo: 049, Tarining MSE of d: 0.002011, Validation MSE of d: 0.001986, Test MSE of d: 0.001998, 
+Epo: 049, Tarining MSE of fc: 0.001483, Validation MSE of fc: 0.001527, Test MSE of fc: 0.001533
+2026-10-22 04:07:22,233 - GraphAutoEncoder - CRITICAL - Epo: 050, T_Loss: 0.000732, V_Loss: 0.000732, t_Loss: 0.000737, skipped batches (no node to reconstruct): 0, epoch time: 128.3 s, peak GPU memory: 0.85 GiB,
+Epo: 050, Tarining MSE of b: 0.001798, Validation MSE of b: 0.001753, Test MSE of b: 0.001794, 
+Epo: 050, Tarining MSE of d: 0.002000, Validation MSE of d: 0.001991, Test MSE of d: 0.002004, 
+Epo: 050, Tarining MSE of fc: 0.001481, Validation MSE of fc: 0.001471, Test MSE of fc: 0.001494
+2026-10-22 04:09:31,792 - GraphAutoEncoder - CRITICAL - Epo: 051, T_Loss: 0.000732, V_Loss: 0.000727, t_Loss: 0.000733, skipped batches (no node to reconstruct): 0, epoch time: 129.6 s, peak GPU memory: 0.85 GiB,
+Epo: 051, Tarining MSE of b: 0.001798, Validation MSE of b: 0.001741, Test MSE of b: 0.001781, 
+Epo: 051, Tarining MSE of d: 0.001998, Validation MSE of d: 0.002020, Test MSE of d: 0.002031, 
+Epo: 051, Tarining MSE of fc: 0.001475, Validation MSE of fc: 0.001463, Test MSE of fc: 0.001489
+2026-10-22 04:09:31,848 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000727
+2026-10-22 04:11:41,521 - GraphAutoEncoder - CRITICAL - Epo: 052, T_Loss: 0.000731, V_Loss: 0.000724, t_Loss: 0.000727, skipped batches (no node to reconstruct): 0, epoch time: 129.7 s, peak GPU memory: 0.85 GiB,
+Epo: 052, Tarining MSE of b: 0.001800, Validation MSE of b: 0.001745, Test MSE of b: 0.001787, 
+Epo: 052, Tarining MSE of d: 0.001994, Validation MSE of d: 0.002029, Test MSE of d: 0.002039, 
+Epo: 052, Tarining MSE of fc: 0.001467, Validation MSE of fc: 0.001457, Test MSE of fc: 0.001472
+2026-10-22 04:11:41,576 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000724
+2026-10-22 04:13:51,605 - GraphAutoEncoder - CRITICAL - Epo: 053, T_Loss: 0.000730, V_Loss: 0.000729, t_Loss: 0.000731, skipped batches (no node to reconstruct): 0, epoch time: 130.0 s, peak GPU memory: 0.85 GiB,
+Epo: 053, Tarining MSE of b: 0.001799, Validation MSE of b: 0.001771, Test MSE of b: 0.001797, 
+Epo: 053, Tarining MSE of d: 0.001990, Validation MSE of d: 0.002023, Test MSE of d: 0.002031, 
+Epo: 053, Tarining MSE of fc: 0.001467, Validation MSE of fc: 0.001482, Test MSE of fc: 0.001495
+2026-10-22 04:15:53,200 - GraphAutoEncoder - CRITICAL - Epo: 054, T_Loss: 0.000730, V_Loss: 0.000726, t_Loss: 0.000732, skipped batches (no node to reconstruct): 0, epoch time: 121.6 s, peak GPU memory: 0.85 GiB,
+Epo: 054, Tarining MSE of b: 0.001797, Validation MSE of b: 0.001745, Test MSE of b: 0.001791, 
+Epo: 054, Tarining MSE of d: 0.001993, Validation MSE of d: 0.001990, Test MSE of d: 0.002005, 
+Epo: 054, Tarining MSE of fc: 0.001471, Validation MSE of fc: 0.001455, Test MSE of fc: 0.001473
+2026-10-22 04:17:57,781 - GraphAutoEncoder - CRITICAL - Epo: 055, T_Loss: 0.000729, V_Loss: 0.000730, t_Loss: 0.000734, skipped batches (no node to reconstruct): 0, epoch time: 124.6 s, peak GPU memory: 0.85 GiB,
+Epo: 055, Tarining MSE of b: 0.001797, Validation MSE of b: 0.001748, Test MSE of b: 0.001787, 
+Epo: 055, Tarining MSE of d: 0.001988, Validation MSE of d: 0.001968, Test MSE of d: 0.001983, 
+Epo: 055, Tarining MSE of fc: 0.001467, Validation MSE of fc: 0.001486, Test MSE of fc: 0.001508
+2026-10-22 04:20:00,596 - GraphAutoEncoder - CRITICAL - Epo: 056, T_Loss: 0.000729, V_Loss: 0.000725, t_Loss: 0.000731, skipped batches (no node to reconstruct): 0, epoch time: 122.8 s, peak GPU memory: 0.85 GiB,
+Epo: 056, Tarining MSE of b: 0.001801, Validation MSE of b: 0.001762, Test MSE of b: 0.001801, 
+Epo: 056, Tarining MSE of d: 0.001983, Validation MSE of d: 0.001962, Test MSE of d: 0.001978, 
+Epo: 056, Tarining MSE of fc: 0.001471, Validation MSE of fc: 0.001467, Test MSE of fc: 0.001489
+2026-10-22 04:22:03,887 - GraphAutoEncoder - CRITICAL - Epo: 057, T_Loss: 0.000730, V_Loss: 0.000730, t_Loss: 0.000733, skipped batches (no node to reconstruct): 0, epoch time: 123.3 s, peak GPU memory: 0.85 GiB,
+Epo: 057, Tarining MSE of b: 0.001799, Validation MSE of b: 0.001742, Test MSE of b: 0.001783, 
+Epo: 057, Tarining MSE of d: 0.001982, Validation MSE of d: 0.001965, Test MSE of d: 0.001977, 
+Epo: 057, Tarining MSE of fc: 0.001469, Validation MSE of fc: 0.001468, Test MSE of fc: 0.001481
+2026-10-22 04:24:05,836 - GraphAutoEncoder - CRITICAL - Epo: 058, T_Loss: 0.000726, V_Loss: 0.000728, t_Loss: 0.000733, skipped batches (no node to reconstruct): 0, epoch time: 121.9 s, peak GPU memory: 0.85 GiB,
+Epo: 058, Tarining MSE of b: 0.001793, Validation MSE of b: 0.001755, Test MSE of b: 0.001799, 
+Epo: 058, Tarining MSE of d: 0.001979, Validation MSE of d: 0.001968, Test MSE of d: 0.001982, 
+Epo: 058, Tarining MSE of fc: 0.001456, Validation MSE of fc: 0.001446, Test MSE of fc: 0.001463
+2026-10-22 04:26:14,657 - GraphAutoEncoder - CRITICAL - Epo: 059, T_Loss: 0.000727, V_Loss: 0.000722, t_Loss: 0.000727, skipped batches (no node to reconstruct): 0, epoch time: 128.8 s, peak GPU memory: 0.85 GiB,
+Epo: 059, Tarining MSE of b: 0.001795, Validation MSE of b: 0.001728, Test MSE of b: 0.001774, 
+Epo: 059, Tarining MSE of d: 0.001977, Validation MSE of d: 0.001956, Test MSE of d: 0.001970, 
+Epo: 059, Tarining MSE of fc: 0.001457, Validation MSE of fc: 0.001488, Test MSE of fc: 0.001497
+2026-10-22 04:26:14,714 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000722
+2026-10-22 04:28:20,769 - GraphAutoEncoder - CRITICAL - Epo: 060, T_Loss: 0.000727, V_Loss: 0.000721, t_Loss: 0.000726, skipped batches (no node to reconstruct): 0, epoch time: 126.1 s, peak GPU memory: 0.85 GiB,
+Epo: 060, Tarining MSE of b: 0.001791, Validation MSE of b: 0.001734, Test MSE of b: 0.001773, 
+Epo: 060, Tarining MSE of d: 0.001974, Validation MSE of d: 0.001952, Test MSE of d: 0.001965, 
+Epo: 060, Tarining MSE of fc: 0.001463, Validation MSE of fc: 0.001476, Test MSE of fc: 0.001498
+2026-10-22 04:28:20,824 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000721
+2026-10-22 04:30:27,876 - GraphAutoEncoder - CRITICAL - Epo: 061, T_Loss: 0.000725, V_Loss: 0.000718, t_Loss: 0.000722, skipped batches (no node to reconstruct): 0, epoch time: 127.1 s, peak GPU memory: 0.85 GiB,
+Epo: 061, Tarining MSE of b: 0.001789, Validation MSE of b: 0.001733, Test MSE of b: 0.001771, 
+Epo: 061, Tarining MSE of d: 0.001971, Validation MSE of d: 0.001940, Test MSE of d: 0.001948, 
+Epo: 061, Tarining MSE of fc: 0.001453, Validation MSE of fc: 0.001445, Test MSE of fc: 0.001456
+2026-10-22 04:30:27,933 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000718
+2026-10-22 04:32:38,072 - GraphAutoEncoder - CRITICAL - Epo: 062, T_Loss: 0.000726, V_Loss: 0.000722, t_Loss: 0.000727, skipped batches (no node to reconstruct): 0, epoch time: 130.1 s, peak GPU memory: 0.85 GiB,
+Epo: 062, Tarining MSE of b: 0.001790, Validation MSE of b: 0.001757, Test MSE of b: 0.001795, 
+Epo: 062, Tarining MSE of d: 0.001974, Validation MSE of d: 0.001954, Test MSE of d: 0.001969, 
+Epo: 062, Tarining MSE of fc: 0.001459, Validation MSE of fc: 0.001454, Test MSE of fc: 0.001473
+2026-10-22 04:34:46,914 - GraphAutoEncoder - CRITICAL - Epo: 063, T_Loss: 0.000724, V_Loss: 0.000719, t_Loss: 0.000727, skipped batches (no node to reconstruct): 0, epoch time: 128.8 s, peak GPU memory: 0.85 GiB,
+Epo: 063, Tarining MSE of b: 0.001789, Validation MSE of b: 0.001723, Test MSE of b: 0.001768, 
+Epo: 063, Tarining MSE of d: 0.001967, Validation MSE of d: 0.001941, Test MSE of d: 0.001955, 
+Epo: 063, Tarining MSE of fc: 0.001453, Validation MSE of fc: 0.001509, Test MSE of fc: 0.001542
+2026-10-22 04:36:58,492 - GraphAutoEncoder - CRITICAL - Epo: 064, T_Loss: 0.000724, V_Loss: 0.000722, t_Loss: 0.000728, skipped batches (no node to reconstruct): 0, epoch time: 131.6 s, peak GPU memory: 0.85 GiB,
+Epo: 064, Tarining MSE of b: 0.001785, Validation MSE of b: 0.001748, Test MSE of b: 0.001793, 
+Epo: 064, Tarining MSE of d: 0.001964, Validation MSE of d: 0.001948, Test MSE of d: 0.001961, 
+Epo: 064, Tarining MSE of fc: 0.001451, Validation MSE of fc: 0.001478, Test MSE of fc: 0.001504
+2026-10-22 04:39:10,064 - GraphAutoEncoder - CRITICAL - Epo: 065, T_Loss: 0.000723, V_Loss: 0.000721, t_Loss: 0.000726, skipped batches (no node to reconstruct): 0, epoch time: 131.6 s, peak GPU memory: 0.85 GiB,
+Epo: 065, Tarining MSE of b: 0.001787, Validation MSE of b: 0.001728, Test MSE of b: 0.001768, 
+Epo: 065, Tarining MSE of d: 0.001961, Validation MSE of d: 0.001942, Test MSE of d: 0.001955, 
+Epo: 065, Tarining MSE of fc: 0.001449, Validation MSE of fc: 0.001454, Test MSE of fc: 0.001475
+2026-10-22 04:41:18,869 - GraphAutoEncoder - CRITICAL - Epo: 066, T_Loss: 0.000726, V_Loss: 0.000721, t_Loss: 0.000727, skipped batches (no node to reconstruct): 0, epoch time: 128.8 s, peak GPU memory: 0.85 GiB,
+Epo: 066, Tarining MSE of b: 0.001791, Validation MSE of b: 0.001732, Test MSE of b: 0.001774, 
+Epo: 066, Tarining MSE of d: 0.001970, Validation MSE of d: 0.001958, Test MSE of d: 0.001969, 
+Epo: 066, Tarining MSE of fc: 0.001457, Validation MSE of fc: 0.001488, Test MSE of fc: 0.001515
+2026-10-22 04:43:30,657 - GraphAutoEncoder - CRITICAL - Epo: 067, T_Loss: 0.000722, V_Loss: 0.000722, t_Loss: 0.000726, skipped batches (no node to reconstruct): 0, epoch time: 131.8 s, peak GPU memory: 0.85 GiB,
+Epo: 067, Tarining MSE of b: 0.001783, Validation MSE of b: 0.001735, Test MSE of b: 0.001776, 
+Epo: 067, Tarining MSE of d: 0.001958, Validation MSE of d: 0.001951, Test MSE of d: 0.001964, 
+Epo: 067, Tarining MSE of fc: 0.001449, Validation MSE of fc: 0.001466, Test MSE of fc: 0.001479
+2026-10-22 04:45:36,097 - GraphAutoEncoder - CRITICAL - Epo: 068, T_Loss: 0.000723, V_Loss: 0.000726, t_Loss: 0.000731, skipped batches (no node to reconstruct): 0, epoch time: 125.4 s, peak GPU memory: 0.85 GiB,
+Epo: 068, Tarining MSE of b: 0.001787, Validation MSE of b: 0.001748, Test MSE of b: 0.001784, 
+Epo: 068, Tarining MSE of d: 0.001961, Validation MSE of d: 0.001960, Test MSE of d: 0.001975, 
+Epo: 068, Tarining MSE of fc: 0.001445, Validation MSE of fc: 0.001461, Test MSE of fc: 0.001472
+2026-10-22 04:47:40,209 - GraphAutoEncoder - CRITICAL - Epo: 069, T_Loss: 0.000724, V_Loss: 0.000718, t_Loss: 0.000724, skipped batches (no node to reconstruct): 0, epoch time: 124.1 s, peak GPU memory: 0.85 GiB,
+Epo: 069, Tarining MSE of b: 0.001790, Validation MSE of b: 0.001750, Test MSE of b: 0.001792, 
+Epo: 069, Tarining MSE of d: 0.001961, Validation MSE of d: 0.001973, Test MSE of d: 0.001983, 
+Epo: 069, Tarining MSE of fc: 0.001453, Validation MSE of fc: 0.001440, Test MSE of fc: 0.001455
+2026-10-22 04:49:42,143 - GraphAutoEncoder - CRITICAL - Epo: 070, T_Loss: 0.000721, V_Loss: 0.000715, t_Loss: 0.000722, skipped batches (no node to reconstruct): 0, epoch time: 121.9 s, peak GPU memory: 0.85 GiB,
+Epo: 070, Tarining MSE of b: 0.001777, Validation MSE of b: 0.001741, Test MSE of b: 0.001790, 
+Epo: 070, Tarining MSE of d: 0.001957, Validation MSE of d: 0.001960, Test MSE of d: 0.001970, 
+Epo: 070, Tarining MSE of fc: 0.001448, Validation MSE of fc: 0.001448, Test MSE of fc: 0.001462
+2026-10-22 04:49:42,200 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000715
+2026-10-22 04:51:43,156 - GraphAutoEncoder - CRITICAL - Epo: 071, T_Loss: 0.000721, V_Loss: 0.000717, t_Loss: 0.000723, skipped batches (no node to reconstruct): 0, epoch time: 121.0 s, peak GPU memory: 0.85 GiB,
+Epo: 071, Tarining MSE of b: 0.001783, Validation MSE of b: 0.001769, Test MSE of b: 0.001813, 
+Epo: 071, Tarining MSE of d: 0.001956, Validation MSE of d: 0.001930, Test MSE of d: 0.001943, 
+Epo: 071, Tarining MSE of fc: 0.001440, Validation MSE of fc: 0.001448, Test MSE of fc: 0.001469
+2026-10-22 04:53:45,875 - GraphAutoEncoder - CRITICAL - Epo: 072, T_Loss: 0.000721, V_Loss: 0.000718, t_Loss: 0.000723, skipped batches (no node to reconstruct): 0, epoch time: 122.7 s, peak GPU memory: 0.85 GiB,
+Epo: 072, Tarining MSE of b: 0.001783, Validation MSE of b: 0.001725, Test MSE of b: 0.001775, 
+Epo: 072, Tarining MSE of d: 0.001953, Validation MSE of d: 0.001992, Test MSE of d: 0.002002, 
+Epo: 072, Tarining MSE of fc: 0.001442, Validation MSE of fc: 0.001434, Test MSE of fc: 0.001448
+2026-10-22 04:55:45,385 - GraphAutoEncoder - CRITICAL - Epo: 073, T_Loss: 0.000723, V_Loss: 0.000726, t_Loss: 0.000731, skipped batches (no node to reconstruct): 0, epoch time: 119.5 s, peak GPU memory: 0.85 GiB,
+Epo: 073, Tarining MSE of b: 0.001787, Validation MSE of b: 0.001778, Test MSE of b: 0.001836, 
+Epo: 073, Tarining MSE of d: 0.001961, Validation MSE of d: 0.001942, Test MSE of d: 0.001955, 
+Epo: 073, Tarining MSE of fc: 0.001449, Validation MSE of fc: 0.001476, Test MSE of fc: 0.001484
+2026-10-22 04:57:53,895 - GraphAutoEncoder - CRITICAL - Epo: 074, T_Loss: 0.000726, V_Loss: 0.000729, t_Loss: 0.000734, skipped batches (no node to reconstruct): 0, epoch time: 128.5 s, peak GPU memory: 0.85 GiB,
+Epo: 074, Tarining MSE of b: 0.001791, Validation MSE of b: 0.001801, Test MSE of b: 0.001842, 
+Epo: 074, Tarining MSE of d: 0.001966, Validation MSE of d: 0.002087, Test MSE of d: 0.002094, 
+Epo: 074, Tarining MSE of fc: 0.001453, Validation MSE of fc: 0.001453, Test MSE of fc: 0.001460
+2026-10-22 05:00:07,433 - GraphAutoEncoder - CRITICAL - Epo: 075, T_Loss: 0.000722, V_Loss: 0.000727, t_Loss: 0.000730, skipped batches (no node to reconstruct): 0, epoch time: 133.5 s, peak GPU memory: 0.85 GiB,
+Epo: 075, Tarining MSE of b: 0.001783, Validation MSE of b: 0.001722, Test MSE of b: 0.001764, 
+Epo: 075, Tarining MSE of d: 0.001958, Validation MSE of d: 0.002033, Test MSE of d: 0.002051, 
+Epo: 075, Tarining MSE of fc: 0.001442, Validation MSE of fc: 0.001533, Test MSE of fc: 0.001534
+2026-10-22 05:02:12,661 - GraphAutoEncoder - CRITICAL - Epo: 076, T_Loss: 0.000721, V_Loss: 0.000721, t_Loss: 0.000725, skipped batches (no node to reconstruct): 0, epoch time: 125.2 s, peak GPU memory: 0.85 GiB,
+Epo: 076, Tarining MSE of b: 0.001778, Validation MSE of b: 0.001737, Test MSE of b: 0.001771, 
+Epo: 076, Tarining MSE of d: 0.001953, Validation MSE of d: 0.001947, Test MSE of d: 0.001965, 
+Epo: 076, Tarining MSE of fc: 0.001438, Validation MSE of fc: 0.001503, Test MSE of fc: 0.001510
+2026-10-22 05:04:09,722 - GraphAutoEncoder - CRITICAL - Epo: 077, T_Loss: 0.000719, V_Loss: 0.000718, t_Loss: 0.000723, skipped batches (no node to reconstruct): 0, epoch time: 117.1 s, peak GPU memory: 0.85 GiB,
+Epo: 077, Tarining MSE of b: 0.001779, Validation MSE of b: 0.001724, Test MSE of b: 0.001764, 
+Epo: 077, Tarining MSE of d: 0.001950, Validation MSE of d: 0.001947, Test MSE of d: 0.001963, 
+Epo: 077, Tarining MSE of fc: 0.001441, Validation MSE of fc: 0.001505, Test MSE of fc: 0.001510
+2026-10-22 05:06:08,104 - GraphAutoEncoder - CRITICAL - Epo: 078, T_Loss: 0.000718, V_Loss: 0.000729, t_Loss: 0.000733, skipped batches (no node to reconstruct): 0, epoch time: 118.4 s, peak GPU memory: 0.85 GiB,
+Epo: 078, Tarining MSE of b: 0.001776, Validation MSE of b: 0.001731, Test MSE of b: 0.001771, 
+Epo: 078, Tarining MSE of d: 0.001950, Validation MSE of d: 0.001939, Test MSE of d: 0.001953, 
+Epo: 078, Tarining MSE of fc: 0.001432, Validation MSE of fc: 0.001503, Test MSE of fc: 0.001514
+2026-10-22 05:08:05,742 - GraphAutoEncoder - CRITICAL - Epo: 079, T_Loss: 0.000719, V_Loss: 0.000712, t_Loss: 0.000718, skipped batches (no node to reconstruct): 0, epoch time: 117.6 s, peak GPU memory: 0.85 GiB,
+Epo: 079, Tarining MSE of b: 0.001779, Validation MSE of b: 0.001724, Test MSE of b: 0.001766, 
+Epo: 079, Tarining MSE of d: 0.001951, Validation MSE of d: 0.001965, Test MSE of d: 0.001973, 
+Epo: 079, Tarining MSE of fc: 0.001436, Validation MSE of fc: 0.001439, Test MSE of fc: 0.001455
+2026-10-22 05:08:05,799 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000712
+2026-10-22 05:10:04,718 - GraphAutoEncoder - CRITICAL - Epo: 080, T_Loss: 0.000718, V_Loss: 0.000719, t_Loss: 0.000723, skipped batches (no node to reconstruct): 0, epoch time: 118.9 s, peak GPU memory: 0.85 GiB,
+Epo: 080, Tarining MSE of b: 0.001776, Validation MSE of b: 0.001738, Test MSE of b: 0.001778, 
+Epo: 080, Tarining MSE of d: 0.001942, Validation MSE of d: 0.001946, Test MSE of d: 0.001961, 
+Epo: 080, Tarining MSE of fc: 0.001429, Validation MSE of fc: 0.001481, Test MSE of fc: 0.001483
+2026-10-22 05:12:04,423 - GraphAutoEncoder - CRITICAL - Epo: 081, T_Loss: 0.000718, V_Loss: 0.000713, t_Loss: 0.000717, skipped batches (no node to reconstruct): 0, epoch time: 119.7 s, peak GPU memory: 0.85 GiB,
+Epo: 081, Tarining MSE of b: 0.001779, Validation MSE of b: 0.001733, Test MSE of b: 0.001762, 
+Epo: 081, Tarining MSE of d: 0.001944, Validation MSE of d: 0.001928, Test MSE of d: 0.001938, 
+Epo: 081, Tarining MSE of fc: 0.001432, Validation MSE of fc: 0.001438, Test MSE of fc: 0.001452
+2026-10-22 05:14:01,042 - GraphAutoEncoder - CRITICAL - Epo: 082, T_Loss: 0.000716, V_Loss: 0.000717, t_Loss: 0.000722, skipped batches (no node to reconstruct): 0, epoch time: 116.6 s, peak GPU memory: 0.85 GiB,
+Epo: 082, Tarining MSE of b: 0.001776, Validation MSE of b: 0.001737, Test MSE of b: 0.001775, 
+Epo: 082, Tarining MSE of d: 0.001942, Validation MSE of d: 0.001959, Test MSE of d: 0.001968, 
+Epo: 082, Tarining MSE of fc: 0.001426, Validation MSE of fc: 0.001449, Test MSE of fc: 0.001461
+2026-10-22 05:16:04,515 - GraphAutoEncoder - CRITICAL - Epo: 083, T_Loss: 0.000724, V_Loss: 0.000724, t_Loss: 0.000728, skipped batches (no node to reconstruct): 0, epoch time: 123.5 s, peak GPU memory: 0.85 GiB,
+Epo: 083, Tarining MSE of b: 0.001787, Validation MSE of b: 0.001756, Test MSE of b: 0.001791, 
+Epo: 083, Tarining MSE of d: 0.001954, Validation MSE of d: 0.001968, Test MSE of d: 0.001976, 
+Epo: 083, Tarining MSE of fc: 0.001442, Validation MSE of fc: 0.001444, Test MSE of fc: 0.001453
+2026-10-22 05:18:03,676 - GraphAutoEncoder - CRITICAL - Epo: 084, T_Loss: 0.000719, V_Loss: 0.000713, t_Loss: 0.000717, skipped batches (no node to reconstruct): 0, epoch time: 119.2 s, peak GPU memory: 0.85 GiB,
+Epo: 084, Tarining MSE of b: 0.001777, Validation MSE of b: 0.001723, Test MSE of b: 0.001765, 
+Epo: 084, Tarining MSE of d: 0.001945, Validation MSE of d: 0.001957, Test MSE of d: 0.001974, 
+Epo: 084, Tarining MSE of fc: 0.001428, Validation MSE of fc: 0.001427, Test MSE of fc: 0.001445
+2026-10-22 05:20:03,685 - GraphAutoEncoder - CRITICAL - Epo: 085, T_Loss: 0.000717, V_Loss: 0.000724, t_Loss: 0.000730, skipped batches (no node to reconstruct): 0, epoch time: 120.0 s, peak GPU memory: 0.85 GiB,
+Epo: 085, Tarining MSE of b: 0.001772, Validation MSE of b: 0.001730, Test MSE of b: 0.001777, 
+Epo: 085, Tarining MSE of d: 0.001945, Validation MSE of d: 0.001961, Test MSE of d: 0.001975, 
+Epo: 085, Tarining MSE of fc: 0.001425, Validation MSE of fc: 0.001443, Test MSE of fc: 0.001467
+2026-10-22 05:22:08,861 - GraphAutoEncoder - CRITICAL - Epo: 086, T_Loss: 0.000716, V_Loss: 0.000713, t_Loss: 0.000718, skipped batches (no node to reconstruct): 0, epoch time: 125.2 s, peak GPU memory: 0.85 GiB,
+Epo: 086, Tarining MSE of b: 0.001767, Validation MSE of b: 0.001719, Test MSE of b: 0.001759, 
+Epo: 086, Tarining MSE of d: 0.001944, Validation MSE of d: 0.001911, Test MSE of d: 0.001928, 
+Epo: 086, Tarining MSE of fc: 0.001428, Validation MSE of fc: 0.001443, Test MSE of fc: 0.001458
+2026-10-22 05:24:13,718 - GraphAutoEncoder - CRITICAL - Epo: 087, T_Loss: 0.000716, V_Loss: 0.000713, t_Loss: 0.000718, skipped batches (no node to reconstruct): 0, epoch time: 124.9 s, peak GPU memory: 0.85 GiB,
+Epo: 087, Tarining MSE of b: 0.001773, Validation MSE of b: 0.001731, Test MSE of b: 0.001779, 
+Epo: 087, Tarining MSE of d: 0.001942, Validation MSE of d: 0.001936, Test MSE of d: 0.001950, 
+Epo: 087, Tarining MSE of fc: 0.001430, Validation MSE of fc: 0.001447, Test MSE of fc: 0.001460
+2026-10-22 05:26:17,854 - GraphAutoEncoder - CRITICAL - Epo: 088, T_Loss: 0.000715, V_Loss: 0.000718, t_Loss: 0.000724, skipped batches (no node to reconstruct): 0, epoch time: 124.1 s, peak GPU memory: 0.85 GiB,
+Epo: 088, Tarining MSE of b: 0.001771, Validation MSE of b: 0.001774, Test MSE of b: 0.001818, 
+Epo: 088, Tarining MSE of d: 0.001940, Validation MSE of d: 0.001918, Test MSE of d: 0.001932, 
+Epo: 088, Tarining MSE of fc: 0.001424, Validation MSE of fc: 0.001439, Test MSE of fc: 0.001457
+2026-10-22 05:28:24,563 - GraphAutoEncoder - CRITICAL - Epo: 089, T_Loss: 0.000715, V_Loss: 0.000717, t_Loss: 0.000722, skipped batches (no node to reconstruct): 0, epoch time: 126.7 s, peak GPU memory: 0.85 GiB,
+Epo: 089, Tarining MSE of b: 0.001772, Validation MSE of b: 0.001767, Test MSE of b: 0.001798, 
+Epo: 089, Tarining MSE of d: 0.001938, Validation MSE of d: 0.001948, Test MSE of d: 0.001960, 
+Epo: 089, Tarining MSE of fc: 0.001422, Validation MSE of fc: 0.001449, Test MSE of fc: 0.001472
+2026-10-22 05:30:33,266 - GraphAutoEncoder - CRITICAL - Epo: 090, T_Loss: 0.000715, V_Loss: 0.000709, t_Loss: 0.000716, skipped batches (no node to reconstruct): 0, epoch time: 128.7 s, peak GPU memory: 0.85 GiB,
+Epo: 090, Tarining MSE of b: 0.001771, Validation MSE of b: 0.001715, Test MSE of b: 0.001755, 
+Epo: 090, Tarining MSE of d: 0.001938, Validation MSE of d: 0.001952, Test MSE of d: 0.001964, 
+Epo: 090, Tarining MSE of fc: 0.001423, Validation MSE of fc: 0.001445, Test MSE of fc: 0.001471
+2026-10-22 05:30:33,325 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000709
+2026-10-22 05:32:35,188 - GraphAutoEncoder - CRITICAL - Epo: 091, T_Loss: 0.000714, V_Loss: 0.000713, t_Loss: 0.000717, skipped batches (no node to reconstruct): 0, epoch time: 121.9 s, peak GPU memory: 0.85 GiB,
+Epo: 091, Tarining MSE of b: 0.001768, Validation MSE of b: 0.001721, Test MSE of b: 0.001756, 
+Epo: 091, Tarining MSE of d: 0.001938, Validation MSE of d: 0.001909, Test MSE of d: 0.001925, 
+Epo: 091, Tarining MSE of fc: 0.001417, Validation MSE of fc: 0.001441, Test MSE of fc: 0.001449
+2026-10-22 05:34:38,277 - GraphAutoEncoder - CRITICAL - Epo: 092, T_Loss: 0.000713, V_Loss: 0.000710, t_Loss: 0.000714, skipped batches (no node to reconstruct): 0, epoch time: 123.1 s, peak GPU memory: 0.85 GiB,
+Epo: 092, Tarining MSE of b: 0.001766, Validation MSE of b: 0.001714, Test MSE of b: 0.001752, 
+Epo: 092, Tarining MSE of d: 0.001938, Validation MSE of d: 0.001919, Test MSE of d: 0.001933, 
+Epo: 092, Tarining MSE of fc: 0.001419, Validation MSE of fc: 0.001422, Test MSE of fc: 0.001438
+2026-10-22 05:36:43,925 - GraphAutoEncoder - CRITICAL - Epo: 093, T_Loss: 0.000713, V_Loss: 0.000711, t_Loss: 0.000717, skipped batches (no node to reconstruct): 0, epoch time: 125.6 s, peak GPU memory: 0.85 GiB,
+Epo: 093, Tarining MSE of b: 0.001769, Validation MSE of b: 0.001755, Test MSE of b: 0.001797, 
+Epo: 093, Tarining MSE of d: 0.001934, Validation MSE of d: 0.001905, Test MSE of d: 0.001917, 
+Epo: 093, Tarining MSE of fc: 0.001417, Validation MSE of fc: 0.001431, Test MSE of fc: 0.001442
+2026-10-22 05:38:49,497 - GraphAutoEncoder - CRITICAL - Epo: 094, T_Loss: 0.000713, V_Loss: 0.000715, t_Loss: 0.000720, skipped batches (no node to reconstruct): 0, epoch time: 125.6 s, peak GPU memory: 0.85 GiB,
+Epo: 094, Tarining MSE of b: 0.001768, Validation MSE of b: 0.001731, Test MSE of b: 0.001781, 
+Epo: 094, Tarining MSE of d: 0.001935, Validation MSE of d: 0.001979, Test MSE of d: 0.001987, 
+Epo: 094, Tarining MSE of fc: 0.001419, Validation MSE of fc: 0.001459, Test MSE of fc: 0.001467
+2026-10-22 05:40:54,839 - GraphAutoEncoder - CRITICAL - Epo: 095, T_Loss: 0.000712, V_Loss: 0.000709, t_Loss: 0.000714, skipped batches (no node to reconstruct): 0, epoch time: 125.3 s, peak GPU memory: 0.85 GiB,
+Epo: 095, Tarining MSE of b: 0.001762, Validation MSE of b: 0.001753, Test MSE of b: 0.001788, 
+Epo: 095, Tarining MSE of d: 0.001931, Validation MSE of d: 0.001921, Test MSE of d: 0.001936, 
+Epo: 095, Tarining MSE of fc: 0.001414, Validation MSE of fc: 0.001432, Test MSE of fc: 0.001448
+2026-10-22 05:40:54,897 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000709
+2026-10-22 05:43:00,948 - GraphAutoEncoder - CRITICAL - Epo: 096, T_Loss: 0.000712, V_Loss: 0.000708, t_Loss: 0.000713, skipped batches (no node to reconstruct): 0, epoch time: 126.1 s, peak GPU memory: 0.85 GiB,
+Epo: 096, Tarining MSE of b: 0.001769, Validation MSE of b: 0.001710, Test MSE of b: 0.001750, 
+Epo: 096, Tarining MSE of d: 0.001933, Validation MSE of d: 0.001919, Test MSE of d: 0.001937, 
+Epo: 096, Tarining MSE of fc: 0.001416, Validation MSE of fc: 0.001419, Test MSE of fc: 0.001435
+2026-10-22 05:43:01,004 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000708
+2026-10-22 05:44:57,894 - GraphAutoEncoder - CRITICAL - Epo: 097, T_Loss: 0.000712, V_Loss: 0.000716, t_Loss: 0.000721, skipped batches (no node to reconstruct): 0, epoch time: 116.9 s, peak GPU memory: 0.85 GiB,
+Epo: 097, Tarining MSE of b: 0.001765, Validation MSE of b: 0.001718, Test MSE of b: 0.001754, 
+Epo: 097, Tarining MSE of d: 0.001931, Validation MSE of d: 0.001916, Test MSE of d: 0.001928, 
+Epo: 097, Tarining MSE of fc: 0.001414, Validation MSE of fc: 0.001461, Test MSE of fc: 0.001471
+2026-10-22 05:46:52,351 - GraphAutoEncoder - CRITICAL - Epo: 098, T_Loss: 0.000712, V_Loss: 0.000708, t_Loss: 0.000713, skipped batches (no node to reconstruct): 0, epoch time: 114.5 s, peak GPU memory: 0.85 GiB,
+Epo: 098, Tarining MSE of b: 0.001764, Validation MSE of b: 0.001716, Test MSE of b: 0.001762, 
+Epo: 098, Tarining MSE of d: 0.001930, Validation MSE of d: 0.001921, Test MSE of d: 0.001937, 
+Epo: 098, Tarining MSE of fc: 0.001415, Validation MSE of fc: 0.001414, Test MSE of fc: 0.001432
+2026-10-22 05:48:46,550 - GraphAutoEncoder - CRITICAL - Epo: 099, T_Loss: 0.000711, V_Loss: 0.000716, t_Loss: 0.000723, skipped batches (no node to reconstruct): 0, epoch time: 114.2 s, peak GPU memory: 0.85 GiB,
+Epo: 099, Tarining MSE of b: 0.001762, Validation MSE of b: 0.001715, Test MSE of b: 0.001760, 
+Epo: 099, Tarining MSE of d: 0.001931, Validation MSE of d: 0.001896, Test MSE of d: 0.001914, 
+Epo: 099, Tarining MSE of fc: 0.001414, Validation MSE of fc: 0.001428, Test MSE of fc: 0.001446
+2026-10-22 05:50:50,386 - GraphAutoEncoder - CRITICAL - Epo: 100, T_Loss: 0.000711, V_Loss: 0.000710, t_Loss: 0.000714, skipped batches (no node to reconstruct): 0, epoch time: 123.8 s, peak GPU memory: 0.85 GiB,
+Epo: 100, Tarining MSE of b: 0.001762, Validation MSE of b: 0.001712, Test MSE of b: 0.001757, 
+Epo: 100, Tarining MSE of d: 0.001928, Validation MSE of d: 0.001922, Test MSE of d: 0.001940, 
+Epo: 100, Tarining MSE of fc: 0.001410, Validation MSE of fc: 0.001436, Test MSE of fc: 0.001447
+2026-10-22 05:52:55,098 - GraphAutoEncoder - CRITICAL - Epo: 101, T_Loss: 0.000711, V_Loss: 0.000712, t_Loss: 0.000716, skipped batches (no node to reconstruct): 0, epoch time: 124.7 s, peak GPU memory: 0.85 GiB,
+Epo: 101, Tarining MSE of b: 0.001759, Validation MSE of b: 0.001716, Test MSE of b: 0.001756, 
+Epo: 101, Tarining MSE of d: 0.001928, Validation MSE of d: 0.001908, Test MSE of d: 0.001924, 
+Epo: 101, Tarining MSE of fc: 0.001412, Validation MSE of fc: 0.001427, Test MSE of fc: 0.001439
+2026-10-22 05:55:00,395 - GraphAutoEncoder - CRITICAL - Epo: 102, T_Loss: 0.000711, V_Loss: 0.000715, t_Loss: 0.000721, skipped batches (no node to reconstruct): 0, epoch time: 125.3 s, peak GPU memory: 0.85 GiB,
+Epo: 102, Tarining MSE of b: 0.001763, Validation MSE of b: 0.001709, Test MSE of b: 0.001748, 
+Epo: 102, Tarining MSE of d: 0.001931, Validation MSE of d: 0.001938, Test MSE of d: 0.001953, 
+Epo: 102, Tarining MSE of fc: 0.001409, Validation MSE of fc: 0.001432, Test MSE of fc: 0.001450
+2026-10-22 05:57:03,482 - GraphAutoEncoder - CRITICAL - Epo: 103, T_Loss: 0.000710, V_Loss: 0.000710, t_Loss: 0.000717, skipped batches (no node to reconstruct): 0, epoch time: 123.1 s, peak GPU memory: 0.85 GiB,
+Epo: 103, Tarining MSE of b: 0.001759, Validation MSE of b: 0.001713, Test MSE of b: 0.001763, 
+Epo: 103, Tarining MSE of d: 0.001928, Validation MSE of d: 0.001945, Test MSE of d: 0.001962, 
+Epo: 103, Tarining MSE of fc: 0.001414, Validation MSE of fc: 0.001416, Test MSE of fc: 0.001432
+2026-10-22 05:59:07,454 - GraphAutoEncoder - CRITICAL - Epo: 104, T_Loss: 0.000710, V_Loss: 0.000708, t_Loss: 0.000713, skipped batches (no node to reconstruct): 0, epoch time: 124.0 s, peak GPU memory: 0.85 GiB,
+Epo: 104, Tarining MSE of b: 0.001764, Validation MSE of b: 0.001709, Test MSE of b: 0.001748, 
+Epo: 104, Tarining MSE of d: 0.001929, Validation MSE of d: 0.001918, Test MSE of d: 0.001929, 
+Epo: 104, Tarining MSE of fc: 0.001412, Validation MSE of fc: 0.001437, Test MSE of fc: 0.001457
+2026-10-22 06:01:13,073 - GraphAutoEncoder - CRITICAL - Epo: 105, T_Loss: 0.000710, V_Loss: 0.000721, t_Loss: 0.000725, skipped batches (no node to reconstruct): 0, epoch time: 125.6 s, peak GPU memory: 0.85 GiB,
+Epo: 105, Tarining MSE of b: 0.001760, Validation MSE of b: 0.001775, Test MSE of b: 0.001812, 
+Epo: 105, Tarining MSE of d: 0.001929, Validation MSE of d: 0.001966, Test MSE of d: 0.001981, 
+Epo: 105, Tarining MSE of fc: 0.001411, Validation MSE of fc: 0.001462, Test MSE of fc: 0.001476
+2026-10-22 06:03:09,924 - GraphAutoEncoder - CRITICAL - Epo: 106, T_Loss: 0.000709, V_Loss: 0.000706, t_Loss: 0.000713, skipped batches (no node to reconstruct): 0, epoch time: 116.8 s, peak GPU memory: 0.85 GiB,
+Epo: 106, Tarining MSE of b: 0.001758, Validation MSE of b: 0.001712, Test MSE of b: 0.001748, 
+Epo: 106, Tarining MSE of d: 0.001926, Validation MSE of d: 0.001939, Test MSE of d: 0.001952, 
+Epo: 106, Tarining MSE of fc: 0.001407, Validation MSE of fc: 0.001422, Test MSE of fc: 0.001442
+2026-10-22 06:03:09,983 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000706
+2026-10-22 06:05:04,092 - GraphAutoEncoder - CRITICAL - Epo: 107, T_Loss: 0.000709, V_Loss: 0.000703, t_Loss: 0.000708, skipped batches (no node to reconstruct): 0, epoch time: 114.1 s, peak GPU memory: 0.85 GiB,
+Epo: 107, Tarining MSE of b: 0.001759, Validation MSE of b: 0.001707, Test MSE of b: 0.001745, 
+Epo: 107, Tarining MSE of d: 0.001922, Validation MSE of d: 0.001900, Test MSE of d: 0.001913, 
+Epo: 107, Tarining MSE of fc: 0.001408, Validation MSE of fc: 0.001412, Test MSE of fc: 0.001422
+2026-10-22 06:05:04,147 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000703
+2026-10-22 06:06:57,801 - GraphAutoEncoder - CRITICAL - Epo: 108, T_Loss: 0.000709, V_Loss: 0.000707, t_Loss: 0.000713, skipped batches (no node to reconstruct): 0, epoch time: 113.7 s, peak GPU memory: 0.85 GiB,
+Epo: 108, Tarining MSE of b: 0.001760, Validation MSE of b: 0.001711, Test MSE of b: 0.001751, 
+Epo: 108, Tarining MSE of d: 0.001921, Validation MSE of d: 0.001917, Test MSE of d: 0.001932, 
+Epo: 108, Tarining MSE of fc: 0.001411, Validation MSE of fc: 0.001439, Test MSE of fc: 0.001451
+2026-10-22 06:08:54,437 - GraphAutoEncoder - CRITICAL - Epo: 109, T_Loss: 0.000709, V_Loss: 0.000708, t_Loss: 0.000712, skipped batches (no node to reconstruct): 0, epoch time: 116.6 s, peak GPU memory: 0.85 GiB,
+Epo: 109, Tarining MSE of b: 0.001758, Validation MSE of b: 0.001707, Test MSE of b: 0.001740, 
+Epo: 109, Tarining MSE of d: 0.001924, Validation MSE of d: 0.001898, Test MSE of d: 0.001913, 
+Epo: 109, Tarining MSE of fc: 0.001407, Validation MSE of fc: 0.001423, Test MSE of fc: 0.001441
+2026-10-22 06:10:57,215 - GraphAutoEncoder - CRITICAL - Epo: 110, T_Loss: 0.000709, V_Loss: 0.000706, t_Loss: 0.000711, skipped batches (no node to reconstruct): 0, epoch time: 122.8 s, peak GPU memory: 0.85 GiB,
+Epo: 110, Tarining MSE of b: 0.001759, Validation MSE of b: 0.001711, Test MSE of b: 0.001759, 
+Epo: 110, Tarining MSE of d: 0.001924, Validation MSE of d: 0.001905, Test MSE of d: 0.001918, 
+Epo: 110, Tarining MSE of fc: 0.001408, Validation MSE of fc: 0.001421, Test MSE of fc: 0.001436
+2026-10-22 06:13:07,863 - GraphAutoEncoder - CRITICAL - Epo: 111, T_Loss: 0.000709, V_Loss: 0.000714, t_Loss: 0.000719, skipped batches (no node to reconstruct): 0, epoch time: 130.6 s, peak GPU memory: 0.85 GiB,
+Epo: 111, Tarining MSE of b: 0.001755, Validation MSE of b: 0.001713, Test MSE of b: 0.001761, 
+Epo: 111, Tarining MSE of d: 0.001923, Validation MSE of d: 0.001992, Test MSE of d: 0.002000, 
+Epo: 111, Tarining MSE of fc: 0.001408, Validation MSE of fc: 0.001467, Test MSE of fc: 0.001477
+2026-10-22 06:15:15,874 - GraphAutoEncoder - CRITICAL - Epo: 112, T_Loss: 0.000709, V_Loss: 0.000710, t_Loss: 0.000714, skipped batches (no node to reconstruct): 0, epoch time: 128.0 s, peak GPU memory: 0.85 GiB,
+Epo: 112, Tarining MSE of b: 0.001758, Validation MSE of b: 0.001709, Test MSE of b: 0.001749, 
+Epo: 112, Tarining MSE of d: 0.001922, Validation MSE of d: 0.001937, Test MSE of d: 0.001948, 
+Epo: 112, Tarining MSE of fc: 0.001408, Validation MSE of fc: 0.001453, Test MSE of fc: 0.001462
+2026-10-22 06:17:24,128 - GraphAutoEncoder - CRITICAL - Epo: 113, T_Loss: 0.000708, V_Loss: 0.000707, t_Loss: 0.000711, skipped batches (no node to reconstruct): 0, epoch time: 128.3 s, peak GPU memory: 0.85 GiB,
+Epo: 113, Tarining MSE of b: 0.001756, Validation MSE of b: 0.001723, Test MSE of b: 0.001760, 
+Epo: 113, Tarining MSE of d: 0.001920, Validation MSE of d: 0.001902, Test MSE of d: 0.001916, 
+Epo: 113, Tarining MSE of fc: 0.001403, Validation MSE of fc: 0.001416, Test MSE of fc: 0.001431
+2026-10-22 06:19:32,880 - GraphAutoEncoder - CRITICAL - Epo: 114, T_Loss: 0.000708, V_Loss: 0.000705, t_Loss: 0.000710, skipped batches (no node to reconstruct): 0, epoch time: 128.8 s, peak GPU memory: 0.85 GiB,
+Epo: 114, Tarining MSE of b: 0.001759, Validation MSE of b: 0.001718, Test MSE of b: 0.001754, 
+Epo: 114, Tarining MSE of d: 0.001920, Validation MSE of d: 0.001901, Test MSE of d: 0.001914, 
+Epo: 114, Tarining MSE of fc: 0.001404, Validation MSE of fc: 0.001413, Test MSE of fc: 0.001424
+2026-10-22 06:21:41,578 - GraphAutoEncoder - CRITICAL - Epo: 115, T_Loss: 0.000708, V_Loss: 0.000706, t_Loss: 0.000711, skipped batches (no node to reconstruct): 0, epoch time: 128.7 s, peak GPU memory: 0.85 GiB,
+Epo: 115, Tarining MSE of b: 0.001754, Validation MSE of b: 0.001732, Test MSE of b: 0.001767, 
+Epo: 115, Tarining MSE of d: 0.001923, Validation MSE of d: 0.001911, Test MSE of d: 0.001924, 
+Epo: 115, Tarining MSE of fc: 0.001409, Validation MSE of fc: 0.001421, Test MSE of fc: 0.001435
+2026-10-22 06:23:40,827 - GraphAutoEncoder - CRITICAL - Epo: 116, T_Loss: 0.000708, V_Loss: 0.000708, t_Loss: 0.000714, skipped batches (no node to reconstruct): 0, epoch time: 119.2 s, peak GPU memory: 0.87 GiB,
+Epo: 116, Tarining MSE of b: 0.001758, Validation MSE of b: 0.001704, Test MSE of b: 0.001751, 
+Epo: 116, Tarining MSE of d: 0.001918, Validation MSE of d: 0.001939, Test MSE of d: 0.001952, 
+Epo: 116, Tarining MSE of fc: 0.001407, Validation MSE of fc: 0.001427, Test MSE of fc: 0.001441
+2026-10-22 06:25:49,023 - GraphAutoEncoder - CRITICAL - Epo: 117, T_Loss: 0.000707, V_Loss: 0.000702, t_Loss: 0.000707, skipped batches (no node to reconstruct): 0, epoch time: 128.2 s, peak GPU memory: 0.87 GiB,
+Epo: 117, Tarining MSE of b: 0.001751, Validation MSE of b: 0.001717, Test MSE of b: 0.001755, 
+Epo: 117, Tarining MSE of d: 0.001918, Validation MSE of d: 0.001912, Test MSE of d: 0.001926, 
+Epo: 117, Tarining MSE of fc: 0.001406, Validation MSE of fc: 0.001408, Test MSE of fc: 0.001428
+2026-10-22 06:25:49,082 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000702
+2026-10-22 06:27:42,678 - GraphAutoEncoder - CRITICAL - Epo: 118, T_Loss: 0.000707, V_Loss: 0.000707, t_Loss: 0.000712, skipped batches (no node to reconstruct): 0, epoch time: 113.6 s, peak GPU memory: 0.87 GiB,
+Epo: 118, Tarining MSE of b: 0.001755, Validation MSE of b: 0.001722, Test MSE of b: 0.001767, 
+Epo: 118, Tarining MSE of d: 0.001918, Validation MSE of d: 0.001945, Test MSE of d: 0.001960, 
+Epo: 118, Tarining MSE of fc: 0.001406, Validation MSE of fc: 0.001415, Test MSE of fc: 0.001439
+2026-10-22 06:29:43,418 - GraphAutoEncoder - CRITICAL - Epo: 119, T_Loss: 0.000707, V_Loss: 0.000711, t_Loss: 0.000716, skipped batches (no node to reconstruct): 0, epoch time: 120.7 s, peak GPU memory: 0.87 GiB,
+Epo: 119, Tarining MSE of b: 0.001754, Validation MSE of b: 0.001731, Test MSE of b: 0.001781, 
+Epo: 119, Tarining MSE of d: 0.001919, Validation MSE of d: 0.001930, Test MSE of d: 0.001938, 
+Epo: 119, Tarining MSE of fc: 0.001401, Validation MSE of fc: 0.001453, Test MSE of fc: 0.001468
+2026-10-22 06:31:40,304 - GraphAutoEncoder - CRITICAL - Epo: 120, T_Loss: 0.000707, V_Loss: 0.000707, t_Loss: 0.000713, skipped batches (no node to reconstruct): 0, epoch time: 116.9 s, peak GPU memory: 0.87 GiB,
+Epo: 120, Tarining MSE of b: 0.001755, Validation MSE of b: 0.001705, Test MSE of b: 0.001745, 
+Epo: 120, Tarining MSE of d: 0.001919, Validation MSE of d: 0.001934, Test MSE of d: 0.001947, 
+Epo: 120, Tarining MSE of fc: 0.001404, Validation MSE of fc: 0.001433, Test MSE of fc: 0.001453
+2026-10-22 06:33:34,756 - GraphAutoEncoder - CRITICAL - Epo: 121, T_Loss: 0.000707, V_Loss: 0.000711, t_Loss: 0.000716, skipped batches (no node to reconstruct): 0, epoch time: 114.4 s, peak GPU memory: 0.87 GiB,
+Epo: 121, Tarining MSE of b: 0.001755, Validation MSE of b: 0.001708, Test MSE of b: 0.001753, 
+Epo: 121, Tarining MSE of d: 0.001918, Validation MSE of d: 0.001906, Test MSE of d: 0.001921, 
+Epo: 121, Tarining MSE of fc: 0.001405, Validation MSE of fc: 0.001441, Test MSE of fc: 0.001455
+2026-10-22 06:35:29,789 - GraphAutoEncoder - CRITICAL - Epo: 122, T_Loss: 0.000707, V_Loss: 0.000706, t_Loss: 0.000711, skipped batches (no node to reconstruct): 0, epoch time: 115.0 s, peak GPU memory: 0.87 GiB,
+Epo: 122, Tarining MSE of b: 0.001757, Validation MSE of b: 0.001721, Test MSE of b: 0.001762, 
+Epo: 122, Tarining MSE of d: 0.001916, Validation MSE of d: 0.001902, Test MSE of d: 0.001918, 
+Epo: 122, Tarining MSE of fc: 0.001400, Validation MSE of fc: 0.001432, Test MSE of fc: 0.001459
+2026-10-22 06:37:29,712 - GraphAutoEncoder - CRITICAL - Epo: 123, T_Loss: 0.000707, V_Loss: 0.000705, t_Loss: 0.000710, skipped batches (no node to reconstruct): 0, epoch time: 119.9 s, peak GPU memory: 0.87 GiB,
+Epo: 123, Tarining MSE of b: 0.001752, Validation MSE of b: 0.001702, Test MSE of b: 0.001740, 
+Epo: 123, Tarining MSE of d: 0.001916, Validation MSE of d: 0.001948, Test MSE of d: 0.001961, 
+Epo: 123, Tarining MSE of fc: 0.001403, Validation MSE of fc: 0.001422, Test MSE of fc: 0.001447
+2026-10-22 06:39:25,634 - GraphAutoEncoder - CRITICAL - Epo: 124, T_Loss: 0.000707, V_Loss: 0.000702, t_Loss: 0.000708, skipped batches (no node to reconstruct): 0, epoch time: 115.9 s, peak GPU memory: 0.87 GiB,
+Epo: 124, Tarining MSE of b: 0.001755, Validation MSE of b: 0.001712, Test MSE of b: 0.001750, 
+Epo: 124, Tarining MSE of d: 0.001916, Validation MSE of d: 0.001902, Test MSE of d: 0.001911, 
+Epo: 124, Tarining MSE of fc: 0.001402, Validation MSE of fc: 0.001406, Test MSE of fc: 0.001427
+2026-10-22 06:39:25,691 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000702
+2026-10-22 06:41:18,992 - GraphAutoEncoder - CRITICAL - Epo: 125, T_Loss: 0.000706, V_Loss: 0.000707, t_Loss: 0.000710, skipped batches (no node to reconstruct): 0, epoch time: 113.3 s, peak GPU memory: 0.87 GiB,
+Epo: 125, Tarining MSE of b: 0.001752, Validation MSE of b: 0.001706, Test MSE of b: 0.001743, 
+Epo: 125, Tarining MSE of d: 0.001917, Validation MSE of d: 0.001899, Test MSE of d: 0.001909, 
+Epo: 125, Tarining MSE of fc: 0.001399, Validation MSE of fc: 0.001449, Test MSE of fc: 0.001466
+2026-10-22 06:43:12,529 - GraphAutoEncoder - CRITICAL - Epo: 126, T_Loss: 0.000707, V_Loss: 0.000704, t_Loss: 0.000709, skipped batches (no node to reconstruct): 0, epoch time: 113.5 s, peak GPU memory: 0.87 GiB,
+Epo: 126, Tarining MSE of b: 0.001755, Validation MSE of b: 0.001708, Test MSE of b: 0.001758, 
+Epo: 126, Tarining MSE of d: 0.001916, Validation MSE of d: 0.001913, Test MSE of d: 0.001924, 
+Epo: 126, Tarining MSE of fc: 0.001405, Validation MSE of fc: 0.001418, Test MSE of fc: 0.001429
+2026-10-22 06:45:05,910 - GraphAutoEncoder - CRITICAL - Epo: 127, T_Loss: 0.000706, V_Loss: 0.000702, t_Loss: 0.000707, skipped batches (no node to reconstruct): 0, epoch time: 113.4 s, peak GPU memory: 0.87 GiB,
+Epo: 127, Tarining MSE of b: 0.001754, Validation MSE of b: 0.001711, Test MSE of b: 0.001746, 
+Epo: 127, Tarining MSE of d: 0.001915, Validation MSE of d: 0.001897, Test MSE of d: 0.001911, 
+Epo: 127, Tarining MSE of fc: 0.001398, Validation MSE of fc: 0.001428, Test MSE of fc: 0.001453
+2026-10-22 06:46:59,512 - GraphAutoEncoder - CRITICAL - Epo: 128, T_Loss: 0.000705, V_Loss: 0.000709, t_Loss: 0.000716, skipped batches (no node to reconstruct): 0, epoch time: 113.6 s, peak GPU memory: 0.87 GiB,
+Epo: 128, Tarining MSE of b: 0.001751, Validation MSE of b: 0.001713, Test MSE of b: 0.001754, 
+Epo: 128, Tarining MSE of d: 0.001915, Validation MSE of d: 0.001907, Test MSE of d: 0.001921, 
+Epo: 128, Tarining MSE of fc: 0.001401, Validation MSE of fc: 0.001469, Test MSE of fc: 0.001495
+2026-10-22 06:48:52,689 - GraphAutoEncoder - CRITICAL - Epo: 129, T_Loss: 0.000699, V_Loss: 0.000698, t_Loss: 0.000703, skipped batches (no node to reconstruct): 0, epoch time: 113.2 s, peak GPU memory: 0.87 GiB,
+Epo: 129, Tarining MSE of b: 0.001742, Validation MSE of b: 0.001702, Test MSE of b: 0.001740, 
+Epo: 129, Tarining MSE of d: 0.001894, Validation MSE of d: 0.001895, Test MSE of d: 0.001907, 
+Epo: 129, Tarining MSE of fc: 0.001384, Validation MSE of fc: 0.001395, Test MSE of fc: 0.001414
+2026-10-22 06:48:52,745 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000698
+2026-10-22 06:50:50,549 - GraphAutoEncoder - CRITICAL - Epo: 130, T_Loss: 0.000700, V_Loss: 0.000700, t_Loss: 0.000705, skipped batches (no node to reconstruct): 0, epoch time: 117.8 s, peak GPU memory: 0.87 GiB,
+Epo: 130, Tarining MSE of b: 0.001744, Validation MSE of b: 0.001704, Test MSE of b: 0.001743, 
+Epo: 130, Tarining MSE of d: 0.001896, Validation MSE of d: 0.001888, Test MSE of d: 0.001904, 
+Epo: 130, Tarining MSE of fc: 0.001386, Validation MSE of fc: 0.001410, Test MSE of fc: 0.001430
+2026-10-22 06:52:43,944 - GraphAutoEncoder - CRITICAL - Epo: 131, T_Loss: 0.000700, V_Loss: 0.000698, t_Loss: 0.000704, skipped batches (no node to reconstruct): 0, epoch time: 113.4 s, peak GPU memory: 0.87 GiB,
+Epo: 131, Tarining MSE of b: 0.001745, Validation MSE of b: 0.001697, Test MSE of b: 0.001737, 
+Epo: 131, Tarining MSE of d: 0.001895, Validation MSE of d: 0.001893, Test MSE of d: 0.001902, 
+Epo: 131, Tarining MSE of fc: 0.001388, Validation MSE of fc: 0.001415, Test MSE of fc: 0.001440
+2026-10-22 06:52:43,997 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000698
+2026-10-22 06:54:39,870 - GraphAutoEncoder - CRITICAL - Epo: 132, T_Loss: 0.000700, V_Loss: 0.000702, t_Loss: 0.000706, skipped batches (no node to reconstruct): 0, epoch time: 115.9 s, peak GPU memory: 0.87 GiB,
+Epo: 132, Tarining MSE of b: 0.001745, Validation MSE of b: 0.001715, Test MSE of b: 0.001755, 
+Epo: 132, Tarining MSE of d: 0.001896, Validation MSE of d: 0.001886, Test MSE of d: 0.001900, 
+Epo: 132, Tarining MSE of fc: 0.001387, Validation MSE of fc: 0.001403, Test MSE of fc: 0.001415
+2026-10-22 06:56:33,556 - GraphAutoEncoder - CRITICAL - Epo: 133, T_Loss: 0.000700, V_Loss: 0.000702, t_Loss: 0.000708, skipped batches (no node to reconstruct): 0, epoch time: 113.7 s, peak GPU memory: 0.87 GiB,
+Epo: 133, Tarining MSE of b: 0.001742, Validation MSE of b: 0.001695, Test MSE of b: 0.001736, 
+Epo: 133, Tarining MSE of d: 0.001895, Validation MSE of d: 0.001889, Test MSE of d: 0.001903, 
+Epo: 133, Tarining MSE of fc: 0.001387, Validation MSE of fc: 0.001405, Test MSE of fc: 0.001421
+2026-10-22 06:58:26,800 - GraphAutoEncoder - CRITICAL - Epo: 134, T_Loss: 0.000699, V_Loss: 0.000697, t_Loss: 0.000702, skipped batches (no node to reconstruct): 0, epoch time: 113.2 s, peak GPU memory: 0.87 GiB,
+Epo: 134, Tarining MSE of b: 0.001740, Validation MSE of b: 0.001698, Test MSE of b: 0.001739, 
+Epo: 134, Tarining MSE of d: 0.001892, Validation MSE of d: 0.001896, Test MSE of d: 0.001905, 
+Epo: 134, Tarining MSE of fc: 0.001382, Validation MSE of fc: 0.001400, Test MSE of fc: 0.001411
+2026-10-22 06:58:26,855 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000697
+2026-10-22 07:00:20,036 - GraphAutoEncoder - CRITICAL - Epo: 135, T_Loss: 0.000699, V_Loss: 0.000697, t_Loss: 0.000704, skipped batches (no node to reconstruct): 0, epoch time: 113.2 s, peak GPU memory: 0.87 GiB,
+Epo: 135, Tarining MSE of b: 0.001740, Validation MSE of b: 0.001719, Test MSE of b: 0.001760, 
+Epo: 135, Tarining MSE of d: 0.001894, Validation MSE of d: 0.001881, Test MSE of d: 0.001896, 
+Epo: 135, Tarining MSE of fc: 0.001381, Validation MSE of fc: 0.001391, Test MSE of fc: 0.001414
+2026-10-22 07:02:19,349 - GraphAutoEncoder - CRITICAL - Epo: 136, T_Loss: 0.000700, V_Loss: 0.000697, t_Loss: 0.000701, skipped batches (no node to reconstruct): 0, epoch time: 119.3 s, peak GPU memory: 0.87 GiB,
+Epo: 136, Tarining MSE of b: 0.001745, Validation MSE of b: 0.001700, Test MSE of b: 0.001735, 
+Epo: 136, Tarining MSE of d: 0.001894, Validation MSE of d: 0.001888, Test MSE of d: 0.001897, 
+Epo: 136, Tarining MSE of fc: 0.001383, Validation MSE of fc: 0.001406, Test MSE of fc: 0.001417
+2026-10-22 07:04:17,764 - GraphAutoEncoder - CRITICAL - Epo: 137, T_Loss: 0.000699, V_Loss: 0.000698, t_Loss: 0.000705, skipped batches (no node to reconstruct): 0, epoch time: 118.4 s, peak GPU memory: 0.87 GiB,
+Epo: 137, Tarining MSE of b: 0.001741, Validation MSE of b: 0.001705, Test MSE of b: 0.001744, 
+Epo: 137, Tarining MSE of d: 0.001894, Validation MSE of d: 0.001893, Test MSE of d: 0.001908, 
+Epo: 137, Tarining MSE of fc: 0.001382, Validation MSE of fc: 0.001417, Test MSE of fc: 0.001442
+2026-10-22 07:06:15,520 - GraphAutoEncoder - CRITICAL - Epo: 138, T_Loss: 0.000699, V_Loss: 0.000699, t_Loss: 0.000705, skipped batches (no node to reconstruct): 0, epoch time: 117.8 s, peak GPU memory: 0.87 GiB,
+Epo: 138, Tarining MSE of b: 0.001741, Validation MSE of b: 0.001695, Test MSE of b: 0.001741, 
+Epo: 138, Tarining MSE of d: 0.001894, Validation MSE of d: 0.001903, Test MSE of d: 0.001919, 
+Epo: 138, Tarining MSE of fc: 0.001387, Validation MSE of fc: 0.001410, Test MSE of fc: 0.001419
+2026-10-22 07:08:12,952 - GraphAutoEncoder - CRITICAL - Epo: 139, T_Loss: 0.000699, V_Loss: 0.000694, t_Loss: 0.000699, skipped batches (no node to reconstruct): 0, epoch time: 117.4 s, peak GPU memory: 0.87 GiB,
+Epo: 139, Tarining MSE of b: 0.001738, Validation MSE of b: 0.001691, Test MSE of b: 0.001734, 
+Epo: 139, Tarining MSE of d: 0.001892, Validation MSE of d: 0.001888, Test MSE of d: 0.001900, 
+Epo: 139, Tarining MSE of fc: 0.001382, Validation MSE of fc: 0.001392, Test MSE of fc: 0.001408
+2026-10-22 07:08:13,008 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000694
+2026-10-22 07:10:07,486 - GraphAutoEncoder - CRITICAL - Epo: 140, T_Loss: 0.000699, V_Loss: 0.000696, t_Loss: 0.000699, skipped batches (no node to reconstruct): 0, epoch time: 114.5 s, peak GPU memory: 0.87 GiB,
+Epo: 140, Tarining MSE of b: 0.001739, Validation MSE of b: 0.001692, Test MSE of b: 0.001733, 
+Epo: 140, Tarining MSE of d: 0.001893, Validation MSE of d: 0.001893, Test MSE of d: 0.001906, 
+Epo: 140, Tarining MSE of fc: 0.001382, Validation MSE of fc: 0.001395, Test MSE of fc: 0.001409
+2026-10-22 07:12:00,984 - GraphAutoEncoder - CRITICAL - Epo: 141, T_Loss: 0.000699, V_Loss: 0.000696, t_Loss: 0.000702, skipped batches (no node to reconstruct): 0, epoch time: 113.5 s, peak GPU memory: 0.87 GiB,
+Epo: 141, Tarining MSE of b: 0.001741, Validation MSE of b: 0.001696, Test MSE of b: 0.001742, 
+Epo: 141, Tarining MSE of d: 0.001893, Validation MSE of d: 0.001890, Test MSE of d: 0.001905, 
+Epo: 141, Tarining MSE of fc: 0.001384, Validation MSE of fc: 0.001391, Test MSE of fc: 0.001410
+2026-10-22 07:14:02,624 - GraphAutoEncoder - CRITICAL - Epo: 142, T_Loss: 0.000699, V_Loss: 0.000702, t_Loss: 0.000707, skipped batches (no node to reconstruct): 0, epoch time: 121.6 s, peak GPU memory: 0.87 GiB,
+Epo: 142, Tarining MSE of b: 0.001743, Validation MSE of b: 0.001702, Test MSE of b: 0.001744, 
+Epo: 142, Tarining MSE of d: 0.001892, Validation MSE of d: 0.001892, Test MSE of d: 0.001907, 
+Epo: 142, Tarining MSE of fc: 0.001382, Validation MSE of fc: 0.001429, Test MSE of fc: 0.001437
+2026-10-22 07:15:56,676 - GraphAutoEncoder - CRITICAL - Epo: 143, T_Loss: 0.000699, V_Loss: 0.000696, t_Loss: 0.000701, skipped batches (no node to reconstruct): 0, epoch time: 114.1 s, peak GPU memory: 0.87 GiB,
+Epo: 143, Tarining MSE of b: 0.001743, Validation MSE of b: 0.001698, Test MSE of b: 0.001742, 
+Epo: 143, Tarining MSE of d: 0.001893, Validation MSE of d: 0.001900, Test MSE of d: 0.001916, 
+Epo: 143, Tarining MSE of fc: 0.001386, Validation MSE of fc: 0.001390, Test MSE of fc: 0.001403
+2026-10-22 07:17:50,795 - GraphAutoEncoder - CRITICAL - Epo: 144, T_Loss: 0.000698, V_Loss: 0.000699, t_Loss: 0.000704, skipped batches (no node to reconstruct): 0, epoch time: 114.1 s, peak GPU memory: 0.87 GiB,
+Epo: 144, Tarining MSE of b: 0.001738, Validation MSE of b: 0.001714, Test MSE of b: 0.001757, 
+Epo: 144, Tarining MSE of d: 0.001891, Validation MSE of d: 0.001885, Test MSE of d: 0.001899, 
+Epo: 144, Tarining MSE of fc: 0.001383, Validation MSE of fc: 0.001413, Test MSE of fc: 0.001431
+2026-10-22 07:19:46,609 - GraphAutoEncoder - CRITICAL - Epo: 145, T_Loss: 0.000698, V_Loss: 0.000696, t_Loss: 0.000700, skipped batches (no node to reconstruct): 0, epoch time: 115.8 s, peak GPU memory: 0.87 GiB,
+Epo: 145, Tarining MSE of b: 0.001738, Validation MSE of b: 0.001695, Test MSE of b: 0.001729, 
+Epo: 145, Tarining MSE of d: 0.001892, Validation MSE of d: 0.001881, Test MSE of d: 0.001897, 
+Epo: 145, Tarining MSE of fc: 0.001385, Validation MSE of fc: 0.001404, Test MSE of fc: 0.001414
+2026-10-22 07:21:40,566 - GraphAutoEncoder - CRITICAL - Epo: 146, T_Loss: 0.000699, V_Loss: 0.000696, t_Loss: 0.000702, skipped batches (no node to reconstruct): 0, epoch time: 114.0 s, peak GPU memory: 0.87 GiB,
+Epo: 146, Tarining MSE of b: 0.001740, Validation MSE of b: 0.001706, Test MSE of b: 0.001746, 
+Epo: 146, Tarining MSE of d: 0.001890, Validation MSE of d: 0.001885, Test MSE of d: 0.001900, 
+Epo: 146, Tarining MSE of fc: 0.001384, Validation MSE of fc: 0.001392, Test MSE of fc: 0.001410
+2026-10-22 07:23:35,276 - GraphAutoEncoder - CRITICAL - Epo: 147, T_Loss: 0.000698, V_Loss: 0.000700, t_Loss: 0.000705, skipped batches (no node to reconstruct): 0, epoch time: 114.7 s, peak GPU memory: 0.87 GiB,
+Epo: 147, Tarining MSE of b: 0.001740, Validation MSE of b: 0.001703, Test MSE of b: 0.001735, 
+Epo: 147, Tarining MSE of d: 0.001892, Validation MSE of d: 0.001917, Test MSE of d: 0.001929, 
+Epo: 147, Tarining MSE of fc: 0.001384, Validation MSE of fc: 0.001409, Test MSE of fc: 0.001429
+2026-10-22 07:25:28,780 - GraphAutoEncoder - CRITICAL - Epo: 148, T_Loss: 0.000698, V_Loss: 0.000696, t_Loss: 0.000700, skipped batches (no node to reconstruct): 0, epoch time: 113.5 s, peak GPU memory: 0.87 GiB,
+Epo: 148, Tarining MSE of b: 0.001741, Validation MSE of b: 0.001695, Test MSE of b: 0.001731, 
+Epo: 148, Tarining MSE of d: 0.001891, Validation MSE of d: 0.001887, Test MSE of d: 0.001900, 
+Epo: 148, Tarining MSE of fc: 0.001380, Validation MSE of fc: 0.001395, Test MSE of fc: 0.001409
+2026-10-22 07:27:22,055 - GraphAutoEncoder - CRITICAL - Epo: 149, T_Loss: 0.000698, V_Loss: 0.000697, t_Loss: 0.000701, skipped batches (no node to reconstruct): 0, epoch time: 113.3 s, peak GPU memory: 0.87 GiB,
+Epo: 149, Tarining MSE of b: 0.001740, Validation MSE of b: 0.001697, Test MSE of b: 0.001737, 
+Epo: 149, Tarining MSE of d: 0.001891, Validation MSE of d: 0.001897, Test MSE of d: 0.001911, 
+Epo: 149, Tarining MSE of fc: 0.001378, Validation MSE of fc: 0.001398, Test MSE of fc: 0.001416
+2026-10-22 07:29:15,506 - GraphAutoEncoder - CRITICAL - Epo: 150, T_Loss: 0.000697, V_Loss: 0.000700, t_Loss: 0.000705, skipped batches (no node to reconstruct): 0, epoch time: 113.4 s, peak GPU memory: 0.87 GiB,
+Epo: 150, Tarining MSE of b: 0.001736, Validation MSE of b: 0.001715, Test MSE of b: 0.001766, 
+Epo: 150, Tarining MSE of d: 0.001890, Validation MSE of d: 0.001885, Test MSE of d: 0.001900, 
+Epo: 150, Tarining MSE of fc: 0.001380, Validation MSE of fc: 0.001398, Test MSE of fc: 0.001407
+2026-10-22 07:31:09,429 - GraphAutoEncoder - CRITICAL - Epo: 151, T_Loss: 0.000695, V_Loss: 0.000694, t_Loss: 0.000700, skipped batches (no node to reconstruct): 0, epoch time: 113.9 s, peak GPU memory: 0.87 GiB,
+Epo: 151, Tarining MSE of b: 0.001733, Validation MSE of b: 0.001686, Test MSE of b: 0.001727, 
+Epo: 151, Tarining MSE of d: 0.001880, Validation MSE of d: 0.001893, Test MSE of d: 0.001909, 
+Epo: 151, Tarining MSE of fc: 0.001373, Validation MSE of fc: 0.001403, Test MSE of fc: 0.001416
+2026-10-22 07:33:03,778 - GraphAutoEncoder - CRITICAL - Epo: 152, T_Loss: 0.000695, V_Loss: 0.000695, t_Loss: 0.000700, skipped batches (no node to reconstruct): 0, epoch time: 114.3 s, peak GPU memory: 0.87 GiB,
+Epo: 152, Tarining MSE of b: 0.001733, Validation MSE of b: 0.001705, Test MSE of b: 0.001746, 
+Epo: 152, Tarining MSE of d: 0.001880, Validation MSE of d: 0.001883, Test MSE of d: 0.001897, 
+Epo: 152, Tarining MSE of fc: 0.001376, Validation MSE of fc: 0.001391, Test MSE of fc: 0.001408
+2026-10-22 07:35:00,217 - GraphAutoEncoder - CRITICAL - Epo: 153, T_Loss: 0.000694, V_Loss: 0.000694, t_Loss: 0.000700, skipped batches (no node to reconstruct): 0, epoch time: 116.4 s, peak GPU memory: 0.87 GiB,
+Epo: 153, Tarining MSE of b: 0.001733, Validation MSE of b: 0.001698, Test MSE of b: 0.001734, 
+Epo: 153, Tarining MSE of d: 0.001881, Validation MSE of d: 0.001880, Test MSE of d: 0.001895, 
+Epo: 153, Tarining MSE of fc: 0.001371, Validation MSE of fc: 0.001390, Test MSE of fc: 0.001411
+2026-10-22 07:36:54,681 - GraphAutoEncoder - CRITICAL - Epo: 154, T_Loss: 0.000695, V_Loss: 0.000695, t_Loss: 0.000699, skipped batches (no node to reconstruct): 0, epoch time: 114.5 s, peak GPU memory: 0.87 GiB,
+Epo: 154, Tarining MSE of b: 0.001736, Validation MSE of b: 0.001701, Test MSE of b: 0.001738, 
+Epo: 154, Tarining MSE of d: 0.001880, Validation MSE of d: 0.001878, Test MSE of d: 0.001890, 
+Epo: 154, Tarining MSE of fc: 0.001372, Validation MSE of fc: 0.001395, Test MSE of fc: 0.001416
+2026-10-22 07:38:53,863 - GraphAutoEncoder - CRITICAL - Epo: 155, T_Loss: 0.000695, V_Loss: 0.000696, t_Loss: 0.000700, skipped batches (no node to reconstruct): 0, epoch time: 119.2 s, peak GPU memory: 0.87 GiB,
+Epo: 155, Tarining MSE of b: 0.001733, Validation MSE of b: 0.001699, Test MSE of b: 0.001733, 
+Epo: 155, Tarining MSE of d: 0.001880, Validation MSE of d: 0.001877, Test MSE of d: 0.001891, 
+Epo: 155, Tarining MSE of fc: 0.001376, Validation MSE of fc: 0.001407, Test MSE of fc: 0.001417
+2026-10-22 07:40:53,774 - GraphAutoEncoder - CRITICAL - Epo: 156, T_Loss: 0.000694, V_Loss: 0.000694, t_Loss: 0.000701, skipped batches (no node to reconstruct): 0, epoch time: 119.9 s, peak GPU memory: 0.87 GiB,
+Epo: 156, Tarining MSE of b: 0.001731, Validation MSE of b: 0.001692, Test MSE of b: 0.001738, 
+Epo: 156, Tarining MSE of d: 0.001879, Validation MSE of d: 0.001892, Test MSE of d: 0.001911, 
+Epo: 156, Tarining MSE of fc: 0.001373, Validation MSE of fc: 0.001391, Test MSE of fc: 0.001410
+2026-10-22 07:42:50,286 - GraphAutoEncoder - CRITICAL - Epo: 157, T_Loss: 0.000694, V_Loss: 0.000692, t_Loss: 0.000698, skipped batches (no node to reconstruct): 0, epoch time: 116.5 s, peak GPU memory: 0.87 GiB,
+Epo: 157, Tarining MSE of b: 0.001732, Validation MSE of b: 0.001683, Test MSE of b: 0.001732, 
+Epo: 157, Tarining MSE of d: 0.001879, Validation MSE of d: 0.001881, Test MSE of d: 0.001895, 
+Epo: 157, Tarining MSE of fc: 0.001370, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001403
+2026-10-22 07:42:50,343 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000692
+2026-10-22 07:44:45,579 - GraphAutoEncoder - CRITICAL - Epo: 158, T_Loss: 0.000694, V_Loss: 0.000694, t_Loss: 0.000699, skipped batches (no node to reconstruct): 0, epoch time: 115.2 s, peak GPU memory: 0.87 GiB,
+Epo: 158, Tarining MSE of b: 0.001732, Validation MSE of b: 0.001694, Test MSE of b: 0.001729, 
+Epo: 158, Tarining MSE of d: 0.001879, Validation MSE of d: 0.001883, Test MSE of d: 0.001891, 
+Epo: 158, Tarining MSE of fc: 0.001371, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001408
+2026-10-22 07:46:40,540 - GraphAutoEncoder - CRITICAL - Epo: 159, T_Loss: 0.000694, V_Loss: 0.000693, t_Loss: 0.000700, skipped batches (no node to reconstruct): 0, epoch time: 115.0 s, peak GPU memory: 0.87 GiB,
+Epo: 159, Tarining MSE of b: 0.001732, Validation MSE of b: 0.001691, Test MSE of b: 0.001738, 
+Epo: 159, Tarining MSE of d: 0.001879, Validation MSE of d: 0.001876, Test MSE of d: 0.001891, 
+Epo: 159, Tarining MSE of fc: 0.001372, Validation MSE of fc: 0.001390, Test MSE of fc: 0.001410
+2026-10-22 07:48:37,692 - GraphAutoEncoder - CRITICAL - Epo: 160, T_Loss: 0.000695, V_Loss: 0.000693, t_Loss: 0.000698, skipped batches (no node to reconstruct): 0, epoch time: 117.2 s, peak GPU memory: 0.87 GiB,
+Epo: 160, Tarining MSE of b: 0.001738, Validation MSE of b: 0.001691, Test MSE of b: 0.001731, 
+Epo: 160, Tarining MSE of d: 0.001879, Validation MSE of d: 0.001875, Test MSE of d: 0.001886, 
+Epo: 160, Tarining MSE of fc: 0.001374, Validation MSE of fc: 0.001394, Test MSE of fc: 0.001409
+2026-10-22 07:50:31,305 - GraphAutoEncoder - CRITICAL - Epo: 161, T_Loss: 0.000694, V_Loss: 0.000693, t_Loss: 0.000697, skipped batches (no node to reconstruct): 0, epoch time: 113.6 s, peak GPU memory: 0.87 GiB,
+Epo: 161, Tarining MSE of b: 0.001734, Validation MSE of b: 0.001694, Test MSE of b: 0.001731, 
+Epo: 161, Tarining MSE of d: 0.001878, Validation MSE of d: 0.001875, Test MSE of d: 0.001889, 
+Epo: 161, Tarining MSE of fc: 0.001372, Validation MSE of fc: 0.001389, Test MSE of fc: 0.001406
+2026-10-22 07:52:24,936 - GraphAutoEncoder - CRITICAL - Epo: 162, T_Loss: 0.000694, V_Loss: 0.000694, t_Loss: 0.000699, skipped batches (no node to reconstruct): 0, epoch time: 113.6 s, peak GPU memory: 0.87 GiB,
+Epo: 162, Tarining MSE of b: 0.001732, Validation MSE of b: 0.001689, Test MSE of b: 0.001737, 
+Epo: 162, Tarining MSE of d: 0.001877, Validation MSE of d: 0.001877, Test MSE of d: 0.001890, 
+Epo: 162, Tarining MSE of fc: 0.001371, Validation MSE of fc: 0.001399, Test MSE of fc: 0.001410
+2026-10-22 07:54:19,643 - GraphAutoEncoder - CRITICAL - Epo: 163, T_Loss: 0.000695, V_Loss: 0.000692, t_Loss: 0.000698, skipped batches (no node to reconstruct): 0, epoch time: 114.7 s, peak GPU memory: 0.87 GiB,
+Epo: 163, Tarining MSE of b: 0.001737, Validation MSE of b: 0.001692, Test MSE of b: 0.001737, 
+Epo: 163, Tarining MSE of d: 0.001878, Validation MSE of d: 0.001874, Test MSE of d: 0.001887, 
+Epo: 163, Tarining MSE of fc: 0.001374, Validation MSE of fc: 0.001389, Test MSE of fc: 0.001404
+2026-10-22 07:56:12,556 - GraphAutoEncoder - CRITICAL - Epo: 164, T_Loss: 0.000694, V_Loss: 0.000694, t_Loss: 0.000698, skipped batches (no node to reconstruct): 0, epoch time: 112.9 s, peak GPU memory: 0.87 GiB,
+Epo: 164, Tarining MSE of b: 0.001733, Validation MSE of b: 0.001696, Test MSE of b: 0.001733, 
+Epo: 164, Tarining MSE of d: 0.001879, Validation MSE of d: 0.001886, Test MSE of d: 0.001898, 
+Epo: 164, Tarining MSE of fc: 0.001372, Validation MSE of fc: 0.001389, Test MSE of fc: 0.001406
+2026-10-22 07:58:05,742 - GraphAutoEncoder - CRITICAL - Epo: 165, T_Loss: 0.000694, V_Loss: 0.000693, t_Loss: 0.000699, skipped batches (no node to reconstruct): 0, epoch time: 113.2 s, peak GPU memory: 0.87 GiB,
+Epo: 165, Tarining MSE of b: 0.001732, Validation MSE of b: 0.001693, Test MSE of b: 0.001737, 
+Epo: 165, Tarining MSE of d: 0.001878, Validation MSE of d: 0.001878, Test MSE of d: 0.001890, 
+Epo: 165, Tarining MSE of fc: 0.001370, Validation MSE of fc: 0.001393, Test MSE of fc: 0.001411
+2026-10-22 07:59:58,799 - GraphAutoEncoder - CRITICAL - Epo: 166, T_Loss: 0.000694, V_Loss: 0.000692, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 113.1 s, peak GPU memory: 0.87 GiB,
+Epo: 166, Tarining MSE of b: 0.001733, Validation MSE of b: 0.001688, Test MSE of b: 0.001728, 
+Epo: 166, Tarining MSE of d: 0.001877, Validation MSE of d: 0.001873, Test MSE of d: 0.001886, 
+Epo: 166, Tarining MSE of fc: 0.001371, Validation MSE of fc: 0.001391, Test MSE of fc: 0.001401
+2026-10-22 08:01:52,185 - GraphAutoEncoder - CRITICAL - Epo: 167, T_Loss: 0.000694, V_Loss: 0.000692, t_Loss: 0.000697, skipped batches (no node to reconstruct): 0, epoch time: 113.4 s, peak GPU memory: 0.87 GiB,
+Epo: 167, Tarining MSE of b: 0.001731, Validation MSE of b: 0.001692, Test MSE of b: 0.001729, 
+Epo: 167, Tarining MSE of d: 0.001878, Validation MSE of d: 0.001878, Test MSE of d: 0.001892, 
+Epo: 167, Tarining MSE of fc: 0.001372, Validation MSE of fc: 0.001390, Test MSE of fc: 0.001407
+2026-10-22 08:03:51,739 - GraphAutoEncoder - CRITICAL - Epo: 168, T_Loss: 0.000694, V_Loss: 0.000692, t_Loss: 0.000698, skipped batches (no node to reconstruct): 0, epoch time: 119.6 s, peak GPU memory: 0.87 GiB,
+Epo: 168, Tarining MSE of b: 0.001732, Validation MSE of b: 0.001689, Test MSE of b: 0.001736, 
+Epo: 168, Tarining MSE of d: 0.001878, Validation MSE of d: 0.001880, Test MSE of d: 0.001896, 
+Epo: 168, Tarining MSE of fc: 0.001372, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001406
+2026-10-22 08:05:48,966 - GraphAutoEncoder - CRITICAL - Epo: 169, T_Loss: 0.000692, V_Loss: 0.000691, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 117.2 s, peak GPU memory: 0.87 GiB,
+Epo: 169, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001688, Test MSE of b: 0.001733, 
+Epo: 169, Tarining MSE of d: 0.001872, Validation MSE of d: 0.001871, Test MSE of d: 0.001885, 
+Epo: 169, Tarining MSE of fc: 0.001368, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001402
+2026-10-22 08:05:49,078 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000691
+2026-10-22 08:07:46,826 - GraphAutoEncoder - CRITICAL - Epo: 170, T_Loss: 0.000692, V_Loss: 0.000692, t_Loss: 0.000697, skipped batches (no node to reconstruct): 0, epoch time: 117.7 s, peak GPU memory: 0.87 GiB,
+Epo: 170, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001692, Test MSE of b: 0.001738, 
+Epo: 170, Tarining MSE of d: 0.001873, Validation MSE of d: 0.001872, Test MSE of d: 0.001883, 
+Epo: 170, Tarining MSE of fc: 0.001368, Validation MSE of fc: 0.001390, Test MSE of fc: 0.001403
+2026-10-22 08:09:47,929 - GraphAutoEncoder - CRITICAL - Epo: 171, T_Loss: 0.000692, V_Loss: 0.000690, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 121.1 s, peak GPU memory: 0.87 GiB,
+Epo: 171, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001686, Test MSE of b: 0.001725, 
+Epo: 171, Tarining MSE of d: 0.001872, Validation MSE of d: 0.001873, Test MSE of d: 0.001888, 
+Epo: 171, Tarining MSE of fc: 0.001370, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001402
+2026-10-22 08:09:47,985 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000690
+2026-10-22 08:11:41,697 - GraphAutoEncoder - CRITICAL - Epo: 172, T_Loss: 0.000692, V_Loss: 0.000691, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 113.7 s, peak GPU memory: 0.87 GiB,
+Epo: 172, Tarining MSE of b: 0.001731, Validation MSE of b: 0.001688, Test MSE of b: 0.001727, 
+Epo: 172, Tarining MSE of d: 0.001872, Validation MSE of d: 0.001869, Test MSE of d: 0.001883, 
+Epo: 172, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001403
+2026-10-22 08:13:34,969 - GraphAutoEncoder - CRITICAL - Epo: 173, T_Loss: 0.000692, V_Loss: 0.000691, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 113.3 s, peak GPU memory: 0.87 GiB,
+Epo: 173, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001688, Test MSE of b: 0.001728, 
+Epo: 173, Tarining MSE of d: 0.001872, Validation MSE of d: 0.001872, Test MSE of d: 0.001882, 
+Epo: 173, Tarining MSE of fc: 0.001369, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001404
+2026-10-22 08:15:28,203 - GraphAutoEncoder - CRITICAL - Epo: 174, T_Loss: 0.000692, V_Loss: 0.000689, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 113.2 s, peak GPU memory: 0.87 GiB,
+Epo: 174, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001683, Test MSE of b: 0.001728, 
+Epo: 174, Tarining MSE of d: 0.001872, Validation MSE of d: 0.001870, Test MSE of d: 0.001882, 
+Epo: 174, Tarining MSE of fc: 0.001368, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001402
+2026-10-22 08:15:28,260 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000689
+2026-10-22 08:17:24,435 - GraphAutoEncoder - CRITICAL - Epo: 175, T_Loss: 0.000692, V_Loss: 0.000690, t_Loss: 0.000697, skipped batches (no node to reconstruct): 0, epoch time: 116.2 s, peak GPU memory: 0.87 GiB,
+Epo: 175, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001685, Test MSE of b: 0.001734, 
+Epo: 175, Tarining MSE of d: 0.001872, Validation MSE of d: 0.001871, Test MSE of d: 0.001885, 
+Epo: 175, Tarining MSE of fc: 0.001369, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001402
+2026-10-22 08:19:21,908 - GraphAutoEncoder - CRITICAL - Epo: 176, T_Loss: 0.000692, V_Loss: 0.000691, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 117.5 s, peak GPU memory: 0.87 GiB,
+Epo: 176, Tarining MSE of b: 0.001731, Validation MSE of b: 0.001692, Test MSE of b: 0.001726, 
+Epo: 176, Tarining MSE of d: 0.001871, Validation MSE of d: 0.001871, Test MSE of d: 0.001885, 
+Epo: 176, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001401
+2026-10-22 08:21:17,651 - GraphAutoEncoder - CRITICAL - Epo: 177, T_Loss: 0.000691, V_Loss: 0.000691, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 115.7 s, peak GPU memory: 0.87 GiB,
+Epo: 177, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001686, Test MSE of b: 0.001728, 
+Epo: 177, Tarining MSE of d: 0.001871, Validation MSE of d: 0.001874, Test MSE of d: 0.001887, 
+Epo: 177, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001404
+2026-10-22 08:23:21,158 - GraphAutoEncoder - CRITICAL - Epo: 178, T_Loss: 0.000692, V_Loss: 0.000691, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 123.5 s, peak GPU memory: 0.87 GiB,
+Epo: 178, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001692, Test MSE of b: 0.001726, 
+Epo: 178, Tarining MSE of d: 0.001871, Validation MSE of d: 0.001871, Test MSE of d: 0.001884, 
+Epo: 178, Tarining MSE of fc: 0.001370, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001402
+2026-10-22 08:25:20,462 - GraphAutoEncoder - CRITICAL - Epo: 179, T_Loss: 0.000692, V_Loss: 0.000692, t_Loss: 0.000697, skipped batches (no node to reconstruct): 0, epoch time: 119.3 s, peak GPU memory: 0.87 GiB,
+Epo: 179, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001692, Test MSE of b: 0.001724, 
+Epo: 179, Tarining MSE of d: 0.001871, Validation MSE of d: 0.001877, Test MSE of d: 0.001892, 
+Epo: 179, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001404
+2026-10-22 08:27:21,259 - GraphAutoEncoder - CRITICAL - Epo: 180, T_Loss: 0.000692, V_Loss: 0.000691, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 120.8 s, peak GPU memory: 0.87 GiB,
+Epo: 180, Tarining MSE of b: 0.001730, Validation MSE of b: 0.001685, Test MSE of b: 0.001726, 
+Epo: 180, Tarining MSE of d: 0.001871, Validation MSE of d: 0.001868, Test MSE of d: 0.001880, 
+Epo: 180, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001396, Test MSE of fc: 0.001411
+2026-10-22 08:29:22,904 - GraphAutoEncoder - CRITICAL - Epo: 181, T_Loss: 0.000691, V_Loss: 0.000691, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 121.6 s, peak GPU memory: 0.87 GiB,
+Epo: 181, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001689, Test MSE of b: 0.001726, 
+Epo: 181, Tarining MSE of d: 0.001870, Validation MSE of d: 0.001874, Test MSE of d: 0.001885, 
+Epo: 181, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001401
+2026-10-22 08:31:17,908 - GraphAutoEncoder - CRITICAL - Epo: 182, T_Loss: 0.000692, V_Loss: 0.000691, t_Loss: 0.000698, skipped batches (no node to reconstruct): 0, epoch time: 115.0 s, peak GPU memory: 0.87 GiB,
+Epo: 182, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001686, Test MSE of b: 0.001736, 
+Epo: 182, Tarining MSE of d: 0.001871, Validation MSE of d: 0.001870, Test MSE of d: 0.001882, 
+Epo: 182, Tarining MSE of fc: 0.001369, Validation MSE of fc: 0.001390, Test MSE of fc: 0.001405
+2026-10-22 08:33:16,962 - GraphAutoEncoder - CRITICAL - Epo: 183, T_Loss: 0.000691, V_Loss: 0.000691, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 119.0 s, peak GPU memory: 0.87 GiB,
+Epo: 183, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001691, Test MSE of b: 0.001731, 
+Epo: 183, Tarining MSE of d: 0.001871, Validation MSE of d: 0.001868, Test MSE of d: 0.001879, 
+Epo: 183, Tarining MSE of fc: 0.001368, Validation MSE of fc: 0.001392, Test MSE of fc: 0.001410
+2026-10-22 08:35:12,504 - GraphAutoEncoder - CRITICAL - Epo: 184, T_Loss: 0.000691, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 115.5 s, peak GPU memory: 0.87 GiB,
+Epo: 184, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001682, Test MSE of b: 0.001730, 
+Epo: 184, Tarining MSE of d: 0.001869, Validation MSE of d: 0.001869, Test MSE of d: 0.001883, 
+Epo: 184, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001403
+2026-10-22 08:35:12,648 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000689
+2026-10-22 08:37:06,171 - GraphAutoEncoder - CRITICAL - Epo: 185, T_Loss: 0.000692, V_Loss: 0.000691, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 113.5 s, peak GPU memory: 0.87 GiB,
+Epo: 185, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001687, Test MSE of b: 0.001722, 
+Epo: 185, Tarining MSE of d: 0.001871, Validation MSE of d: 0.001869, Test MSE of d: 0.001883, 
+Epo: 185, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001394, Test MSE of fc: 0.001405
+2026-10-22 08:38:59,635 - GraphAutoEncoder - CRITICAL - Epo: 186, T_Loss: 0.000691, V_Loss: 0.000691, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 113.5 s, peak GPU memory: 0.87 GiB,
+Epo: 186, Tarining MSE of b: 0.001730, Validation MSE of b: 0.001686, Test MSE of b: 0.001722, 
+Epo: 186, Tarining MSE of d: 0.001869, Validation MSE of d: 0.001868, Test MSE of d: 0.001881, 
+Epo: 186, Tarining MSE of fc: 0.001369, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001399
+2026-10-22 08:40:53,224 - GraphAutoEncoder - CRITICAL - Epo: 187, T_Loss: 0.000691, V_Loss: 0.000690, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 113.6 s, peak GPU memory: 0.87 GiB,
+Epo: 187, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001687, Test MSE of b: 0.001729, 
+Epo: 187, Tarining MSE of d: 0.001870, Validation MSE of d: 0.001871, Test MSE of d: 0.001884, 
+Epo: 187, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001389, Test MSE of fc: 0.001399
+2026-10-22 08:42:46,293 - GraphAutoEncoder - CRITICAL - Epo: 188, T_Loss: 0.000691, V_Loss: 0.000690, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 113.1 s, peak GPU memory: 0.87 GiB,
+Epo: 188, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001686, Test MSE of b: 0.001726, 
+Epo: 188, Tarining MSE of d: 0.001868, Validation MSE of d: 0.001870, Test MSE of d: 0.001883, 
+Epo: 188, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001402
+2026-10-22 08:44:40,169 - GraphAutoEncoder - CRITICAL - Epo: 189, T_Loss: 0.000690, V_Loss: 0.000691, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 113.9 s, peak GPU memory: 0.87 GiB,
+Epo: 189, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001694, Test MSE of b: 0.001735, 
+Epo: 189, Tarining MSE of d: 0.001869, Validation MSE of d: 0.001873, Test MSE of d: 0.001882, 
+Epo: 189, Tarining MSE of fc: 0.001368, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001400
+2026-10-22 08:46:33,529 - GraphAutoEncoder - CRITICAL - Epo: 190, T_Loss: 0.000691, V_Loss: 0.000690, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 113.4 s, peak GPU memory: 0.87 GiB,
+Epo: 190, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001681, Test MSE of b: 0.001729, 
+Epo: 190, Tarining MSE of d: 0.001868, Validation MSE of d: 0.001868, Test MSE of d: 0.001883, 
+Epo: 190, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001403
+2026-10-22 08:48:26,991 - GraphAutoEncoder - CRITICAL - Epo: 191, T_Loss: 0.000692, V_Loss: 0.000690, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 113.5 s, peak GPU memory: 0.87 GiB,
+Epo: 191, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001685, Test MSE of b: 0.001730, 
+Epo: 191, Tarining MSE of d: 0.001869, Validation MSE of d: 0.001866, Test MSE of d: 0.001880, 
+Epo: 191, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001405
+2026-10-22 08:50:20,265 - GraphAutoEncoder - CRITICAL - Epo: 192, T_Loss: 0.000691, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 113.3 s, peak GPU memory: 0.87 GiB,
+Epo: 192, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001685, Test MSE of b: 0.001732, 
+Epo: 192, Tarining MSE of d: 0.001868, Validation MSE of d: 0.001865, Test MSE of d: 0.001881, 
+Epo: 192, Tarining MSE of fc: 0.001368, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001399
+2026-10-22 08:52:13,712 - GraphAutoEncoder - CRITICAL - Epo: 193, T_Loss: 0.000691, V_Loss: 0.000690, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 113.4 s, peak GPU memory: 0.87 GiB,
+Epo: 193, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001683, Test MSE of b: 0.001728, 
+Epo: 193, Tarining MSE of d: 0.001869, Validation MSE of d: 0.001868, Test MSE of d: 0.001879, 
+Epo: 193, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001389, Test MSE of fc: 0.001408
+2026-10-22 08:54:06,825 - GraphAutoEncoder - CRITICAL - Epo: 194, T_Loss: 0.000691, V_Loss: 0.000691, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 113.1 s, peak GPU memory: 0.87 GiB,
+Epo: 194, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001691, Test MSE of b: 0.001732, 
+Epo: 194, Tarining MSE of d: 0.001868, Validation MSE of d: 0.001868, Test MSE of d: 0.001881, 
+Epo: 194, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001401
+2026-10-22 08:56:04,113 - GraphAutoEncoder - CRITICAL - Epo: 195, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 117.3 s, peak GPU memory: 0.87 GiB,
+Epo: 195, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001689, Test MSE of b: 0.001729, 
+Epo: 195, Tarining MSE of d: 0.001868, Validation MSE of d: 0.001865, Test MSE of d: 0.001878, 
+Epo: 195, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001406
+2026-10-22 08:57:57,292 - GraphAutoEncoder - CRITICAL - Epo: 196, T_Loss: 0.000691, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 113.2 s, peak GPU memory: 0.87 GiB,
+Epo: 196, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001686, Test MSE of b: 0.001723, 
+Epo: 196, Tarining MSE of d: 0.001868, Validation MSE of d: 0.001867, Test MSE of d: 0.001883, 
+Epo: 196, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001402
+2026-10-22 08:57:57,419 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000689
+2026-10-22 08:59:57,814 - GraphAutoEncoder - CRITICAL - Epo: 197, T_Loss: 0.000691, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 120.4 s, peak GPU memory: 0.87 GiB,
+Epo: 197, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001685, Test MSE of b: 0.001730, 
+Epo: 197, Tarining MSE of d: 0.001869, Validation MSE of d: 0.001867, Test MSE of d: 0.001881, 
+Epo: 197, Tarining MSE of fc: 0.001369, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001399
+2026-10-22 09:01:53,476 - GraphAutoEncoder - CRITICAL - Epo: 198, T_Loss: 0.000691, V_Loss: 0.000690, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 115.7 s, peak GPU memory: 0.87 GiB,
+Epo: 198, Tarining MSE of b: 0.001731, Validation MSE of b: 0.001689, Test MSE of b: 0.001723, 
+Epo: 198, Tarining MSE of d: 0.001868, Validation MSE of d: 0.001867, Test MSE of d: 0.001882, 
+Epo: 198, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001406
+2026-10-22 09:03:46,388 - GraphAutoEncoder - CRITICAL - Epo: 199, T_Loss: 0.000691, V_Loss: 0.000691, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 112.9 s, peak GPU memory: 0.87 GiB,
+Epo: 199, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001685, Test MSE of b: 0.001736, 
+Epo: 199, Tarining MSE of d: 0.001868, Validation MSE of d: 0.001870, Test MSE of d: 0.001880, 
+Epo: 199, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001395, Test MSE of fc: 0.001404
+2026-10-22 09:05:39,759 - GraphAutoEncoder - CRITICAL - Epo: 200, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 113.4 s, peak GPU memory: 0.87 GiB,
+Epo: 200, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001687, Test MSE of b: 0.001726, 
+Epo: 200, Tarining MSE of d: 0.001869, Validation MSE of d: 0.001865, Test MSE of d: 0.001879, 
+Epo: 200, Tarining MSE of fc: 0.001361, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001406
+2026-10-22 09:07:35,934 - GraphAutoEncoder - CRITICAL - Epo: 201, T_Loss: 0.000691, V_Loss: 0.000690, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 116.2 s, peak GPU memory: 0.87 GiB,
+Epo: 201, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001687, Test MSE of b: 0.001734, 
+Epo: 201, Tarining MSE of d: 0.001868, Validation MSE of d: 0.001869, Test MSE of d: 0.001884, 
+Epo: 201, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001401
+2026-10-22 09:09:30,161 - GraphAutoEncoder - CRITICAL - Epo: 202, T_Loss: 0.000691, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 114.2 s, peak GPU memory: 0.87 GiB,
+Epo: 202, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001684, Test MSE of b: 0.001722, 
+Epo: 202, Tarining MSE of d: 0.001866, Validation MSE of d: 0.001866, Test MSE of d: 0.001879, 
+Epo: 202, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001403
+2026-10-22 09:11:25,915 - GraphAutoEncoder - CRITICAL - Epo: 203, T_Loss: 0.000691, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 115.8 s, peak GPU memory: 0.87 GiB,
+Epo: 203, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001685, Test MSE of b: 0.001724, 
+Epo: 203, Tarining MSE of d: 0.001866, Validation MSE of d: 0.001867, Test MSE of d: 0.001882, 
+Epo: 203, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001401
+2026-10-22 09:13:24,672 - GraphAutoEncoder - CRITICAL - Epo: 204, T_Loss: 0.000690, V_Loss: 0.000691, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 118.8 s, peak GPU memory: 0.87 GiB,
+Epo: 204, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001686, Test MSE of b: 0.001730, 
+Epo: 204, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001869, Test MSE of d: 0.001883, 
+Epo: 204, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001401
+2026-10-22 09:15:18,434 - GraphAutoEncoder - CRITICAL - Epo: 205, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 113.8 s, peak GPU memory: 0.87 GiB,
+Epo: 205, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001691, Test MSE of b: 0.001739, 
+Epo: 205, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001870, Test MSE of d: 0.001885, 
+Epo: 205, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001406
+2026-10-22 09:17:11,820 - GraphAutoEncoder - CRITICAL - Epo: 206, T_Loss: 0.000691, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 113.4 s, peak GPU memory: 0.87 GiB,
+Epo: 206, Tarining MSE of b: 0.001732, Validation MSE of b: 0.001683, Test MSE of b: 0.001720, 
+Epo: 206, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001866, Test MSE of d: 0.001881, 
+Epo: 206, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001402
+2026-10-22 09:19:11,339 - GraphAutoEncoder - CRITICAL - Epo: 207, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 119.5 s, peak GPU memory: 0.87 GiB,
+Epo: 207, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001686, Test MSE of b: 0.001720, 
+Epo: 207, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001873, Test MSE of d: 0.001883, 
+Epo: 207, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001401
+2026-10-22 09:21:05,974 - GraphAutoEncoder - CRITICAL - Epo: 208, T_Loss: 0.000691, V_Loss: 0.000690, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 114.6 s, peak GPU memory: 0.87 GiB,
+Epo: 208, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001684, Test MSE of b: 0.001731, 
+Epo: 208, Tarining MSE of d: 0.001868, Validation MSE of d: 0.001866, Test MSE of d: 0.001881, 
+Epo: 208, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001410
+2026-10-22 09:22:59,184 - GraphAutoEncoder - CRITICAL - Epo: 209, T_Loss: 0.000691, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 113.2 s, peak GPU memory: 0.87 GiB,
+Epo: 209, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001680, Test MSE of b: 0.001715, 
+Epo: 209, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001866, Test MSE of d: 0.001879, 
+Epo: 209, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001404
+2026-10-22 09:24:52,342 - GraphAutoEncoder - CRITICAL - Epo: 210, T_Loss: 0.000690, V_Loss: 0.000691, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 113.2 s, peak GPU memory: 0.87 GiB,
+Epo: 210, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001683, Test MSE of b: 0.001722, 
+Epo: 210, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001867, Test MSE of d: 0.001883, 
+Epo: 210, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001391, Test MSE of fc: 0.001400
+2026-10-22 09:26:46,001 - GraphAutoEncoder - CRITICAL - Epo: 211, T_Loss: 0.000690, V_Loss: 0.000691, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 113.7 s, peak GPU memory: 0.87 GiB,
+Epo: 211, Tarining MSE of b: 0.001722, Validation MSE of b: 0.001691, Test MSE of b: 0.001730, 
+Epo: 211, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001866, Test MSE of d: 0.001877, 
+Epo: 211, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001398
+2026-10-22 09:28:40,279 - GraphAutoEncoder - CRITICAL - Epo: 212, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 114.3 s, peak GPU memory: 0.87 GiB,
+Epo: 212, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001686, Test MSE of b: 0.001725, 
+Epo: 212, Tarining MSE of d: 0.001868, Validation MSE of d: 0.001864, Test MSE of d: 0.001877, 
+Epo: 212, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001401
+2026-10-22 09:28:40,335 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000688
+2026-10-22 09:30:37,579 - GraphAutoEncoder - CRITICAL - Epo: 213, T_Loss: 0.000691, V_Loss: 0.000691, t_Loss: 0.000697, skipped batches (no node to reconstruct): 0, epoch time: 117.2 s, peak GPU memory: 0.87 GiB,
+Epo: 213, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001686, Test MSE of b: 0.001737, 
+Epo: 213, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001871, Test MSE of d: 0.001886, 
+Epo: 213, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001390, Test MSE of fc: 0.001405
+2026-10-22 09:32:32,541 - GraphAutoEncoder - CRITICAL - Epo: 214, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 115.0 s, peak GPU memory: 0.87 GiB,
+Epo: 214, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001691, Test MSE of b: 0.001724, 
+Epo: 214, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001864, Test MSE of d: 0.001877, 
+Epo: 214, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001400
+2026-10-22 09:34:25,289 - GraphAutoEncoder - CRITICAL - Epo: 215, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 112.7 s, peak GPU memory: 0.87 GiB,
+Epo: 215, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001682, Test MSE of b: 0.001719, 
+Epo: 215, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001866, Test MSE of d: 0.001879, 
+Epo: 215, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001395
+2026-10-22 09:36:18,845 - GraphAutoEncoder - CRITICAL - Epo: 216, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 113.6 s, peak GPU memory: 0.87 GiB,
+Epo: 216, Tarining MSE of b: 0.001724, Validation MSE of b: 0.001688, Test MSE of b: 0.001718, 
+Epo: 216, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001865, Test MSE of d: 0.001877, 
+Epo: 216, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001402
+2026-10-22 09:38:12,589 - GraphAutoEncoder - CRITICAL - Epo: 217, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 113.7 s, peak GPU memory: 0.87 GiB,
+Epo: 217, Tarining MSE of b: 0.001724, Validation MSE of b: 0.001689, Test MSE of b: 0.001724, 
+Epo: 217, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001869, Test MSE of d: 0.001883, 
+Epo: 217, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001403
+2026-10-22 09:40:06,962 - GraphAutoEncoder - CRITICAL - Epo: 218, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 114.4 s, peak GPU memory: 0.87 GiB,
+Epo: 218, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001681, Test MSE of b: 0.001726, 
+Epo: 218, Tarining MSE of d: 0.001866, Validation MSE of d: 0.001863, Test MSE of d: 0.001877, 
+Epo: 218, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001399
+2026-10-22 09:42:03,251 - GraphAutoEncoder - CRITICAL - Epo: 219, T_Loss: 0.000691, V_Loss: 0.000690, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 116.3 s, peak GPU memory: 0.87 GiB,
+Epo: 219, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001690, Test MSE of b: 0.001735, 
+Epo: 219, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001865, Test MSE of d: 0.001882, 
+Epo: 219, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001399
+2026-10-22 09:43:58,976 - GraphAutoEncoder - CRITICAL - Epo: 220, T_Loss: 0.000691, V_Loss: 0.000690, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 115.7 s, peak GPU memory: 0.87 GiB,
+Epo: 220, Tarining MSE of b: 0.001730, Validation MSE of b: 0.001683, Test MSE of b: 0.001723, 
+Epo: 220, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001866, Test MSE of d: 0.001878, 
+Epo: 220, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001406
+2026-10-22 09:45:55,366 - GraphAutoEncoder - CRITICAL - Epo: 221, T_Loss: 0.000691, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 116.4 s, peak GPU memory: 0.87 GiB,
+Epo: 221, Tarining MSE of b: 0.001731, Validation MSE of b: 0.001685, Test MSE of b: 0.001727, 
+Epo: 221, Tarining MSE of d: 0.001866, Validation MSE of d: 0.001869, Test MSE of d: 0.001882, 
+Epo: 221, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001400
+2026-10-22 09:47:55,600 - GraphAutoEncoder - CRITICAL - Epo: 222, T_Loss: 0.000691, V_Loss: 0.000688, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 120.2 s, peak GPU memory: 0.87 GiB,
+Epo: 222, Tarining MSE of b: 0.001731, Validation MSE of b: 0.001684, Test MSE of b: 0.001723, 
+Epo: 222, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001864, Test MSE of d: 0.001874, 
+Epo: 222, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001403
+2026-10-22 09:47:55,656 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000688
+2026-10-22 09:49:48,342 - GraphAutoEncoder - CRITICAL - Epo: 223, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 112.7 s, peak GPU memory: 0.87 GiB,
+Epo: 223, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001686, Test MSE of b: 0.001725, 
+Epo: 223, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001863, Test MSE of d: 0.001878, 
+Epo: 223, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001400
+2026-10-22 09:51:42,806 - GraphAutoEncoder - CRITICAL - Epo: 224, T_Loss: 0.000691, V_Loss: 0.000690, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 114.5 s, peak GPU memory: 0.87 GiB,
+Epo: 224, Tarining MSE of b: 0.001730, Validation MSE of b: 0.001689, Test MSE of b: 0.001722, 
+Epo: 224, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001869, Test MSE of d: 0.001882, 
+Epo: 224, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001404
+2026-10-22 09:53:37,263 - GraphAutoEncoder - CRITICAL - Epo: 225, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 114.5 s, peak GPU memory: 0.87 GiB,
+Epo: 225, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001682, Test MSE of b: 0.001730, 
+Epo: 225, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001871, Test MSE of d: 0.001883, 
+Epo: 225, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001380, Test MSE of fc: 0.001399
+2026-10-22 09:53:37,318 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000688
+2026-10-22 09:55:33,310 - GraphAutoEncoder - CRITICAL - Epo: 226, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 116.0 s, peak GPU memory: 0.87 GiB,
+Epo: 226, Tarining MSE of b: 0.001731, Validation MSE of b: 0.001691, Test MSE of b: 0.001737, 
+Epo: 226, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001865, Test MSE of d: 0.001881, 
+Epo: 226, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001400
+2026-10-22 09:57:29,176 - GraphAutoEncoder - CRITICAL - Epo: 227, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 115.9 s, peak GPU memory: 0.87 GiB,
+Epo: 227, Tarining MSE of b: 0.001723, Validation MSE of b: 0.001689, Test MSE of b: 0.001731, 
+Epo: 227, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001863, Test MSE of d: 0.001879, 
+Epo: 227, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001401
+2026-10-22 09:59:23,314 - GraphAutoEncoder - CRITICAL - Epo: 228, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 114.1 s, peak GPU memory: 0.87 GiB,
+Epo: 228, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001691, Test MSE of b: 0.001737, 
+Epo: 228, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001863, Test MSE of d: 0.001876, 
+Epo: 228, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001403
+2026-10-22 09:59:23,370 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000688
+2026-10-22 10:01:20,951 - GraphAutoEncoder - CRITICAL - Epo: 229, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 117.6 s, peak GPU memory: 0.87 GiB,
+Epo: 229, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001682, Test MSE of b: 0.001721, 
+Epo: 229, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001864, Test MSE of d: 0.001876, 
+Epo: 229, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001400
+2026-10-22 10:03:17,824 - GraphAutoEncoder - CRITICAL - Epo: 230, T_Loss: 0.000691, V_Loss: 0.000690, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 116.9 s, peak GPU memory: 0.87 GiB,
+Epo: 230, Tarining MSE of b: 0.001730, Validation MSE of b: 0.001686, Test MSE of b: 0.001732, 
+Epo: 230, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001868, Test MSE of d: 0.001883, 
+Epo: 230, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001403
+2026-10-22 10:05:11,755 - GraphAutoEncoder - CRITICAL - Epo: 231, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 113.9 s, peak GPU memory: 0.87 GiB,
+Epo: 231, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001685, Test MSE of b: 0.001741, 
+Epo: 231, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001863, Test MSE of d: 0.001879, 
+Epo: 231, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001402
+2026-10-22 10:07:08,941 - GraphAutoEncoder - CRITICAL - Epo: 232, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 117.2 s, peak GPU memory: 0.87 GiB,
+Epo: 232, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001682, Test MSE of b: 0.001720, 
+Epo: 232, Tarining MSE of d: 0.001867, Validation MSE of d: 0.001868, Test MSE of d: 0.001882, 
+Epo: 232, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001398
+2026-10-22 10:09:03,664 - GraphAutoEncoder - CRITICAL - Epo: 233, T_Loss: 0.000691, V_Loss: 0.000688, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 114.7 s, peak GPU memory: 0.87 GiB,
+Epo: 233, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001683, Test MSE of b: 0.001723, 
+Epo: 233, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001865, Test MSE of d: 0.001877, 
+Epo: 233, Tarining MSE of fc: 0.001369, Validation MSE of fc: 0.001381, Test MSE of fc: 0.001399
+2026-10-22 10:10:58,228 - GraphAutoEncoder - CRITICAL - Epo: 234, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 114.6 s, peak GPU memory: 0.87 GiB,
+Epo: 234, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001683, Test MSE of b: 0.001727, 
+Epo: 234, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001865, Test MSE of d: 0.001882, 
+Epo: 234, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001400
+2026-10-22 10:12:58,493 - GraphAutoEncoder - CRITICAL - Epo: 235, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 120.3 s, peak GPU memory: 0.87 GiB,
+Epo: 235, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001688, Test MSE of b: 0.001723, 
+Epo: 235, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001865, Test MSE of d: 0.001879, 
+Epo: 235, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001399
+2026-10-22 10:14:51,663 - GraphAutoEncoder - CRITICAL - Epo: 236, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 113.2 s, peak GPU memory: 0.87 GiB,
+Epo: 236, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001685, Test MSE of b: 0.001726, 
+Epo: 236, Tarining MSE of d: 0.001866, Validation MSE of d: 0.001864, Test MSE of d: 0.001878, 
+Epo: 236, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001404
+2026-10-22 10:16:45,181 - GraphAutoEncoder - CRITICAL - Epo: 237, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 113.5 s, peak GPU memory: 0.87 GiB,
+Epo: 237, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001687, Test MSE of b: 0.001727, 
+Epo: 237, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001867, Test MSE of d: 0.001881, 
+Epo: 237, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001399
+2026-10-22 10:18:39,158 - GraphAutoEncoder - CRITICAL - Epo: 238, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 114.0 s, peak GPU memory: 0.87 GiB,
+Epo: 238, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001685, Test MSE of b: 0.001714, 
+Epo: 238, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001867, Test MSE of d: 0.001879, 
+Epo: 238, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001401
+2026-10-22 10:20:46,208 - GraphAutoEncoder - CRITICAL - Epo: 239, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 127.0 s, peak GPU memory: 0.87 GiB,
+Epo: 239, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001685, Test MSE of b: 0.001728, 
+Epo: 239, Tarining MSE of d: 0.001866, Validation MSE of d: 0.001864, Test MSE of d: 0.001877, 
+Epo: 239, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001399
+2026-10-22 10:22:44,242 - GraphAutoEncoder - CRITICAL - Epo: 240, T_Loss: 0.000689, V_Loss: 0.000688, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 118.0 s, peak GPU memory: 0.87 GiB,
+Epo: 240, Tarining MSE of b: 0.001723, Validation MSE of b: 0.001683, Test MSE of b: 0.001727, 
+Epo: 240, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001865, Test MSE of d: 0.001879, 
+Epo: 240, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001404
+2026-10-22 10:24:40,621 - GraphAutoEncoder - CRITICAL - Epo: 241, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 116.4 s, peak GPU memory: 0.87 GiB,
+Epo: 241, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001683, Test MSE of b: 0.001729, 
+Epo: 241, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001864, Test MSE of d: 0.001877, 
+Epo: 241, Tarining MSE of fc: 0.001368, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001403
+2026-10-22 10:26:44,908 - GraphAutoEncoder - CRITICAL - Epo: 242, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 124.3 s, peak GPU memory: 0.87 GiB,
+Epo: 242, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001693, Test MSE of b: 0.001727, 
+Epo: 242, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001864, Test MSE of d: 0.001875, 
+Epo: 242, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001401
+2026-10-22 10:28:49,945 - GraphAutoEncoder - CRITICAL - Epo: 243, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 125.0 s, peak GPU memory: 0.87 GiB,
+Epo: 243, Tarining MSE of b: 0.001722, Validation MSE of b: 0.001685, Test MSE of b: 0.001731, 
+Epo: 243, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001864, Test MSE of d: 0.001879, 
+Epo: 243, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001381, Test MSE of fc: 0.001400
+2026-10-22 10:30:55,879 - GraphAutoEncoder - CRITICAL - Epo: 244, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 125.9 s, peak GPU memory: 0.87 GiB,
+Epo: 244, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001690, Test MSE of b: 0.001734, 
+Epo: 244, Tarining MSE of d: 0.001866, Validation MSE of d: 0.001866, Test MSE of d: 0.001878, 
+Epo: 244, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001399
+2026-10-22 10:32:54,552 - GraphAutoEncoder - CRITICAL - Epo: 245, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 118.7 s, peak GPU memory: 0.87 GiB,
+Epo: 245, Tarining MSE of b: 0.001724, Validation MSE of b: 0.001683, Test MSE of b: 0.001721, 
+Epo: 245, Tarining MSE of d: 0.001866, Validation MSE of d: 0.001863, Test MSE of d: 0.001880, 
+Epo: 245, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001403
+2026-10-22 10:34:59,811 - GraphAutoEncoder - CRITICAL - Epo: 246, T_Loss: 0.000691, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 125.3 s, peak GPU memory: 0.87 GiB,
+Epo: 246, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001684, Test MSE of b: 0.001733, 
+Epo: 246, Tarining MSE of d: 0.001866, Validation MSE of d: 0.001865, Test MSE of d: 0.001881, 
+Epo: 246, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001402
+2026-10-22 10:37:05,099 - GraphAutoEncoder - CRITICAL - Epo: 247, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 125.3 s, peak GPU memory: 0.87 GiB,
+Epo: 247, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001681, Test MSE of b: 0.001732, 
+Epo: 247, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001862, Test MSE of d: 0.001874, 
+Epo: 247, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001401
+2026-10-22 10:39:12,075 - GraphAutoEncoder - CRITICAL - Epo: 248, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 127.0 s, peak GPU memory: 0.87 GiB,
+Epo: 248, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001684, Test MSE of b: 0.001726, 
+Epo: 248, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001864, Test MSE of d: 0.001880, 
+Epo: 248, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001401
+2026-10-22 10:41:09,846 - GraphAutoEncoder - CRITICAL - Epo: 249, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 117.8 s, peak GPU memory: 0.87 GiB,
+Epo: 249, Tarining MSE of b: 0.001730, Validation MSE of b: 0.001684, Test MSE of b: 0.001730, 
+Epo: 249, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001860, Test MSE of d: 0.001878, 
+Epo: 249, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001392, Test MSE of fc: 0.001409
+2026-10-22 10:43:19,152 - GraphAutoEncoder - CRITICAL - Epo: 250, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 129.3 s, peak GPU memory: 0.87 GiB,
+Epo: 250, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001684, Test MSE of b: 0.001739, 
+Epo: 250, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001863, Test MSE of d: 0.001876, 
+Epo: 250, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001400
+2026-10-22 10:45:24,936 - GraphAutoEncoder - CRITICAL - Epo: 251, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000692, skipped batches (no node to reconstruct): 0, epoch time: 125.8 s, peak GPU memory: 0.87 GiB,
+Epo: 251, Tarining MSE of b: 0.001723, Validation MSE of b: 0.001686, Test MSE of b: 0.001723, 
+Epo: 251, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001863, Test MSE of d: 0.001874, 
+Epo: 251, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001398
+2026-10-22 10:47:23,547 - GraphAutoEncoder - CRITICAL - Epo: 252, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 118.6 s, peak GPU memory: 0.87 GiB,
+Epo: 252, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001684, Test MSE of b: 0.001726, 
+Epo: 252, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001864, Test MSE of d: 0.001875, 
+Epo: 252, Tarining MSE of fc: 0.001361, Validation MSE of fc: 0.001390, Test MSE of fc: 0.001401
+2026-10-22 10:49:26,951 - GraphAutoEncoder - CRITICAL - Epo: 253, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 123.4 s, peak GPU memory: 0.87 GiB,
+Epo: 253, Tarining MSE of b: 0.001723, Validation MSE of b: 0.001688, Test MSE of b: 0.001738, 
+Epo: 253, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001868, Test MSE of d: 0.001881, 
+Epo: 253, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001400
+2026-10-22 10:51:33,857 - GraphAutoEncoder - CRITICAL - Epo: 254, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 126.9 s, peak GPU memory: 0.87 GiB,
+Epo: 254, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001679, Test MSE of b: 0.001728, 
+Epo: 254, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001860, Test MSE of d: 0.001875, 
+Epo: 254, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001401
+2026-10-22 10:53:38,460 - GraphAutoEncoder - CRITICAL - Epo: 255, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 124.6 s, peak GPU memory: 0.87 GiB,
+Epo: 255, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001683, Test MSE of b: 0.001725, 
+Epo: 255, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001863, Test MSE of d: 0.001874, 
+Epo: 255, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001397
+2026-10-22 10:55:44,264 - GraphAutoEncoder - CRITICAL - Epo: 256, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 125.8 s, peak GPU memory: 0.87 GiB,
+Epo: 256, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001686, Test MSE of b: 0.001718, 
+Epo: 256, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001867, Test MSE of d: 0.001876, 
+Epo: 256, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001399
+2026-10-22 10:57:42,425 - GraphAutoEncoder - CRITICAL - Epo: 257, T_Loss: 0.000690, V_Loss: 0.000690, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 118.2 s, peak GPU memory: 0.87 GiB,
+Epo: 257, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001688, Test MSE of b: 0.001727, 
+Epo: 257, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001865, Test MSE of d: 0.001876, 
+Epo: 257, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001403
+2026-10-22 10:59:42,391 - GraphAutoEncoder - CRITICAL - Epo: 258, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 120.0 s, peak GPU memory: 0.87 GiB,
+Epo: 258, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001689, Test MSE of b: 0.001722, 
+Epo: 258, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001861, Test MSE of d: 0.001873, 
+Epo: 258, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001396
+2026-10-22 11:01:45,914 - GraphAutoEncoder - CRITICAL - Epo: 259, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 123.5 s, peak GPU memory: 0.87 GiB,
+Epo: 259, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001683, Test MSE of b: 0.001723, 
+Epo: 259, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001865, Test MSE of d: 0.001875, 
+Epo: 259, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001401
+2026-10-22 11:03:52,190 - GraphAutoEncoder - CRITICAL - Epo: 260, T_Loss: 0.000689, V_Loss: 0.000690, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 126.3 s, peak GPU memory: 0.87 GiB,
+Epo: 260, Tarining MSE of b: 0.001724, Validation MSE of b: 0.001690, Test MSE of b: 0.001724, 
+Epo: 260, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001867, Test MSE of d: 0.001881, 
+Epo: 260, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001401
+2026-10-22 11:05:56,563 - GraphAutoEncoder - CRITICAL - Epo: 261, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000696, skipped batches (no node to reconstruct): 0, epoch time: 124.4 s, peak GPU memory: 0.87 GiB,
+Epo: 261, Tarining MSE of b: 0.001723, Validation MSE of b: 0.001685, Test MSE of b: 0.001724, 
+Epo: 261, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001881, Test MSE of d: 0.001897, 
+Epo: 261, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001403
+2026-10-22 11:07:51,736 - GraphAutoEncoder - CRITICAL - Epo: 262, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 115.2 s, peak GPU memory: 0.87 GiB,
+Epo: 262, Tarining MSE of b: 0.001724, Validation MSE of b: 0.001685, Test MSE of b: 0.001721, 
+Epo: 262, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001863, Test MSE of d: 0.001875, 
+Epo: 262, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001400
+2026-10-22 11:09:49,811 - GraphAutoEncoder - CRITICAL - Epo: 263, T_Loss: 0.000689, V_Loss: 0.000687, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 118.1 s, peak GPU memory: 0.87 GiB,
+Epo: 263, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001679, Test MSE of b: 0.001723, 
+Epo: 263, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001864, Test MSE of d: 0.001878, 
+Epo: 263, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001402
+2026-10-22 11:09:49,870 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000687
+2026-10-22 11:11:47,681 - GraphAutoEncoder - CRITICAL - Epo: 264, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 117.8 s, peak GPU memory: 0.87 GiB,
+Epo: 264, Tarining MSE of b: 0.001724, Validation MSE of b: 0.001685, Test MSE of b: 0.001729, 
+Epo: 264, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001863, Test MSE of d: 0.001878, 
+Epo: 264, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001402
+2026-10-22 11:13:44,611 - GraphAutoEncoder - CRITICAL - Epo: 265, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 116.9 s, peak GPU memory: 0.87 GiB,
+Epo: 265, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001680, Test MSE of b: 0.001719, 
+Epo: 265, Tarining MSE of d: 0.001865, Validation MSE of d: 0.001864, Test MSE of d: 0.001874, 
+Epo: 265, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001398
+2026-10-22 11:15:42,598 - GraphAutoEncoder - CRITICAL - Epo: 266, T_Loss: 0.000689, V_Loss: 0.000688, t_Loss: 0.000692, skipped batches (no node to reconstruct): 0, epoch time: 118.0 s, peak GPU memory: 0.87 GiB,
+Epo: 266, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001681, Test MSE of b: 0.001732, 
+Epo: 266, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001863, Test MSE of d: 0.001872, 
+Epo: 266, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001398
+2026-10-22 11:17:37,867 - GraphAutoEncoder - CRITICAL - Epo: 267, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000692, skipped batches (no node to reconstruct): 0, epoch time: 115.3 s, peak GPU memory: 0.87 GiB,
+Epo: 267, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001685, Test MSE of b: 0.001720, 
+Epo: 267, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001860, Test MSE of d: 0.001875, 
+Epo: 267, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001400
+2026-10-22 11:19:31,856 - GraphAutoEncoder - CRITICAL - Epo: 268, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 114.0 s, peak GPU memory: 0.87 GiB,
+Epo: 268, Tarining MSE of b: 0.001730, Validation MSE of b: 0.001676, Test MSE of b: 0.001717, 
+Epo: 268, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001866, Test MSE of d: 0.001876, 
+Epo: 268, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001400
+2026-10-22 11:21:25,838 - GraphAutoEncoder - CRITICAL - Epo: 269, T_Loss: 0.000689, V_Loss: 0.000690, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 114.0 s, peak GPU memory: 0.87 GiB,
+Epo: 269, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001694, Test MSE of b: 0.001737, 
+Epo: 269, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001863, Test MSE of d: 0.001875, 
+Epo: 269, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001403
+2026-10-22 11:23:18,750 - GraphAutoEncoder - CRITICAL - Epo: 270, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 112.9 s, peak GPU memory: 0.87 GiB,
+Epo: 270, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001679, Test MSE of b: 0.001725, 
+Epo: 270, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001861, Test MSE of d: 0.001878, 
+Epo: 270, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001401
+2026-10-22 11:25:19,111 - GraphAutoEncoder - CRITICAL - Epo: 271, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 120.4 s, peak GPU memory: 0.87 GiB,
+Epo: 271, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001694, Test MSE of b: 0.001731, 
+Epo: 271, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001860, Test MSE of d: 0.001875, 
+Epo: 271, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001397
+2026-10-22 11:27:12,492 - GraphAutoEncoder - CRITICAL - Epo: 272, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 113.4 s, peak GPU memory: 0.87 GiB,
+Epo: 272, Tarining MSE of b: 0.001731, Validation MSE of b: 0.001684, Test MSE of b: 0.001728, 
+Epo: 272, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001863, Test MSE of d: 0.001875, 
+Epo: 272, Tarining MSE of fc: 0.001367, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001396
+2026-10-22 11:29:06,042 - GraphAutoEncoder - CRITICAL - Epo: 273, T_Loss: 0.000689, V_Loss: 0.000688, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 113.5 s, peak GPU memory: 0.87 GiB,
+Epo: 273, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001685, Test MSE of b: 0.001725, 
+Epo: 273, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001858, Test MSE of d: 0.001872, 
+Epo: 273, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001381, Test MSE of fc: 0.001402
+2026-10-22 11:30:59,602 - GraphAutoEncoder - CRITICAL - Epo: 274, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 113.6 s, peak GPU memory: 0.87 GiB,
+Epo: 274, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001683, Test MSE of b: 0.001721, 
+Epo: 274, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001863, Test MSE of d: 0.001872, 
+Epo: 274, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001398
+2026-10-22 11:32:53,068 - GraphAutoEncoder - CRITICAL - Epo: 275, T_Loss: 0.000689, V_Loss: 0.000690, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 113.5 s, peak GPU memory: 0.87 GiB,
+Epo: 275, Tarining MSE of b: 0.001723, Validation MSE of b: 0.001690, Test MSE of b: 0.001726, 
+Epo: 275, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001862, Test MSE of d: 0.001877, 
+Epo: 275, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001388, Test MSE of fc: 0.001399
+2026-10-22 11:34:49,450 - GraphAutoEncoder - CRITICAL - Epo: 276, T_Loss: 0.000689, V_Loss: 0.000687, t_Loss: 0.000692, skipped batches (no node to reconstruct): 0, epoch time: 116.4 s, peak GPU memory: 0.87 GiB,
+Epo: 276, Tarining MSE of b: 0.001723, Validation MSE of b: 0.001683, Test MSE of b: 0.001721, 
+Epo: 276, Tarining MSE of d: 0.001864, Validation MSE of d: 0.001863, Test MSE of d: 0.001877, 
+Epo: 276, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001397
+2026-10-22 11:36:54,839 - GraphAutoEncoder - CRITICAL - Epo: 277, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 125.4 s, peak GPU memory: 0.87 GiB,
+Epo: 277, Tarining MSE of b: 0.001724, Validation MSE of b: 0.001689, Test MSE of b: 0.001728, 
+Epo: 277, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001862, Test MSE of d: 0.001877, 
+Epo: 277, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001401
+2026-10-22 11:38:59,491 - GraphAutoEncoder - CRITICAL - Epo: 278, T_Loss: 0.000689, V_Loss: 0.000688, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 124.6 s, peak GPU memory: 0.87 GiB,
+Epo: 278, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001682, Test MSE of b: 0.001720, 
+Epo: 278, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001865, Test MSE of d: 0.001878, 
+Epo: 278, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001402
+2026-10-22 11:41:04,367 - GraphAutoEncoder - CRITICAL - Epo: 279, T_Loss: 0.000689, V_Loss: 0.000687, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 124.9 s, peak GPU memory: 0.87 GiB,
+Epo: 279, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001683, Test MSE of b: 0.001728, 
+Epo: 279, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001862, Test MSE of d: 0.001877, 
+Epo: 279, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001399
+2026-10-22 11:41:04,425 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000687
+2026-10-22 11:43:09,092 - GraphAutoEncoder - CRITICAL - Epo: 280, T_Loss: 0.000689, V_Loss: 0.000688, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 124.7 s, peak GPU memory: 0.87 GiB,
+Epo: 280, Tarining MSE of b: 0.001729, Validation MSE of b: 0.001686, Test MSE of b: 0.001730, 
+Epo: 280, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001861, Test MSE of d: 0.001876, 
+Epo: 280, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001400
+2026-10-22 11:45:03,586 - GraphAutoEncoder - CRITICAL - Epo: 281, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 114.5 s, peak GPU memory: 0.87 GiB,
+Epo: 281, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001691, Test MSE of b: 0.001726, 
+Epo: 281, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001862, Test MSE of d: 0.001875, 
+Epo: 281, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001403
+2026-10-22 11:46:58,475 - GraphAutoEncoder - CRITICAL - Epo: 282, T_Loss: 0.000690, V_Loss: 0.000688, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 114.9 s, peak GPU memory: 0.87 GiB,
+Epo: 282, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001686, Test MSE of b: 0.001718, 
+Epo: 282, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001864, Test MSE of d: 0.001879, 
+Epo: 282, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001400
+2026-10-22 11:48:52,920 - GraphAutoEncoder - CRITICAL - Epo: 283, T_Loss: 0.000689, V_Loss: 0.000688, t_Loss: 0.000692, skipped batches (no node to reconstruct): 0, epoch time: 114.4 s, peak GPU memory: 0.87 GiB,
+Epo: 283, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001687, Test MSE of b: 0.001725, 
+Epo: 283, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001858, Test MSE of d: 0.001870, 
+Epo: 283, Tarining MSE of fc: 0.001361, Validation MSE of fc: 0.001381, Test MSE of fc: 0.001397
+2026-10-22 11:50:51,911 - GraphAutoEncoder - CRITICAL - Epo: 284, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 119.0 s, peak GPU memory: 0.87 GiB,
+Epo: 284, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001694, Test MSE of b: 0.001731, 
+Epo: 284, Tarining MSE of d: 0.001861, Validation MSE of d: 0.001863, Test MSE of d: 0.001876, 
+Epo: 284, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001406
+2026-10-22 11:52:46,439 - GraphAutoEncoder - CRITICAL - Epo: 285, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 114.5 s, peak GPU memory: 0.87 GiB,
+Epo: 285, Tarining MSE of b: 0.001730, Validation MSE of b: 0.001687, Test MSE of b: 0.001732, 
+Epo: 285, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001865, Test MSE of d: 0.001879, 
+Epo: 285, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001402
+2026-10-22 11:54:46,159 - GraphAutoEncoder - CRITICAL - Epo: 286, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 119.7 s, peak GPU memory: 0.87 GiB,
+Epo: 286, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001686, Test MSE of b: 0.001735, 
+Epo: 286, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001866, Test MSE of d: 0.001880, 
+Epo: 286, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001397
+2026-10-22 11:56:41,956 - GraphAutoEncoder - CRITICAL - Epo: 287, T_Loss: 0.000689, V_Loss: 0.000687, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 115.8 s, peak GPU memory: 0.87 GiB,
+Epo: 287, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001680, Test MSE of b: 0.001724, 
+Epo: 287, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001860, Test MSE of d: 0.001874, 
+Epo: 287, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001400
+2026-10-22 11:58:38,933 - GraphAutoEncoder - CRITICAL - Epo: 288, T_Loss: 0.000689, V_Loss: 0.000688, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 117.0 s, peak GPU memory: 0.89 GiB,
+Epo: 288, Tarining MSE of b: 0.001724, Validation MSE of b: 0.001684, Test MSE of b: 0.001729, 
+Epo: 288, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001864, Test MSE of d: 0.001877, 
+Epo: 288, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001399
+2026-10-22 12:00:33,248 - GraphAutoEncoder - CRITICAL - Epo: 289, T_Loss: 0.000689, V_Loss: 0.000686, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 114.3 s, peak GPU memory: 0.89 GiB,
+Epo: 289, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001679, Test MSE of b: 0.001732, 
+Epo: 289, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001862, Test MSE of d: 0.001879, 
+Epo: 289, Tarining MSE of fc: 0.001364, Validation MSE of fc: 0.001381, Test MSE of fc: 0.001401
+2026-10-22 12:00:33,322 - GraphAutoEncoder - CRITICAL - Trained model saved, valid loss: 0.000686
+2026-10-22 12:02:26,191 - GraphAutoEncoder - CRITICAL - Epo: 290, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 112.9 s, peak GPU memory: 0.89 GiB,
+Epo: 290, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001685, Test MSE of b: 0.001723, 
+Epo: 290, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001867, Test MSE of d: 0.001880, 
+Epo: 290, Tarining MSE of fc: 0.001363, Validation MSE of fc: 0.001385, Test MSE of fc: 0.001398
+2026-10-22 12:04:25,911 - GraphAutoEncoder - CRITICAL - Epo: 291, T_Loss: 0.000689, V_Loss: 0.000688, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 119.7 s, peak GPU memory: 0.89 GiB,
+Epo: 291, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001688, Test MSE of b: 0.001731, 
+Epo: 291, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001860, Test MSE of d: 0.001871, 
+Epo: 291, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001397
+2026-10-22 12:06:25,969 - GraphAutoEncoder - CRITICAL - Epo: 292, T_Loss: 0.000690, V_Loss: 0.000689, t_Loss: 0.000695, skipped batches (no node to reconstruct): 0, epoch time: 120.1 s, peak GPU memory: 0.89 GiB,
+Epo: 292, Tarining MSE of b: 0.001728, Validation MSE of b: 0.001681, Test MSE of b: 0.001726, 
+Epo: 292, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001862, Test MSE of d: 0.001875, 
+Epo: 292, Tarining MSE of fc: 0.001361, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001400
+2026-10-22 12:08:22,100 - GraphAutoEncoder - CRITICAL - Epo: 293, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 116.1 s, peak GPU memory: 0.89 GiB,
+Epo: 293, Tarining MSE of b: 0.001724, Validation MSE of b: 0.001695, Test MSE of b: 0.001730, 
+Epo: 293, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001861, Test MSE of d: 0.001871, 
+Epo: 293, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001383, Test MSE of fc: 0.001395
+2026-10-22 12:10:28,614 - GraphAutoEncoder - CRITICAL - Epo: 294, T_Loss: 0.000689, V_Loss: 0.000688, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 126.5 s, peak GPU memory: 0.89 GiB,
+Epo: 294, Tarining MSE of b: 0.001724, Validation MSE of b: 0.001688, Test MSE of b: 0.001732, 
+Epo: 294, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001863, Test MSE of d: 0.001875, 
+Epo: 294, Tarining MSE of fc: 0.001366, Validation MSE of fc: 0.001386, Test MSE of fc: 0.001397
+2026-10-22 12:12:31,216 - GraphAutoEncoder - CRITICAL - Epo: 295, T_Loss: 0.000689, V_Loss: 0.000689, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 122.6 s, peak GPU memory: 0.89 GiB,
+Epo: 295, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001688, Test MSE of b: 0.001725, 
+Epo: 295, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001862, Test MSE of d: 0.001870, 
+Epo: 295, Tarining MSE of fc: 0.001365, Validation MSE of fc: 0.001384, Test MSE of fc: 0.001401
+2026-10-22 12:14:28,273 - GraphAutoEncoder - CRITICAL - Epo: 296, T_Loss: 0.000689, V_Loss: 0.000687, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 117.1 s, peak GPU memory: 0.89 GiB,
+Epo: 296, Tarining MSE of b: 0.001725, Validation MSE of b: 0.001677, Test MSE of b: 0.001725, 
+Epo: 296, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001861, Test MSE of d: 0.001877, 
+Epo: 296, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001398
+2026-10-22 12:16:23,283 - GraphAutoEncoder - CRITICAL - Epo: 297, T_Loss: 0.000689, V_Loss: 0.000688, t_Loss: 0.000694, skipped batches (no node to reconstruct): 0, epoch time: 115.0 s, peak GPU memory: 0.89 GiB,
+Epo: 297, Tarining MSE of b: 0.001727, Validation MSE of b: 0.001683, Test MSE of b: 0.001731, 
+Epo: 297, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001864, Test MSE of d: 0.001878, 
+Epo: 297, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001382, Test MSE of fc: 0.001401
+2026-10-22 12:18:22,001 - GraphAutoEncoder - CRITICAL - Epo: 298, T_Loss: 0.000689, V_Loss: 0.000687, t_Loss: 0.000692, skipped batches (no node to reconstruct): 0, epoch time: 118.7 s, peak GPU memory: 0.89 GiB,
+Epo: 298, Tarining MSE of b: 0.001726, Validation MSE of b: 0.001680, Test MSE of b: 0.001721, 
+Epo: 298, Tarining MSE of d: 0.001862, Validation MSE of d: 0.001858, Test MSE of d: 0.001874, 
+Epo: 298, Tarining MSE of fc: 0.001362, Validation MSE of fc: 0.001381, Test MSE of fc: 0.001395
+2026-10-22 12:20:16,296 - GraphAutoEncoder - CRITICAL - Epo: 299, T_Loss: 0.000689, V_Loss: 0.000688, t_Loss: 0.000693, skipped batches (no node to reconstruct): 0, epoch time: 114.3 s, peak GPU memory: 0.89 GiB,
+Epo: 299, Tarining MSE of b: 0.001724, Validation MSE of b: 0.001682, Test MSE of b: 0.001723, 
+Epo: 299, Tarining MSE of d: 0.001863, Validation MSE of d: 0.001859, Test MSE of d: 0.001871, 
+Epo: 299, Tarining MSE of fc: 0.001368, Validation MSE of fc: 0.001387, Test MSE of fc: 0.001402
+2026-10-22 12:20:16,296 - GraphAutoEncoder - INFO - 
+2026-10-22 12:20:16,296 - GraphAutoEncoder - INFO - Time spent: 599.14 min
+2026-10-22 12:20:16,296 - GraphAutoEncoder - INFO - Finish time: Oct 22, 12:20:16

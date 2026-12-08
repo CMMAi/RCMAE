@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.scratch/
+results/
+results_d0/
+results_d0_probe/
+results_dyn/
